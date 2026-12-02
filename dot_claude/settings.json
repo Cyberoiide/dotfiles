@@ -113,7 +113,8 @@
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
     "grafana-mcp@claude-plugins-official": true,
     "i-have-adhd@i-have-adhd": true,
-    "pixel-plugin@pixel-plugin": true
+    "pixel-plugin@pixel-plugin": true,
+    "clear-ui@clear-ui": true
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
@@ -181,6 +182,13 @@
         "source": "github",
         "repo": "willibrandon/pixel-plugin"
       }
+    },
+    "clear-ui": {
+      "source": {
+        "source": "github",
+        "repo": "Cyberoiide/clear-ui"
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "high",
