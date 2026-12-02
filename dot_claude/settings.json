@@ -121,67 +121,78 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-code"
-      }
+      },
+      "autoUpdate": true
     },
     "pm-skills": {
       "source": {
         "source": "github",
         "repo": "phuryn/pm-skills"
-      }
+      },
+      "autoUpdate": true
     },
     "devops-skills": {
       "source": {
         "source": "git",
         "url": "https://github.com/ahmedasmar/devops-claude-skills.git"
-      }
+      },
+      "autoUpdate": true
     },
     "claude-code-workflows": {
       "source": {
         "source": "github",
         "repo": "wshobson/agents"
-      }
+      },
+      "autoUpdate": true
     },
     "thedotmack": {
       "source": {
         "source": "github",
         "repo": "thedotmack/claude-mem"
-      }
+      },
+      "autoUpdate": true
     },
     "ponytail": {
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
-      }
+      },
+      "autoUpdate": true
     },
     "caveman": {
       "source": {
         "source": "github",
         "repo": "JuliusBrussee/caveman"
-      }
+      },
+      "autoUpdate": true
     },
     "claude-do-my-formations": {
       "source": {
         "source": "github",
         "repo": "Cyberoiide/claude-do-my-formations"
-      }
+      },
+      "autoUpdate": true
     },
     "ui-ux-pro-max-skill": {
       "source": {
         "source": "github",
         "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
-      }
+      },
+      "autoUpdate": true
     },
     "i-have-adhd": {
       "source": {
         "source": "github",
         "repo": "ayghri/i-have-adhd"
-      }
+      },
+      "autoUpdate": true
     },
     "pixel-plugin": {
       "source": {
         "source": "github",
         "repo": "willibrandon/pixel-plugin"
-      }
+      },
+      "autoUpdate": true
     },
     "clear-ui": {
       "source": {
