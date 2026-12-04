@@ -64,6 +64,22 @@ README.md
 !.local/bin
 !.local/bin/teams-post
 !.local/bin/teams-mr-posted
+# teams-lite: its web front on the NetBird address, on :19440 (MYS-144)
+.config/*
+!.config
+!.config/teams-lite
+.config/teams-lite/*
+!.config/teams-lite/app.env
+.config/systemd/*
+!.config/systemd
+!.config/systemd/user
+.config/systemd/user/*
+!.config/systemd/user/teams-lite-app.service.d
+!.config/systemd/user/teams-lite-app.service.d/ports.conf
+{{- else }}
+# teams-lite runs on claude-host only
+.config/teams-lite
+.config/systemd/user/teams-lite-app.service.d
 {{- end }}
 
 # own git repo: github.com/Cyberoiide/tiktok-to-maps
