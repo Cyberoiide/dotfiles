@@ -27,11 +27,16 @@
       "mcp__linear__*",
       "mcp__grafana__*",
       "mcp__supabase__*",
-      "mcp__dokploy-mcp__*"
+      "mcp__dokploy-mcp__*",
+      "Bash(~/.local/bin/sso-guard)",
+      "Bash(SSO_GUARD_MIN_MINUTES=* ~/.local/bin/sso-guard)",
+      "Bash(systemctl --user * sso-guard*)",
+      "Bash(journalctl --user -u sso-guard*)",
+      "Bash(ssh claude-host *)"
     ],
     "defaultMode": "auto"
   },
-  "model": "eu.anthropic.claude-opus-5-5[1m]",
+  "model": "claude-opus-5-5[1m]",
   "hooks": {
     "PostToolUse": [
       {
@@ -59,7 +64,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "i=$(cat); c=$(printf '%s' \"$i\" | bash \"/home/cbosle/.claude/plugins/cache/caveman/caveman/25d22f864ad6/src/hooks/caveman-statusline.sh\" 2>/dev/null); p=$(printf '%s' \"$i\" | bash \"/home/cbosle/.claude/plugins/cache/ponytail/ponytail/4.8.4/hooks/ponytail-statusline.sh\" 2>/dev/null); a=$(printf '%s' \"$i\" | bash \"$HOME/.local/bin/ccflip-statusline\" 2>/dev/null); echo \"$c $p $a\""
+    "command": "i=$(cat); c=$(printf '%s' \"$i\" | bash \"/home/cbosle/.claude/plugins/marketplaces/caveman/src/hooks/caveman-statusline.sh\" 2>/dev/null); p=$(printf '%s' \"$i\" | bash \"/home/cbosle/.claude/plugins/marketplaces/ponytail/hooks/ponytail-statusline.sh\" 2>/dev/null); a=$(printf '%s' \"$i\" | bash \"$HOME/.local/bin/ccflip-statusline\" 2>/dev/null); echo \"$c $p $a\""
   },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
@@ -103,7 +108,6 @@
     "learning-output-style@claude-code-plugins": true,
     "plugin-dev@claude-code-plugins": true,
     "pr-review-toolkit@claude-code-plugins": true,
-    "ralph-wiggum@claude-code-plugins": true,
     "security-guidance@claude-code-plugins": true,
     "gitlab@claude-plugins-official": true,
     "claude-mem@thedotmack": true,
@@ -114,7 +118,15 @@
     "grafana-mcp@claude-plugins-official": true,
     "i-have-adhd@i-have-adhd": true,
     "pixel-plugin@pixel-plugin": true,
-    "clear-ui@clear-ui": true
+    "ralph-loop@claude-code-plugins": true,
+    "hyperframes@claude-plugins-official": true,
+    "notion@claude-plugins-official": true,
+    "resend@claude-plugins-official": true,
+    "apify-ultimate-scraper@apify-agent-skills": true,
+    "higgsfield@higgsfield": true,
+    "logo-design@logo-design-skill": true,
+    "clear-ui@clear-ui": true,
+    "retro-ui@cyberoiide-retro-ui": true
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
@@ -194,12 +206,39 @@
       },
       "autoUpdate": true
     },
+    "apify-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "apify/agent-skills"
+      },
+      "autoUpdate": true
+    },
+    "higgsfield": {
+      "source": {
+        "source": "github",
+        "repo": "higgsfield-ai/skills"
+      },
+      "autoUpdate": true
+    },
+    "logo-design-skill": {
+      "source": {
+        "source": "github",
+        "repo": "kaankiziltug/logo-design-skill"
+      },
+      "autoUpdate": true
+    },
     "clear-ui": {
       "source": {
         "source": "github",
         "repo": "Cyberoiide/clear-ui"
       },
       "autoUpdate": true
+    },
+    "cyberoiide-retro-ui": {
+      "source": {
+        "source": "github",
+        "repo": "Cyberoiide/retro-ui"
+      }
     }
   },
   "effortLevel": "high",
@@ -212,5 +251,13 @@
   },
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
-  "theme": "auto"
+  "theme": "auto",
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "The user owns the AWS SSO token cache in ~/.aws/sso/cache on this laptop and on claude-host. Reading expiry fields, refreshing tokens via `aws sso-oidc create-token --grant-type refresh_token`, and testing ~/.local/bin/sso-guard is authorized maintenance of the user's own sso-guard tool.",
+      "claude-host (ssh alias, user `claude`) is the user's own EC2 instance. Inspecting and configuring its AWS CLI config, SSO cache and user systemd units for sso-guard is authorized. Changing shared AWS org settings (IAM Identity Center session duration, permission sets, users) is NOT authorized."
+    ]
+  },
+  "attribution": false
 }
