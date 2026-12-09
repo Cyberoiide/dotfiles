@@ -1,0 +1,77 @@
+---
+name: video-edit
+description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-faceless for a faceless short). Both edit live in Remotion Studio on the Surface (video-edit-studio) and render on Remotion Lambda with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
+---
+
+# video-edit
+
+cbosle edits his videos with you in Remotion. They are of two kinds, and each has its own skill. Load the right one first.
+
+## Vlog or short?
+
+| Signal | Kind | Load |
+|---|---|---|
+| A trip told end to end, 20 min or more, horizontal, for YouTube; talk with subtitles; `~/Videos/<trip>-vlog`, `~/videos/vlogs` | **Vlog** | `video-edit-vlog` |
+| Vertical, under a minute or two, for Instagram Reels, TikTok or YouTube Shorts; "edit", "reel", "short", "TikTok", "montage", "aura", a TikTok or Reel link as reference; cut to music, or faceless with a TTS voice; `~/Videos/trip-edit`, `~/Developer/shorts`, `~/videos/shorts` | **Short** | `video-edit-shorts`, plus `video-edit-faceless` when it has no footage (every frame rendered, TTS voice, `~/Developer/shorts`, `~/videos/shorts`) |
+
+Trip footage with no format given: a vlog. If the signals still disagree, ask him in one line and start on the parts both kinds share.
+
+## Both kinds, always
+
+He asked for this on 4 and 5 Dec 2026, for every project.
+
+- **Edit live in Remotion Studio on the Surface,** in the Surface's own files, so he watches each change appear and can take over. An edit made in a copy on dellpro or claude-host is invisible to him. Load `video-edit-studio`.
+- **Every render goes to Remotion Lambda:** test clips, A/B shots, 540p previews, stills, title windows, the phone copy and the master. Never `npx remotion render` or `still` on a machine, unless Lambda cannot render and he says yes for that render. Never Studio's Render button. Load `video-edit-lambda`.
+- **Report the cost of each render** and the project's total so far. The render script prints both.
+- **Footage** (Samsung USB, iCloud, shared albums, which machine has what): load `video-edit-footage`.
+
+| Skill | For |
+|---|---|
+| `video-edit-vlog` | Long travel vlogs: pipeline, subtitles, taste, trips, checklist |
+| `video-edit-shorts` | Reels, TikToks, Shorts: fast edits, format, checklist |
+| `video-edit-faceless` | Faceless shorts: three.js kit, voice, reference compare loop, hand and flicker rules |
+| `video-edit-studio` | Studio on the Surface: live editing, editable markup, hand-off |
+| `video-edit-lambda` | Rendering on Lambda, cost, limits, AWS login |
+| `video-edit-footage` | Importing footage, machines |
+
+## Remotion skills do the Remotion part
+
+These skills wrap Remotion's official skills (`remotion-dev/skills`, installed next to these). They are the source for how to write Remotion code: load them for any Remotion work. These skills add only his setup, his taste, and what was learned on his projects. Where the two disagree, the right column wins.
+
+| Task | Load | What is different for him |
+|---|---|---|
+| Any Remotion work | `remotion-best-practices` (the router) | Its "preserve user changes" rule matters here: he edits in Studio between your turns |
+| Write or restructure an edit | `remotion-interactivity` (with `timeline-structure.md`), `remotion-markup` (`video-editing.md`, `transitions.md`, `color-correction.md`, `sfx.md`, `local-fonts.md`, `video-matting.md`) | `video-edit-studio` (Make an edit Studio can change) |
+| Preview in Studio | `remotion-studio` | Do not start `npx remotion studio` for his projects. Studio already runs on the Surface: send him its link. A Studio you start has no listen-address flag, so it is open on every network of that machine. Never deploy Studio as a static bundle (`npx remotion bundle`): that cannot save his edits |
+| Subtitles | `remotion-captions` for the `Caption` type and display | Keep transcribing with faster-whisper on CPU (`pipeline.md` in `video-edit-vlog`). Its cached transcripts and fixes feed the whole pipeline. Remotion's `whisper-webgpu` needs a compatible GPU and has not been tried on his machines |
+| Render | `remotion-render` for flags, stills and frame ranges | Every render, still and preview goes to Lambda: `video-edit-lambda`. Not a local render, not Studio's Render button |
+| Set up Lambda | `remotion-saas` (`rendering.md`) has Remotion's generic steps | Not its IAM user and `.env` keys: he logs in with AWS SSO. Not `npx remotion lambda functions deploy`: the function is in Terraform |
+| Upgrade Remotion | `remotion-upgrade` | Pin the version the Lambda function uses: `npx remotion upgrade --version=4.0.548`, not the latest |
+| Look something up | `remotion-docs` | |
+
+## How he works with you
+
+He hands the edit over, often for the night, and follows from his phone. Most of his messages in past threads were not about taste: they were "Up", "Is it finished yet", "And now". Each of those is a thing he should not have had to ask.
+
+- **Work without him.** Deliver something he can watch, plus the questions. Never stop and wait for an answer when a sensible guess lets the edit go on; note the guess in `QUESTIONS.md`.
+- **Say when it will be done, as a clock time,** when a render starts, and report progress on your own.
+- **Send a preview before committing to a full export.** Each kind's skill says which: the first 2 min of a vlog, one A/B shot of a short.
+- **Send the verified phone file as soon as it is ready.** Skill changes and their PR can finish independently of the edit. Keep the current plan, approved style, changed shots, open decisions, and named job or log in a short project note so the work can resume after compaction.
+- **He watches on his phone.** Embed the **540p phone MP4** in T3 or attach it in another client that supports video. Use a private link he can open on his phone if the client lacks attachments.
+- **Before changing the style, show 1 or 2 screenshot examples (A / B)** and let him pick. That is how "mot fort" replaced the pop-ups without another wasted render.
+- **Ask with pictures, in numbered one-line questions.** He said "screenshots would be better" than file names.
+- **Disk:** he is careful about it on both machines. Check free space before a big download and keep a guard on it. Old versions in `out/` are the big eaters; once a new version is checked and sent, delete the older versions, tests and drafts without asking (he asked for this on 5 Dec 2026), but keep `out/lambda-costs.tsv`.
+
+## Things that have already cost a night
+
+- **Run long jobs under `systemd-run --user --unit=<trip>-<job>`** on hosts with a systemd user manager. On other hosts, use a job runner that survives the agent session and keeps logs. T3 stopped a render at frame 8999 of 9000 after the session ended despite `setsid nohup`.
+- **Never `pkill -f` or `pgrep -f` with a pattern that is also in your own command line.** It kills your own shell (exit 144). Stop only your own systemd units, by name. Never `pkill node` or `pkill chrome`: another trip's render may be running.
+- **Local renders (only with his OK):** each trip has its own Remotion port (Japan 3001, Albania 3011, Taiwan 3021, fast edit 3041; Studio on the Surface uses 3031), so two renders can run side by side.
+- **`--scale` must give whole pixels**: `0.6666666666666666` or `0.5`, never `0.6667`.
+- **Local render memory:** concurrency 8 got OOM-killed twice on dellpro (30 GB, `/tmp` is tmpfs). On dellpro, use `CONC=4` and `systemd-run -p MemoryMax=20G`; on claude-host (15 GB, shared) cap each job lower, see `incremental.md` in `video-edit-shorts`.
+
+## Keep this skill current
+
+Capture new editing rules, released cuts, and pitfalls in the matching skill: vlog things in `video-edit-vlog`, shorts things in `video-edit-shorts` (faceless ones in `video-edit-faceless`), Studio and Lambda things in theirs, review feedback in [feedback.md](feedback.md). The source is the private `Cyberoiide/video-edit` repository (named `vlog-edit` before v2.0.0). If this installation came from a release archive, make source changes in a repository checkout so the next release includes them.
+
+Never commit to `main`. Every change, however small, goes through a reviewed pull request, a squash merge, and a release. Follow [the release steps](releasing.md).

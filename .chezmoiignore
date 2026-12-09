@@ -51,13 +51,12 @@ README.md
 *
 .*
 .claude/*
-.claude/skills/*
 !.claude
 !.claude/skills
-!.claude/skills/affine-mcp
-!.claude/skills/affine-mcp/**
-!.claude/skills/teams-approve
-!.claude/skills/teams-approve/**
+!.claude/skills/**
+# every skill, for Claude (.claude/skills) and Codex (.agents/skills)
+!.agents
+!.agents/**
 .local/*
 .local/bin/*
 !.local
@@ -121,5 +120,9 @@ README.md
 .zshenv
 {{- end }}
 
-# own git repo: github.com/Cyberoiide/tiktok-to-maps
+# own git repos (tiktok-to-maps: Cyberoiide, private; codixel: mankidev, public),
+# cloned per machine. synced/.trash are Claude runtime state.
 .claude/skills/tiktok-to-maps
+.claude/skills/codixel
+.claude/skills/synced
+.claude/skills/.trash

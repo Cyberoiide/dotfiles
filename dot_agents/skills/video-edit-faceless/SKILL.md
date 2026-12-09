@@ -1,0 +1,106 @@
+---
+name: video-edit-faceless
+description: Use for cbosle's faceless shorts, where every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions, no footage - the low-poly survival series (zombie-saigon, zombie-jakarta, zombie-hanoi, raphael-date) and the toy-3D animal explainers that copy an Instagram reel (toy-kit, the dog short toy-kit-studio / PuppyStudio, the lamb short lamb-jacket / LambStudio), and the clay Reddit-story shorts told in the first person (reddit-skip-igreel, the r/confessions series in ~/videos/shorts/confessions). Covers starting an episode, the voice, comparing every change with the reference reel, the artifact check before sending (artifacts.py), the hand and towel rules, the flicker fix, and rendering 3D on Lambda with FPL=5. Projects in ~/Developer/shorts (dellpro, recipes) and ~/videos/shorts (Surface, edited live in Studio). Load video-edit-shorts too for the format and the checklist before sending.
+---
+
+# Faceless shorts
+
+Short vertical videos (1080×1920, 30 fps, 20 to 40 s), made in Remotion with three.js, a free
+Edge TTS voice and burned-in captions. No stock footage: every frame is rendered.
+
+| Series | Template project | Style recipe |
+|---|---|---|
+| Low-poly survival / life tips | `~/Developer/shorts/raphael-date` (newest) | `~/Developer/shorts/zombie-saigon/STYLE.md` |
+| Toy-3D animal explainers (ashkadfilms "how X helps Y" look) | `~/Developer/shorts/toy-kit` | `~/Developer/shorts/toy-kit/STYLE.md` |
+| Reddit / r/confessions stories, clay toy kit | `~/videos/shorts/confessions/_kit` (Surface) | `~/videos/shorts/confessions/README.md`, and [Reddit stories](#reddit-stories) below |
+
+Read the series' `STYLE.md` before writing a script or a shot. It holds the 7-beat story
+formula, the 13-shot table, caption and pill specs, and colour meaning.
+
+Edit the Surface copy, live in Studio (`video-edit-studio` skill): `~/videos/shorts/<name>`.
+The dog short is `~/videos/shorts/toy-kit-studio` (composition `PuppyStudio`, timeline in `src/Edit.tsx`),
+the first project edited in Studio and rendered on Lambda. The lamb short is `~/videos/shorts/lamb-jacket`
+(composition `LambStudio`), the second, and the first rendered in shared-services. The dellpro copies in `~/Developer/shorts`
+hold the recipes (`STYLE.md`) and the reference reels (`ref/`, not in git). The format, the app overlays
+and the checklist before sending are in the `video-edit-shorts` skill.
+
+## Make a new episode
+
+1. Copy the template project into `~/videos/shorts/<name>` on the Surface and edit it live in Studio (`video-edit-studio` skill). Run `npm ci` in the copy. Never copy or rsync `node_modules`, it breaks.
+2. Write the script: `scripts/script.json` (toy-kit) or `scripts/scenes.json` (survival). Keyword chunks are `[text, 1]`. For a toy-kit episode, write it with `hooks.md` of the `video-edit-shorts` skill; with no topic, pick from its `ideas.md`.
+3. Make the voice: `uv run --with edge-tts python scripts/voice.py`. It writes `public/voice.mp3` and `src/voice.json` (word timings, captions).
+4. Write the shots in `src/Short.tsx`. Reuse the kit in `src/toy.tsx` / `src/world.tsx`.
+5. Compare with the reference after every change (toy-kit): render a 540p clip on Lambda, then `python3 scripts/compare.py out/x.mp4 out/compare.jpg` shows all 13 shots, reference on top. Fix the biggest difference, then compare again. The reference reel is in `toy-kit/ref/`. `scripts/compare-frames.sh <tag> "<ref seconds>" "<our frames>"` checks one shot: it renders that frame range on Lambda at 540p and puts the reference frames above ours. Without a reference, use `python3 scripts/sheet.py out/x.mp4 out/sheet.jpg` for one frame per shot.
+6. Render on Lambda (below), and tell him the cost.
+
+## Reddit stories
+
+A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/shorts/reddit-skip-igreel` (composition `SkipWorkReel`); the r/confessions series is `~/videos/shorts/confessions/<slug>`, one project per post, each copied from `_kit`.
+
+- **Told in the first person, the way the poster would say it out loud.** He rejected a "Rule one... Rule five" list ("pretty lame") and the low-poly survival look ("hell no"). Clay toy kit only.
+- **Script with the `/ig-reel` tools** (`hookscore.py`, `beats.py`, then `ig-human`'s `detect.py` and `humanize.py`): the shocking part of the post as a one-line hook, 30 to 45 s of voice (longer than the 20 to 40 s of the other faceless series), only facts from the post. It is a condensed retelling, not the post read out: say so if he asks.
+- **Reddit blocks our IPs** (403 and 429 on the JSON, RSS and HTML from dellpro and the Surface, in a headless browser too). The Arctic Shift archive works: `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=<sub>&after=<unix>&before=<unix>&limit=100&sort=asc&fields=id,title,score,num_comments,created_utc,over_18,selftext,author`, paged on `created_utc`, about 1.5 s between calls (it answers 422 "slow down" otherwise). Scores are as archived.
+- **Skip** posts marked NSFW, self-harm and suicide posts, and anything sexual involving a minor. Credit the subreddit in the caption, never the username.
+- **Voice:** Andrew `+0%`; `en-US-AvaNeural` `+0%` when the post is clearly written by a woman. Spell numbers out in the chunks: Edge times "75 miles" as one word, which breaks the chunk-to-word mapping in `voice.py`.
+- **The clay people** (`people.tsx`): no bump on the belly (removed 9 Dec, cbosle: "smth on a little belly that u need to remove"). Women use `long` hair and `lips`. Keep the camera moves (the planned push-ins and drifts): he asked to stop the zooms, then to keep them as they are.
+
+## Verify every render
+
+Run both checks on every render before sending it, and loop until both are clean (he asked for this on 9 Dec 2026). They work in projects whose `src/Edit.tsx` has one literal `<Sequence name="<n> ..." from={..} durationInFrames={..} premountFor>` per shot: the confessions projects (copied from `~/videos/shorts/confessions/_kit`, which has both scripts) and `reddit-skip-igreel`. The Surface has no installed copy of this skill, so copy the scripts into the project's `scripts/` (from `_kit/scripts`, or `artifacts.py` from this skill's folder). `toy-kit-studio`, `lamb-jacket` and `reddit-skip-work` have such an `Edit.tsx` too, so `artifacts.py` runs there once copied in; they have no `verify.sh` (copy it from `_kit/scripts`). The survival projects and `toy-kit` have no `Edit.tsx`: check them with the brightness test in toy-kit `STYLE.md` ("No flicker") and a frame sheet.
+
+```bash
+bash scripts/verify.sh out/<name>-phone.mp4        # codec, flashes, -14 LUFS (normalizes in place), one frame per shot
+python3 scripts/artifacts.py out/<name>-phone.mp4  # exits 1 if anything is flagged, 2 (with a message) if Edit.tsx has no shots
+```
+
+`artifacts.py` reads the planned cuts from `src/Edit.tsx` (one literal `<Sequence>` per shot) and flags, with the frame and the shot name: **pops** (a frame-to-frame jump inside a shot: a layer popping in or out, a prop teleporting), **one-frame flashes**, **frozen** spans, **black** frames, **silences** over 0.8 s inside the voice and a true peak over -0.5 dBTP. It also writes `<render>-strips-<k>.jpg` next to the render (for `out/x-phone.mp4`: `out/x-phone-strips-1.jpg`, ...): the first, middle and last frame of every shot, 9 shots per image, labelled with the shot number. On 01-smelly-coworker the planned cuts score 9 to 18 and motion inside a shot stays under 1.3, so its threshold (the larger of 6 and 8 times the shot's median score) leaves room on both sides.
+
+The automatic part catches timing faults only. The framing faults are in the strips: look at every row, because a camera move that is fine in the middle frame can crop at either end. What the strips showed on 01-smelly-coworker (v4, all fixed in v7):
+
+| Artifact | Seen | Fix |
+|---|---|---|
+| Head or cap cut at the top in the first or last frame | shot 9 first frame | pull the camera back or aim it lower at that end of the move |
+| A move that ends too far (the subject shrinks to a dot) | shot 9 | shorten the move (scale 1 to 0.55, not 0.32) |
+| Half a character at the frame edge, or a lone limb | shots 4, 9, 10: a blurred background boss sliced to an arm | move him fully into frame or out of it |
+| A pill over a head | shots 2 and 12: the pill at the top sat on the cap | raise the camera and its look point so the head starts below the pill (~y 330) |
+| A limb through a face or a body | shot 3 (his own arm raised past his face), shot 6 (her hand in his face) | lower the arm, move the two apart |
+| A face hidden by another character | shot 1 | spread them in x |
+| The subject in the right 230 px (app buttons) | shot 10 after a first fix | centre the pair: aim the camera between them and pull back |
+| A face buried under a cap brim or behind a desk | shot 17 | lower the camera, lift the head (`nod` < 0) |
+
+Test one shot cheaply before a full render: render its frame range at 540p (`FRAMES=<from>-<to>`, about $0.01) and pull its first, middle and last frames with ffmpeg. A full 540p render of a 35 to 43 s clay short cost $0.09 to $0.27 on 9 Dec 2026.
+
+## Voice
+
+`en-US-AndrewNeural` at `+0%`, the same voice as the survival videos (a Reddit story by a woman uses `en-US-AvaNeural`, see [Reddit stories](#reddit-stories)). On 2026-12-04 cbosle
+compared Brian, Christopher and AndrewMultilingual and kept Andrew. `+12%` sounded rushed.
+No music in the render: he adds a trending sound in the app.
+
+## Render
+
+Every render goes to Lambda with the `video-edit-lambda` skill's script, drafts and stills included: run it from the project folder with `COMP=<Comp>`. Each project's own `scripts/lambda-render.sh` is an older copy (fixed site `toykit`, `FPL=5`, about $0.45 for 25 s): prefer the skill's script. A local render needs his OK for that render.
+
+| Where | How | 25 s video |
+|---|---|---|
+| **Remotion Lambda** (every render) | `COMP=<Comp> FPL=5 bash ~/.agents/skills/video-edit-lambda/lambda-render.sh out/x.mp4` | ~40 to 50 s, about $0.45 |
+| dellpro, only with his OK | `npx remotion render <Comp> out/x.mp4 --gl=angle-egl` (add `--scale=0.25` for a quick look) | 1 to 1.5 min, slower when hot |
+| claude-host | no GPU, ~5.6 s per frame | ~70 min, avoid |
+
+On dellpro always pass `--gl=angle-egl` (Intel iGPU). The default `swangle` is ~7× slower.
+Lambda uses CPU `swangle` but splits the video over many functions.
+
+What the faceless shorts taught about Lambda (the account, function, Terraform and login are in the `video-edit-lambda` skill):
+
+- Keep the default AAC audio: phones, QuickTime and upload tools play MP3-in-MP4 silently.
+- `--scale` does not make Lambda faster.
+- Pass `FPL=5` up to 1000 frames (33 s): three.js frames are slow, so 5 frames per Lambda keeps a 25 s video under a minute. Past 1000 frames Remotion's limit of 200 Lambdas applies: use the frame count divided by 200, rounded up (`FPL=6` for 40 s). With Remotion's default (about 20 frames per Lambda) the dog short took 197 s and $0.55 on 5 Dec 2026.
+- **Version lock:** the `remotion` packages in `package.json` must equal `remotion_version` in the terraform (now 4.0.548).
+
+## Gotchas
+
+- Portrait frames have a narrow horizontal FOV. Head close-ups need ~5 to 6 units of camera distance at fov 30.
+- Drive all motion from `useCurrentFrame()`. Never use `useFrame()`: frames render out of order on Lambda.
+- Each character gets its own `Layer` (separate `ThreeCanvas`) so the CSS glow outline wraps only that character. The background layer is blurred at 0.25 resolution, which fakes depth of field.
+- Wrap globbing shell commands in `bash -c`. zsh aborts on "no matches found".
+- The human hand follows the toy-kit `STYLE.md` "The hand" section: bare skin, big, from the top of the frame, touching the object. Small food: one index finger. A towel: the whole flat hand rubs it and the towel slides with the hand ("if it's a towel, it should be the whole hand"). A sleeve, a single finger on a towel, or a towel that moves with one fingertip looks wrong, and cbosle noticed.
+- No flicker: every three.js `Layer` must hold the frame until its canvas has drawn (`Settle` in toy-kit `src/toy.tsx`). Without it, the first frame of each `<Sequence>` and of each Lambda chunk was sometimes captured with empty layers: 24 one-frame flashes in the 25 s dog short (v3). Check a render's brightness per frame (toy-kit `STYLE.md`, "No flicker") before sending it.

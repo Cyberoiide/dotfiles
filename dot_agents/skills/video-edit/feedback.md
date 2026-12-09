@@ -1,0 +1,81 @@
+# What he said in reviews
+
+Taken from every editing thread up to 29 Nov 2026. One line per remark: what he said, and the rule it turned into. Add new ones at the bottom after each review; if a remark changes a rule, change the rule in the matching skill too (`video-edit-vlog`, `video-edit-shorts`, or `style.md` in `video-edit-vlog`).
+
+## Editing
+
+| When | Trip | What he said | Rule |
+|---|---|---|---|
+| 13 Nov | Japan | 43 min is fine as long as it is under 1 hour; it is a big vlog over 2 weeks | Do not cut for length alone |
+| 14 Nov | Japan | Review from the start, I think one take plays twice | Check for overlapping pieces of the same clip before sending |
+| 14 Nov | Albania | I like the rhythm, the little pop-ups, the zoom in and out, the funny side | Sickos kit is the base style |
+| 14 Nov | Albania | The pop-ups are too goofy and do not come at the right moment; look at how Sickos does it; show me 1 or 2 screenshot examples | Words actually said, on the word. Show examples before a style change |
+| 14 Nov | Albania | I prefer A, "mot fort"; keep the pop sound; use the label B for big numbers or when something needs explaining | `say` for punchlines, `tag` only for numbers and explanations |
+| 14 Nov | Albania | The cut came just before my friend showed what he bought; ask yourself whether something was about to happen | Payoff check on every out point |
+| 15 Nov | Albania | Some pop-ups are cut outside the frame | Render a still of every overlay |
+| 16 Nov | Albania | (sent a reel) add b-roll to hide the rough cuts | Tried as v5 |
+| 17 Nov | Albania | These b-rolls are bad: they sit between two shots in the same place. B-roll only makes sense when we move from one place to another | Tried as v6 |
+| 17 Nov | Albania | Still not good, I preferred the version with no b-roll at all | No b-roll over talk. v4 is final |
+| 27 Nov | Japan | Add my iPhone videos and the shared album too; blurred sides for vertical clips, yes | Check every source (Samsung, iCloud library, shared album) before planning; vertical = blurred sides |
+| 28 Nov | Japan | Can I adjust the cuts by hand, on a real timeline? | Shotcut round trip |
+| 30 Nov | Asia edit | Can we make cool fast edits too, with color correction and aura (sent 2 TikToks) | Fast edits mode, Fast edits (`fast-edit.md` in the `video-edit-shorts` skill) |
+| 30 Nov | Asia edit | Titles more handwritten? Avoid static images | Taiwan photo-burst stills and freeze-frames out; `static_check.py` after every build |
+| 30 Nov | Asia edit | Give me some samples first so I can choose before a long render | `TitleSample` before any full render |
+| 30 Nov | Asia edit | I like the Saigon font, that it appears behind the buildings, and the building blinking; A is better (over handwritten) | Titles behind the buildings, Archivo Expanded, blink on the beat |
+| 1 Dec | Asia edit | TOKYO is not the same size as the others; it should always be the same size and style, hidden is fine. No country under it | One title size for every city; no country line |
+
+## Subtitles
+
+| When | Trip | What he said | Rule |
+|---|---|---|---|
+| 14 Nov | Japan | How can I edit the subs? | `subs/fixes.tsv`, or he says "mm:ss wrong → right" |
+| 14 Nov | Japan | There are capitals in the middle of sentences, it looks wrong | First word of a sentence only |
+| 14 Nov | Japan | French in white, and English underneath in yellow, smaller, so English speakers can watch | Two-line subtitles on every vlog |
+| 14 to 16 Nov | Japan, Albania | Several misheard lines, names and nicknames corrected one by one | Each goes in `fixes.tsv`; a name goes in `FIXES` so it is right everywhere |
+| 14 Nov | Albania | The French subtitles are worse than the English ones on names and context | Reviewers correct the French too (`fr_fixes`) |
+
+## Working together
+
+| When | Trip | What he said | Rule |
+|---|---|---|---|
+| 13 Nov | Japan | I am going to sleep; make something I can watch in the morning and a list of things I should answer | Watchable version + `QUESTIONS.md`, no waiting |
+| 13 Nov | Japan | Use the skills we already have, Remotion and so on | Load the Remotion skills first |
+| 13 Nov | Japan | The preview does not work on my phone, I am on the T3 app | Embedded MP4 only |
+| 13 to 16 Nov | all | "Is it done yet", "And now", "Up", "Where is v2", "How long does it take to render?" (about 10 times) | Give a finish time and progress unasked; send an early preview |
+| 13 Nov | Japan | Review your own work and fix what is not right | Self-review before sending |
+| 14 Nov | Albania | Give me pictures of the people and I will tell you their names; make it easy for me to answer | Numbered face sheet, one-line questions |
+| 14 Nov | Albania | Careful when you open a Remotion server, the Japan thread is running | One port and one unit prefix per trip |
+| 16 Nov | Taiwan | Can I have a small preview render? | Early preview |
+| 16 Nov | Taiwan | What about August? | State what was left out and why |
+| 27 Nov | Japan | I do not know the clips you skipped; screenshots would be better | Frame strips, not file names |
+| 13, 19, 27 Nov | all | Only 60 GB left; why did the disk fill so fast; do not fill my disk to the max | Disk guard; offer to delete old versions |
+| 15 Nov | Taiwan | Anything applied by hand on the EC2 must also be in Terraform; copying files and skills by hand is fine | See the `video-edit-footage` skill, Machines |
+| 4 Dec | dog short | Everything goes through Studio, so I always see the edit, can take over, and give it back to the AI | Edit in Studio, see the `video-edit-studio` skill |
+| 4 Dec | dog short | Rendering should happen where Studio runs, on the Lambdas | Final render on Lambda from the Surface |
+| 4 Dec | dog short | I am never going to edit on my phone | Studio is for a computer; the phone is for watching |
+| 5 Dec | all | The skill is for editing as a whole, not only vlogs | Renamed `vlog-edit` to `video-edit` |
+| 5 Dec | all | Do the edit on the remote Studio on the Surface, so I can see what you are doing | Every edit is made live in the Surface's files, see the `video-edit-studio` skill, Edit live in Studio |
+| 5 Dec | all | Every time you render, render through the Lambdas, and tell me the cost if you can | Every render, previews and stills included, goes to Lambda; the script prints and logs each cost and the project total |
+| 5 Dec | Vietnam | At the bowling you don't even show the aftermath after she throws | Action clips keep their result (pins, reaction); look at a frame strip after each out point, see `video-edit-vlog`, His taste |
+| 5 Dec | Vietnam | Don't cut an interesting video too fast: if there is a flop at the end, show the whole length. Be very careful, it's very important | Same rule: if the action ends with the clip, the shot runs to the end of the clip, past the length caps |
+| 5 Dec | Vietnam | What is this random music at the club? Use the video's own sound, it's super loud anyway | Nightclub shots: the track fades out and the club plays at full volume |
+| 6 Dec | Vietnam | Make sure everything fits the vlog skill, no scene cut too soon, review everything | Every out point gets a frame strip, not only the good clips: 27 clips were cut before their result, mostly by the b-roll caps |
+| 6 Dec | all | As you fix everything and I correct you, update the vlog skill too: a continuous improvement loop | Every correction becomes a rule in the skill and a row here, released in the same session |
+| 6 Dec | Vietnam | (found in our own check of v4d) | A range split a long Whisper segment and left "c'était" alone on screen, and a copied `say` landed 20 s before the words: blank the word with an empty `fr_fixes`, re-time the `say` |
+| 7 Dec | all | T'as mis quoi dans code-assist ? Surtout pas sur un compte AWS de Heka; nothing should live in code-assist, put it in stratumn-shared-services | The Lambda stack in code-assist was deleted (bucket, function, role, logs); Terraform `renovate/` now targets shared-services-stratumn |
+| 7 Dec | all | Anything with Remotion must not be on code-assist, but Bedrock can use an IAM that is already there | Skill states the Bedrock exception; Terraform `renovate/` refuses any account but shared-services |
+| 9 Dec | Vietnam | Upload the high quality one on YouTube yourself via Composio, unlisted, timestamps in the description, a cool thumbnail like Ramy | The upload rules are in pipeline.md (Publishing on YouTube): a 1080p master, RAM limits, check the playlist rather than the CLI's answer, the quota, thumbnail set in Studio |
+| 9 Dec | Reddit short | Hell no, don't do the survival stories; use the toy pack | Reddit stories use the clay toy kit only (`video-edit-faceless`, Reddit stories) |
+| 9 Dec | Reddit short | The rules are pretty lame; tell the story as he would have, "how I skipped work for a year" | First person, the poster's own voice; no list format |
+| 9 Dec | confessions | (asked) do you keep the Reddit text as is? | It is a condensed retelling with a hook first and only the post's facts; say so |
+| 9 Dec | confessions | They have something on a little belly that you need to remove | The torso bump in `people.tsx` is gone, in every project and `_kit` |
+| 9 Dec | confessions | Stop the zooms... keep the zooms, it's normal | Camera moves stay as planned |
+| 9 Dec | confessions | Self verify a video, identify visual artifacts, make a verification loop, report to the skill | `artifacts.py` plus the strip review in `video-edit-faceless` (Verify every render), run on every render |
+
+## Things he believed that turned out wrong
+
+Tell him early when one of these comes up again, instead of working around it silently.
+
+- "All my videos have location metadata." The Samsung files have none; only the iPhone ones do.
+- "Remotion is a timeline." It is code. Since 4.0.475, Studio's timeline writes his edits back into that code, but only when each shot is its own JSX node (see the `video-edit-studio` skill). Before that, Shotcut was the timeline.
+- "Symlink the videos from my phone." The phone unplugs; copy them.
