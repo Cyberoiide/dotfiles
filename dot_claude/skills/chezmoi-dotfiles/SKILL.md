@@ -140,6 +140,24 @@ chezmoi update
 Its `~/.config/chezmoi/chezmoi.toml` sets `umask = 0o022` (the host's default umask
 would make `~/.claude` group-writable).
 
+### surface (Debian homelab box) — coding setup
+surface (`ssh surface`, user `bosle`) runs chezmoi on this repo too. A
+`{{ if eq .chezmoi.username "bosle" }}` block in `.chezmoiignore` gives it the
+coding setup only: `~/.claude` config (CLAUDE.md, RTK.md, settings.json, hooks,
+rules, skills), `~/.agents/skills`, `~/.aws/config`, `~/.kube/config`,
+`~/.config/rtk`, plus two surface-only files:
+- `dot_zshenv` — PATH (`~/.local/bin`, `~/.npm-global/bin`), sources
+  `~/.config/zsh/secrets.zsh`, kube aliases. Surface's `~/.zshrc` is owned by
+  Ansible (homelab `server_shell` role), so shell additions go here, not there.
+- `dot_claude/settings.local.json` — Bedrock env (`CLAUDE_CODE_USE_BEDROCK`,
+  `AWS_PROFILE=code-assist-admin`). Ignored on the laptop, which keeps its own.
+
+Hook and statusline commands in `settings.json` use `$HOME`, never `/home/cbosle`,
+so they work for every user. Tools on surface are user-level binaries in
+`~/.local/bin` (no sudo); codex is in `~/.npm-global`.
+
+After pushing from the laptop: `ssh surface chezmoi update`.
+
 ### System files chezmoi can't track (`/etc`, out of `$HOME`)
 chezmoi only manages paths under `$HOME` — `chezmoi target-path /etc/...` errors
 with "not in ~/.local/share/chezmoi". Anything outside home needs manual redo on a
