@@ -156,7 +156,29 @@ Hook and statusline commands in `settings.json` use `$HOME`, never `/home/cbosle
 so they work for every user. Tools on surface are user-level binaries in
 `~/.local/bin` (no sudo); codex is in `~/.npm-global`.
 
-After pushing from the laptop: `ssh surface chezmoi update`.
+After pushing from the laptop: `ssh surface chezmoi update --force` (Claude rewrites
+surface's `settings.json` on plugin installs; the repo version wins).
+
+Work shell helpers (`gitlab`, `setup-helm`, `getme`, `bastion`, `stratumn`) live in
+the tracked `~/.config/zsh/work.zsh`, sourced by the laptop's `.zshrc` and surface's
+`.zshenv`. Edit them there, not in `.zshrc`.
+
+Surface state that is NOT in the repo (copied by hand; redo on a rebuild):
+- `~/.config/zsh/secrets.zsh`, `~/.config/glab-cli/config.yml`, `~/.config/affine-mcp/`
+- git SSH keys (github, heka and stratumn GitLab) + their `~/.ssh/config` blocks
+  (no `ProxyJump hetzner` there: surface reaches port 22 directly)
+- `~/.claude.json` `mcpServers` and `~/.claude/.credentials.json` `mcpOAuth` /
+  `pluginSecrets`, merged from the laptop; Docket MCP in `~/.codex/config.toml`
+- `~/.codex/auth.json` (API key), `~/.stratumn/config`
+- stratumn CLI snapshot in `~/.local/share/stratumn-cli` (`STRATUMN_CLI_DIR`); the
+  CLI is not on master. Refresh: `rsync -a --delete --exclude node_modules
+  ~/stratumn/stratumn/platform/stratumn/tooling/cli/ surface:.local/share/stratumn-cli/`
+  then `bun install` there.
+- AWS SSO: surface never logs in. The laptop's `sso-guard push` (`sso-push.path`)
+  sends access tokens only to every host in `SSO_GUARD_PUSH` in
+  `~/.config/ccflip/policy.env` (`claude-host surface`); surface runs
+  `~/.local/bin/sso-guard receive`. Never copy the laptop's full `~/.aws/sso/cache`
+  there: its refresh token would rotate the laptop's.
 
 ### System files chezmoi can't track (`/etc`, out of `$HOME`)
 chezmoi only manages paths under `$HOME` — `chezmoi target-path /etc/...` errors
