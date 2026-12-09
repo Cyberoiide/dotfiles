@@ -157,6 +157,22 @@ Not `~/.claude/settings.local.json`: Claude reads that only when the project is
 `~` itself. The laptop gets the same env from T3 provider settings and ccflip's
 `~/.claude/bedrock.env`.
 
+T3 on surface (`t3code.service`, user unit) needs more than that, because it judges
+"signed in" from the Agent SDK init result, which only sees the real process env:
+- Claude provider binary = `claude-bedrock` (set in `~/.t3/userdata/settings.json`
+  → `providerInstances.claudeAgent.config.binaryPath`). It's a hand-made sh wrapper
+  in `~/.local/bin` that sources `~/.claude/bedrock.env` and `secrets.zsh` (github
+  plugin MCP reads `$GITHUB_PERSONAL_ACCESS_TOKEN`), then execs `claude`.
+- `/usr/local/bin/claude-bedrock` symlink (root): `t3 serve` resolves binary names
+  on its own PATH (`/usr/local/bin:/usr/bin:/bin`), not the login shell's.
+- `~/.config/systemd/user/t3code.service.d/path.conf` adds `~/.local/bin` etc.
+  (that's how T3 finds `codex`).
+- Grafana plugin MCP runs `docker`: `bosle` is in the `docker` group, plus a
+  `setfacl u:bosle:rw /var/run/docker.sock` until the user manager restarts (the
+  ACL is lost when docker restarts; the group then covers it).
+After changing any of it: `systemctl --user restart t3code.service`, then wait about
+90 s for the relay tunnel before T3 answers again.
+
 Hook and statusline commands in `settings.json` use `$HOME`, never `/home/cbosle`,
 so they work for every user. Tools on surface are user-level binaries in
 `~/.local/bin` (no sudo); codex is in `~/.npm-global`.
