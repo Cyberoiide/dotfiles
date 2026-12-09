@@ -71,7 +71,8 @@ getme () {
 
 stratumn() {                    # internal CLI; use `stratumn kube` for private EKS access
   (
-    cd "$HOME/stratumn/stratumn/platform/stratumn/tooling/cli" || return
+    # STRATUMN_CLI_DIR: surface runs a snapshot outside the repo (the CLI is not on master)
+    cd "${STRATUMN_CLI_DIR:-$HOME/stratumn/stratumn/platform/stratumn/tooling/cli}" || return
     bun run src/index.ts "$@"
   )
 }
