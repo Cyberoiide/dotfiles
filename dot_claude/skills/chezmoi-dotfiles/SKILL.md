@@ -123,13 +123,36 @@ claude mcp add --scope user --transport http outline-darkfindr https://docs.quie
   -H "Authorization: Bearer $OUTLINE_DARKFINDR_API_KEY"
 ```
 
-### claude-host (cloud EC2) — skills only
+### Skills: every machine, Claude Code and Codex
+Codex reads user skills from `~/.agents/skills` (it follows symlinks), Claude Code
+from `~/.claude/skills`. Each skill is real in one of them and linked from the other,
+on the laptop, surface and claude-host alike:
+- **Lock-managed** (`npx skills`, sources in `~/.agents/.skill-lock.json`: remotion,
+  supabase, antialgorithm, apple-design, design-taste-frontend…): real in
+  `~/.agents/skills`, linked into `~/.claude/skills` by the tool. Not in chezmoi. On a
+  machine that lacks one: `npx skills add <source> -g -a codex -a claude-code -y -s <name>`.
+- **Hand-made** (affine-mcp, ig-*, web-search, darkfindr, glab-cli…): real in
+  `~/.claude/skills`, tracked; `~/.agents/skills/<name>` is a tracked symlink
+  `../../.claude/skills/<name>`. video-edit-* and composio-cli are the other way round.
+- caveman-*: `~/.agents/skills` only (Claude has the caveman plugin).
+- ponytail, logo-design: Codex links into the Claude plugin marketplaces
+  (`symlink_*.tmpl`; logo-design falls back to claude-host's `~/.claude/skills` copy).
+- Git repos, per machine, untracked: clear-ui (laptop: link to `~/Developer/clear-ui`;
+  elsewhere `npx skills add Cyberoiide/clear-ui`), codixel (`npx skills add
+  mankidev/codixel` off the laptop), tiktok-to-maps (private: `git clone` where github
+  ssh works; claude-host has a copy). Their Codex link is made by hand on the laptop.
+Old copies in `~/.codex/skills` (pre-`.agents` Codex) moved to
+`~/.codex/skills-old-20261209`; keep only `.system` there.
+New hand-made skill: write it in `~/.claude/skills/<name>`, then
+`ln -s ../../.claude/skills/<name> ~/.agents/skills/<name>` and
+`chezmoi add ~/.claude/skills/<name> ~/.agents/skills/<name>`.
+
+### claude-host (cloud EC2) — skills and teams-lite
 claude-host (`ssh claude-host`, user `claude`) also runs chezmoi on this repo, but a
 `{{ if eq .chezmoi.username "claude" }}` block in `.chezmoiignore` limits it to
-the `affine-mcp` and `teams-approve` skills plus `~/.local/bin/teams-post` and
-`teams-mr-posted`. The laptop's `.ssh`, `.aws`, `.kube`, `.zshrc` never land there.
-To share another skill, add `!.claude/skills/<name>` and `!.claude/skills/<name>/**`
-to that block. A file that must differ per host is a `.tmpl` with
+every skill (`.claude/skills/**`, `.agents/**`) plus `~/.local/bin/teams-post`,
+`teams-mr-posted` and the teams-lite drop-ins. The laptop's `.ssh`, `.aws`, `.kube`,
+`.zshrc` never land there. A file that must differ per host is a `.tmpl` with
 `{{ if eq .chezmoi.username "claude" }}` (see `executable_teams-post.tmpl`).
 
 After pushing from the laptop, update the host:
@@ -200,6 +223,55 @@ Surface state that is NOT in the repo (copied by hand; redo on a rebuild):
   `~/.config/ccflip/policy.env` (`claude-host surface`); surface runs
   `~/.local/bin/sso-guard receive`. Never copy the laptop's full `~/.aws/sso/cache`
   there: its refresh token would rotate the laptop's.
+
+### Known gaps (audit 2026-12-09)
+
+**ccflip on surface (2026-12-09): installed, Bedrock tier only.**
+- `~/Projects/ccflip` + `install.sh`, claude-swap pinned to `0.25.0` (the laptop's;
+  ccflip is tested against it). `cswap-auto` and `ccflip-watch` units run.
+  `install.sh` links `bin/aws`; it is removed again on surface (it would start a
+  login on a box that must never log in).
+- `~/.config/ccflip/policy.env`: the laptop's, without `SSO_GUARD_PUSH`.
+- `~/.claude/bedrock.env`: the tier env, plus `ANTHROPIC_DEFAULT_OPUS_MODEL`.
+- Shim: `~/.local/lib/ccflip-shim/claude` -> `bin/claude-shim`, first on PATH in
+  `dot_zshenv` and in `t3code.service.d/path.conf`. Every bare `claude` goes
+  through ccflip.
+- T3 binary path: `/home/bosle/.local/bin/claude-t3` (sources `secrets.zsh`, execs
+  ccflip). Replaces `claude-bedrock`; backup in `settings.json.bak-ccflip`.
+  `/usr/local/bin/claude-bedrock` (root) is now unused.
+- No account in cswap yet, so every launch logs
+  `ccflip: no usable subscription account -> Bedrock`.
+To finish, in this order:
+1. On the laptop: `claude setup-token` as the sia account, then on surface
+   `cswap add-token <token>` and `cswap map <sia email> /home/bosle`. The map
+   matters: a setup-token account can't read the usage API, and ccflip uses such
+   an account only for its own mapped dirs.
+2. sudo on surface: remove the `env` block from
+   `/etc/claude-code/managed-settings.json` (keep `awsAuthRefresh`). Managed env is
+   applied inside claude after ccflip unsets it, so it forces Bedrock on every
+   launch. Do this only after step 1: one claude-mem worker has no shim on PATH and
+   no Bedrock env, and it relies on the managed env.
+3. `rm /usr/local/bin/claude-bedrock ~/.local/bin/claude-bedrock`.
+
+**Laptop sia login is dead (2026-12-09).** `~/.claude/.credentials.json` has
+`expiresAt: 0`, and `cswap list` shows sia as `no credentials`. `ccflip who` shows every
+laptop session on Bedrock. Fix: `/login` as sia in `claude`, then `cswap add`.
+
+**Laptop config not in the repo** (lost on a rebuild):
+- `~/.claude/bedrock.env`, `~/.config/ccflip/policy.env` (no secrets)
+- `sso-push.path`, `sso-push.service`, `ccflip-watch.service`, `cswap-auto.service`
+  (install.sh copies the last two; the sso-push pair is manual), the `ccflip`,
+  `ccflip-watch`, `ccflip-statusline`, `aws` symlinks (install.sh makes them)
+- LiteLLM Bedrock gateway: `~/.config/litellm/config.yaml`, `gpt56_bedrock.py`,
+  `litellm-bedrock.service`, `~/.local/bin/claudex`. `~/.config/litellm/env` has
+  the master key: secrets.zsh territory, not the repo.
+- `docket-agent.service`
+
+**Leftovers.** surface has a failed transient `aws-sso-login.service` from 2026-12-05
+(a device-code login nobody answered). The managed `awsAuthRefresh` starts one each
+time the pushed token lapses. A device-code login there would also create
+surface's own refresh token, against the "surface never logs in" rule.
+claude-host has `ccflip` but no `cswap`.
 
 ### System files chezmoi can't track (`/etc`, out of `$HOME`)
 chezmoi only manages paths under `$HOME` — `chezmoi target-path /etc/...` errors
