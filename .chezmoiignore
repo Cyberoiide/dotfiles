@@ -114,6 +114,9 @@ README.md
 !.config
 !.config/rtk
 !.config/rtk/**
+.config/zsh/*
+!.config/zsh
+!.config/zsh/work.zsh
 {{- else }}
 # Surface-only files: the laptop keeps its own settings.local.json and has no .zshenv
 .zshenv

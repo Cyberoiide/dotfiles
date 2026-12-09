@@ -5,6 +5,8 @@ export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
 
 # Untracked tokens (GitLab etc.), same file as on the laptop: chmod 600, never committed.
 [ -r "$HOME/.config/zsh/secrets.zsh" ] && . "$HOME/.config/zsh/secrets.zsh"
+# Work helpers shared with the laptop: gitlab, setup-helm, getme, bastion.
+[ -r "$HOME/.config/zsh/work.zsh" ] && . "$HOME/.config/zsh/work.zsh"
 
 if [[ -o interactive ]]; then
   alias kubectl="kubecolor" k="kubecolor" ktx="kubectx" kns="kubens"
