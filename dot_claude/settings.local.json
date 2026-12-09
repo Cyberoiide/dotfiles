@@ -1,0 +1,8 @@
+{
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_PROFILE": "code-assist-admin",
+    "AWS_REGION": "eu-west-1",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+  }
+}

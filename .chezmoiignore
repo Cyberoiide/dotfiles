@@ -82,5 +82,42 @@ README.md
 .config/systemd/user/teams-lite-app.service.d
 {{- end }}
 
+# surface (Debian homelab box, user "bosle"): the coding setup only.
+# Its ~/.zshrc belongs to Ansible (homelab server_shell role), so PATH and env
+# go in ~/.zshenv. Laptop-only files (sway, ssh, zshrc…) never land there.
+{{- if eq .chezmoi.username "bosle" }}
+*
+.*
+!.zshenv
+!.agents
+!.agents/**
+.claude/*
+!.claude
+!.claude/CLAUDE.md
+!.claude/RTK.md
+!.claude/.i-have-adhd-always
+!.claude/settings.json
+!.claude/settings.local.json
+!.claude/hooks
+!.claude/hooks/**
+!.claude/rules
+!.claude/rules/**
+!.claude/skills
+!.claude/skills/**
+.aws/*
+!.aws
+!.aws/config
+.kube/*
+!.kube
+!.kube/config
+.config/*
+!.config
+!.config/rtk
+!.config/rtk/**
+{{- else }}
+# Surface-only files: the laptop keeps its own settings.local.json and has no .zshenv
+.zshenv
+{{- end }}
+
 # own git repo: github.com/Cyberoiide/tiktok-to-maps
 .claude/skills/tiktok-to-maps

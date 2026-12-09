@@ -1,0 +1,11 @@
+# Surface only (see .chezmoiignore). ~/.zshrc there is Ansible-managed, so
+# PATH and shell additions live here. zsh reads this for every shell, login or not,
+# which is also how T3 Code finds claude and codex.
+export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"
+
+# Untracked tokens (GitLab etc.), same file as on the laptop: chmod 600, never committed.
+[ -r "$HOME/.config/zsh/secrets.zsh" ] && . "$HOME/.config/zsh/secrets.zsh"
+
+if [[ -o interactive ]]; then
+  alias kubectl="kubecolor" k="kubecolor" ktx="kubectx" kns="kubens"
+fi
