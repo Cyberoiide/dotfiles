@@ -149,8 +149,13 @@ rules, skills), `~/.agents/skills`, `~/.aws/config`, `~/.kube/config`,
 - `dot_zshenv` — PATH (`~/.local/bin`, `~/.npm-global/bin`), sources
   `~/.config/zsh/secrets.zsh`, kube aliases. Surface's `~/.zshrc` is owned by
   Ansible (homelab `server_shell` role), so shell additions go here, not there.
-- `dot_claude/settings.local.json` — Bedrock env (`CLAUDE_CODE_USE_BEDROCK`,
-  `AWS_PROFILE=code-assist-admin`). Ignored on the laptop, which keeps its own.
+
+Bedrock env on surface lives in `/etc/claude-code/managed-settings.json` (root,
+outside chezmoi): `CLAUDE_CODE_USE_BEDROCK`, `AWS_PROFILE=code-assist-admin`,
+`AWS_REGION`, `ANTHROPIC_DEFAULT_OPUS_MODEL`, and a device-code `awsAuthRefresh`.
+Not `~/.claude/settings.local.json`: Claude reads that only when the project is
+`~` itself. The laptop gets the same env from T3 provider settings and ccflip's
+`~/.claude/bedrock.env`.
 
 Hook and statusline commands in `settings.json` use `$HOME`, never `/home/cbosle`,
 so they work for every user. Tools on surface are user-level binaries in

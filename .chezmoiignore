@@ -97,7 +97,6 @@ README.md
 !.claude/RTK.md
 !.claude/.i-have-adhd-always
 !.claude/settings.json
-!.claude/settings.local.json
 !.claude/hooks
 !.claude/hooks/**
 !.claude/rules
@@ -118,7 +117,7 @@ README.md
 !.config/zsh
 !.config/zsh/work.zsh
 {{- else }}
-# Surface-only files: the laptop keeps its own settings.local.json and has no .zshenv
+# Surface-only file: the laptop has no .zshenv
 .zshenv
 {{- end }}
 
