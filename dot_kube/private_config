@@ -7,8 +7,8 @@ clusters:
     name: arn:aws:eks:eu-west-1:248744973744:cluster/thor
   - cluster:
         certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUMvakNDQWVhZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFWTVJNd0VRWURWUVFERXdwcmRXSmwKY201bGRHVnpNQjRYRFRJek1UQXdOekV4TkRBeU9Gb1hEVE16TVRBd05ERXhOREF5T0Zvd0ZURVRNQkVHQTFVRQpBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUJBTFNrCnZVRW0rNWZuVlFzeTJMZWJ2N2ZuS2tGRVRBVjkyMk5hbzJIWGxlc1RER01GVkxuYmxxLytxTEJMZGpxbmZMdFAKQ1pRR0RqQkY1Y1Z4KzRZM2pQbFdraWE3UE94RHlMcDJkak84cENQQWplR0N3S1FtdFAxcXpQdHRMUWJYa054SwpjWDVmUW51QXE3TTRxYjMwMVk2Y2xQa2V4NFpGNVl3WVR1Y0VpSGdEZktIeTJSb2g3TGFvZUVCaU12VkhJMW1DCmRpSkI1K05SSmpVUXBJNlNiREVBd2MxbmlGSXYyUG51Z3ZweGhNcmsvUlpGV2trb2dQN3IvZTQyejc5Tm15N3cKbkR6NGZYOXJNYU5EMS9ueCtQNk42dkZDQW5rWDBkb28zNER6eVZUUnhPOHNPckdpZE9kRWJTdFh5a1Z0QTRFYgo1N095UkI3YXUrTW4waHVLNDVjQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWRFd0VCCi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZQTFFjbVB4NklxaHJpcThGVWdNSXBtOVVKYmpNQlVHQTFVZEVRUU8KTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBQkpSaXZYOHpQK3RFUS9PYnYrRAo2OVM1OEE0SmpsTGJFSEZLRDBpZFRlakNkRXZjQ1VDNkZKZGpBL2NMUjhoSi9tM0NHTFVqR0Q5UUZPU21Tb3VhCnMwUEdMUGtNa3ZnUnNvdjN5THlEZ2lwemFDbGpTZmVKL1VmSjQybGdzcGhYYk1QMm5IWXBMLzg3Z0l5OWJxMmkKNEhjK25KbVpoaWorUEYxKy9sRXZQTDkwUWxhZldmcnpZcXltTGpOVjU0aTFqa3Y3ZGNYbU04dGpXT0hubE1NVwpzT2p4Q2o0Ui9XWmRWM09lSXl6bGlhY3JKV2xOK3lXMDdhU0I0TWxUUWQ1R1QwVTErbGk0aDZaV3RRU0MwQXhECmp5cHdFRlMwNm8ya2pYQjVUaEYxQVFMTEhReWhlbzBwRnBWazdvZXhvNUR0T2pkTEZ5KzdzT3RiOEdlMkVCckQKb0lBPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
-        server: https://248C3177F6A9B7C325591EEDB6B6E92F.gr7.eu-west-1.eks.amazonaws.com
         proxy-url: http://localhost:1234
+        server: https://248C3177F6A9B7C325591EEDB6B6E92F.gr7.eu-west-1.eks.amazonaws.com
     name: arn:aws:eks:eu-west-1:485211018811:cluster/thor
   - cluster:
         certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJQm8yMWEzWmVLT1V3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpBeU1EVXhNRFV4TVRaYUZ3MHpOakF5TURNeE1EVTJNVFphTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUUNpVGJBVlB0OHpMdzZ3NVJrUUdRTVdoSEwva0JLR2FnRWpMOUpyaDM5WU11OWZSdnFFbW0xQUpRSHUKelhMbjBCbjl2RDlObXFUdGJISkRqVGxqb1dkWDVSQzhFcXdMZWQ2UlQ2bno2V29ydVdtSjZERnFubURYc2ZSYwppZUlYa09sbmd3V1ZvWlM1V2pOK1Z3K2J2aHdVZFlnNlhsYUJqanphZzh3Ry9vYjV1WXRrdGFNUTVrV29ZTHA2CmFacmlSSmJPWXprV2hIbUFnRDd2WW9HWWdxRWZtTzA4Z1liRytjTDRldTJGczV4d0tnWlYwZU5pZlp5TzhkNFAKR1RpVFcycm1Oek9uT3lsUlhQajBITzlsK01YbmpsRWdHTDB5bktJWEZOU1VlemwzdWxJaDZYQTlEVzJmaWMyYgpqbWNTWGVIWkxRU3ZxdHJRY0dHN0g2aWdVaVBIQWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJUMWQzck1LRkFELzNMWVljUzVuTG9MMk1yTTd6QVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQTlET3htRXEyMwpMYzhmYXBzaFdOZjRJN1duK3JKZTJtWk43b1l6YTZFZFNzVWJOWjNLT0YxU0NpR3ExY0U5Y3lpTzg5VEozVUhHCmNZa1ErakxhaldTR2FHd0duNTAxaHJ2S3YvMUhGcURsdVY1Zk4wMG9Xb2g4ZjVqYzU2Unp4N01WaURsQWlhUEUKaGxmSEFuSGRSRlBya3FWUDh1ZDlQWllZV3lRenJwNUNmYlpnTXFYbitNZ3cvSXdBZ1BleEQ4bkRqVjd4ZUhCdgo2VmoxYzhFcjRFb3BCR3NoOS9RVGN2RndaLzNhU1hoR2E1YWFOcXRnTW1LT3pldFRzbGJyWlpxdTd5SXlqUGZJCjRkalk3ZnlJZ2c0Yjdpam9HRDRCaWtUcnlRTkR6YlBoS2o3R2prTU8wUHJzT3o3cE16SVFJa0ZBY0EycytNd0IKMVNyeWk4cHhyU3F1Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
@@ -150,6 +150,10 @@ contexts:
         user: minikube
     name: minikube
   - context:
+        cluster: arn:aws:eks:eu-west-1:718636497313:cluster/odin
+        user: arn:aws:eks:eu-west-1:718636497313:cluster/odin
+    name: odin
+  - context:
         cluster: prefix-test
         namespace: default
         user: prefix-test
@@ -161,8 +165,8 @@ contexts:
     name: sia-common-tooling
   - context:
         cluster: arn:aws:eks:eu-west-1:485211018811:cluster/thor
-        user: arn:aws:eks:eu-west-1:485211018811:cluster/thor
         namespace: metabase
+        user: arn:aws:eks:eu-west-1:485211018811:cluster/thor
     name: stratumn-demo
   - context:
         cluster: arn:aws:eks:eu-west-1:485211018811:cluster/thor
@@ -203,7 +207,7 @@ contexts:
         namespace: review-756
         user: arn:aws:eks:eu-west-1:983411714382:cluster/thor
     name: stratumn-staging
-current-context: heka-obelix-prod
+current-context: stratumn-release-us
 kind: Config
 users:
   - name: arn:aws:eks:eu-west-1:248744973744:cluster/thor
@@ -242,6 +246,8 @@ users:
             env:
               - name: AWS_PROFILE
                 value: stratumn-demo
+            interactiveMode: IfAvailable
+            provideClusterInfo: false
   - name: arn:aws:eks:eu-west-1:491085389141:cluster/ctx-1770288676
     user:
         exec:
@@ -409,7 +415,9 @@ users:
             apiVersion: client.authentication.k8s.io/v1beta1
             args:
               - -c
-              - "hekactl connect bastion --profile heka-obelix-dev --provider aws --region eu-west-1 --port 43059 > /dev/null;\naws --region eu-west-1 eks get-token --cluster-name heka-1699367532 --profile heka-obelix-dev;"
+              - |-
+                hekactl connect bastion --profile heka-obelix-dev --provider aws --region eu-west-1 --port 43059 > /dev/null;
+                aws --region eu-west-1 eks get-token --cluster-name heka-1699367532 --profile heka-obelix-dev;
             command: /bin/sh
             env: null
             interactiveMode: IfAvailable
@@ -420,7 +428,9 @@ users:
             apiVersion: client.authentication.k8s.io/v1beta1
             args:
               - -c
-              - "hekactl connect bastion --profile heka-obelix-prod --provider aws --region eu-west-1 --port 38795 > /dev/null;\naws --region eu-west-1 eks get-token --cluster-name heka-1695371732 --profile heka-obelix-prod;"
+              - |-
+                hekactl connect bastion --profile heka-obelix-prod --provider aws --region eu-west-1 --port 38795 > /dev/null;
+                aws --region eu-west-1 eks get-token --cluster-name heka-1695371732 --profile heka-obelix-prod;
             command: /bin/sh
             env: null
             interactiveMode: IfAvailable
@@ -431,7 +441,9 @@ users:
             apiVersion: client.authentication.k8s.io/v1beta1
             args:
               - -c
-              - "hekactl connect bastion --profile prefix-dev --provider aws --region eu-west-1 --port 34205 > /dev/null;\naws --region eu-west-1 eks get-token --cluster-name heka-1762267053 --profile prefix-dev;"
+              - |-
+                hekactl connect bastion --profile prefix-dev --provider aws --region eu-west-1 --port 34205 > /dev/null;
+                aws --region eu-west-1 eks get-token --cluster-name heka-1762267053 --profile prefix-dev;
             command: /bin/sh
             env: null
             interactiveMode: IfAvailable

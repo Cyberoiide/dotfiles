@@ -6,7 +6,7 @@ sso_registration_scopes = sso:account:access
 [profile code-assist-admin]
 sso_session = heka
 sso_account_id = 200915316631
-sso_role_name = AdministratorAccess
+sso_role_name = AWSAdministratorAccess
 region = eu-west-1
 
 [profile code-assist-advanced]
@@ -18,13 +18,13 @@ region = eu-west-1
 [profile agentcore-dev]
 sso_session = heka
 sso_account_id = 287084412298
-sso_role_name = AdministratorAccess
+sso_role_name = AWSAdministratorAccess
 region = eu-west-1
 
 [profile agentcore-prod]
 sso_session = heka
 sso_account_id = 293645432938
-sso_role_name = AdministratorAccess
+sso_role_name = AWSAdministratorAccess
 region = eu-west-1
 
 [profile heka-obelix-dev]
@@ -36,19 +36,19 @@ region = eu-west-1
 [profile heka-obelix-prod]
 sso_session = heka
 sso_account_id = 562492594052
-sso_role_name = AdministratorAccess
+sso_role_name = AWSAdministratorAccess
 region = eu-west-1
 
 [profile heka-obelix-prod-us]
 sso_session = heka
 sso_account_id = 668318663845
-sso_role_name = AdministratorAccess
+sso_role_name = AWSAdministratorAccess
 region = eu-west-1
 
 [profile prefix-dev]
 sso_session = heka
 sso_account_id = 236032564014
-sso_role_name = AdministratorAccess
+sso_role_name = AWSAdministratorAccess
 region = eu-west-1
 
 
@@ -144,5 +144,11 @@ region = eu-west-1
 [profile stratumn-gitlab]
 sso_session = stratumn
 sso_account_id = 443370718687
+sso_role_name = AdministratorAccess
+region = eu-west-1
+
+[profile stratumn-management]
+sso_session = stratumn
+sso_account_id = 721460162784
 sso_role_name = AdministratorAccess
 region = eu-west-1
