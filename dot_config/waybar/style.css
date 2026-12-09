@@ -63,6 +63,7 @@
 #custom-keyboard-layout,
 #custom-kube,
 #custom-ec2-claude,
+#custom-surface,
 #idle_inhibitor,
 #cpu,
 #memory,
@@ -128,15 +129,18 @@
     border-radius: 5px;
 }
 
-#custom-ec2-claude.healthy {
+#custom-ec2-claude.healthy,
+#custom-surface.healthy {
     color: #a3be8c;
 }
 
-#custom-ec2-claude.warning {
+#custom-ec2-claude.warning,
+#custom-surface.warning {
     color: orange;
 }
 
-#custom-ec2-claude.critical {
+#custom-ec2-claude.critical,
+#custom-surface.critical {
     color: red;
     animation-name: blink-critical;
     animation-duration: 2s;
@@ -145,7 +149,8 @@
     animation-direction: alternate;
 }
 
-#custom-ec2-claude.offline {
+#custom-ec2-claude.offline,
+#custom-surface.offline {
     color: @highlight;
 }
 

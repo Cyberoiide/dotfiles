@@ -71,6 +71,7 @@
         "custom/keyboard-layout",
         "custom/kube",
         "custom/ec2-claude",
+        "custom/surface",
         "idle_inhibitor",
         "cpu",
         "memory",
@@ -100,10 +101,17 @@
     },
 
     "custom/ec2-claude": {
-        "exec": "~/.config/waybar/scripts/ec2-claude.sh",
+        "exec": "~/.config/waybar/scripts/host-status.sh claude-host",
         "return-type": "json",
         "interval": 30,
         "on-click": "footclient -T waybar_claude -e ssh claude-host"
+    },
+
+    "custom/surface": {
+        "exec": "~/.config/waybar/scripts/host-status.sh surface",
+        "return-type": "json",
+        "interval": 30,
+        "on-click": "footclient -T waybar_surface -e ssh surface"
     },
 
     "idle_inhibitor": {
