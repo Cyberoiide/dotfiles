@@ -1,0 +1,25 @@
+{{- if and (eq .chezmoi.os "linux") (or (eq .chezmoi.arch "amd64") (eq .chezmoi.arch "arm64")) -}}
+#!/bin/sh
+set -eu
+
+scw="$PWD/.local/bin/scw"
+config=${SCW_CONFIG_PATH:-${XDG_CONFIG_HOME:-"$PWD/.config"}/scw/config.yaml}
+organization_id=72a21361-663d-45ca-af6f-d1de34f61cbe
+project_id=1b48415a-67ba-4eec-9575-1deca4bc92af
+unset SCW_PROFILE
+
+if [ ! -e "$config" ]; then
+    umask 077
+    mkdir -p -- "$(dirname -- "$config")"
+    (set -C; printf '{}\n' > "$config")
+fi
+
+if [ "$("$scw" -c "$config" config get default-organization-id -o json 2>/dev/null)" = "\"$organization_id\"" ] &&
+   [ "$("$scw" -c "$config" config get default-project-id -o json 2>/dev/null)" = "\"$project_id\"" ]; then
+    exit 0
+fi
+
+exec "$scw" -c "$config" config set \
+    default-organization-id="$organization_id" \
+    default-project-id="$project_id"
+{{- end }}

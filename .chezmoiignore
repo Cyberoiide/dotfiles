@@ -65,6 +65,7 @@ README.md
 !.local/bin/teams-post
 !.local/bin/teams-mr-posted
 !.local/bin/scw
+!scaleway-defaults.sh
 # teams-lite: its web front on the NetBird address, on :19440 (MYS-144)
 .config/*
 !.config
@@ -95,6 +96,7 @@ README.md
 !.local
 !.local/bin
 !.local/bin/scw
+!scaleway-defaults.sh
 !.agents
 !.agents/**
 .claude/*
