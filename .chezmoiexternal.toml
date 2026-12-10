@@ -1,0 +1,12 @@
+{{- $version := "2.68.0" -}}
+{{- $checksums := dict
+    "amd64" "ccae8d0b4701a8e32f0808b72372c5b8a27fd3a87e268b27bed1b3d02ab9cdf7"
+    "arm64" "c2b98439b1a1be41daa7c628118bbc717983c2064521cee2342548220dca8584"
+-}}
+{{- if and (eq .chezmoi.os "linux") (hasKey $checksums .chezmoi.arch) }}
+[".local/bin/scw"]
+type = "file"
+url = "https://github.com/scaleway/scaleway-cli/releases/download/v{{ $version }}/scaleway-cli_{{ $version }}_linux_{{ .chezmoi.arch }}"
+executable = true
+checksum.sha256 = "{{ index $checksums .chezmoi.arch }}"
+{{- end }}

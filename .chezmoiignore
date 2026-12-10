@@ -2,6 +2,7 @@
 README.md
 
 .config/zsh/secrets.zsh
+.config/scw
 
 # Wallpaper binaries (EndeavourOS defaults, re-downloadable)
 .config/sway/*.png
@@ -63,6 +64,7 @@ README.md
 !.local/bin
 !.local/bin/teams-post
 !.local/bin/teams-mr-posted
+!.local/bin/scw
 # teams-lite: its web front on the NetBird address, on :19440 (MYS-144)
 .config/*
 !.config
@@ -88,6 +90,11 @@ README.md
 *
 .*
 !.zshenv
+.local/*
+.local/bin/*
+!.local
+!.local/bin
+!.local/bin/scw
 !.agents
 !.agents/**
 .claude/*
