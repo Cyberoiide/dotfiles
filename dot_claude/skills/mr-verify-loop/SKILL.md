@@ -33,7 +33,22 @@ Repeat until a round has zero findings. Count the rounds.
    - Before each fix, check the finding against the code. A finding that is wrong (the caller does not exist, the case cannot happen) is rejected, not fixed. Write down why.
    - A finding that needs a decision only cbosle can make (scope change, product behavior): stop the loop and ask him.
 4. **Check locally.** Run the repo's own tests, lint and format for the files you touched (read the README / Makefile / `.gitlab-ci.yml` to find them).
-5. **Push.** One commit per round, message `fix: address review round <N>`. Push to the MR branch.
+5. **Push.** One commit per round. The message says what the round found and fixed, so cbosle can read the log without opening the diff. Never just "address review round N".
+   - Subject: `fix: <the main fix, in a few words>` (under 72 characters). Example: `fix: retry token refresh once, escape ticket titles`.
+   - Body: one line per fixed finding, `- <file or area>: <what was wrong> -> <what changed>`. Then `Rejected:` with one line per rejected finding and its reason, if any. Last line: `Review round <N>.`
+   - Example:
+
+     ```
+     fix: retry token refresh once, escape ticket titles
+
+     - lib/auth.mjs: expired token failed the request -> refresh and retry once
+     - public/app.js: ticket title rendered as HTML -> set as text
+     Rejected:
+     - "null check on cfg.url": loadConfig always sets it
+     Review round 2.
+     ```
+
+   Push to the MR branch.
 6. Go back to 1.
 
 Stop and ask cbosle when:
@@ -71,7 +86,7 @@ Then handle each job by status:
 
 | Status | Action |
 |---|---|
-| `failed`, `allow_failure` false | Read the log: `glab ci trace <job-id> -R git.sia.partners/<group/project>`. Caused by the MR: fix it, then go back to **step 1** (the fix is new code, so it gets reviewed). Flaky or infra (runner died, timeout, network, registry 5xx): retry once with `glab api --hostname git.sia.partners -X POST "projects/<path>/jobs/<id>/retry"`. Fails again the same way: tell cbosle. |
+| `failed`, `allow_failure` false | Read the log: `glab ci trace <job-id> -R git.sia.partners/<group/project>`. Caused by the MR: fix it, commit with a message that names the failing job and the fix (`fix(ci): <job>: <what changed>`), then go back to **step 1** (the fix is new code, so it gets reviewed). Flaky or infra (runner died, timeout, network, registry 5xx): retry once with `glab api --hostname git.sia.partners -X POST "projects/<path>/jobs/<id>/retry"`. Fails again the same way: tell cbosle. |
 | `failed`, `allow_failure` true | Read the log once. Fix it if the MR caused it. Otherwise leave it and mention it at the end. |
 | `manual` | Play it: `glab api --hostname git.sia.partners -X POST "projects/<path>/jobs/<id>/play"`. Then wait again. Exception below. |
 | `canceled`, `skipped` blocking the pipeline | Find why (often a manual job before it). Play or retry what unblocks it. |
