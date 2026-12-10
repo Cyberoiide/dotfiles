@@ -21,7 +21,7 @@ Uncommitted or unpushed work? Commit and push it first. The loop reviews what is
 
 ## 1. Review loop
 
-Repeat until a round has zero findings. Count the rounds.
+Repeat until a round has zero findings. There is no round limit: keep going until everything is fixed. Count the rounds.
 
 1. **Review.** Start a fresh `general-purpose` subagent (`run_in_background: false`). Its prompt:
    - "Invoke the `ponytail:ponytail-review` skill on the branch `<source>` in `<repo>`, diff `git diff origin/<target>...HEAD`. Return the full report."
@@ -51,10 +51,9 @@ Repeat until a round has zero findings. Count the rounds.
    Push to the MR branch.
 6. Go back to 1.
 
-Stop and ask cbosle when:
-- round 5 still has findings, or
-- the same finding comes back after you fixed it.
+Stop and ask cbosle only when the same finding comes back after you fixed it.
 That means the review and the fix disagree, and more rounds will not settle it.
+A high round count alone is never a reason to stop.
 
 ## 2. Pipeline
 
@@ -104,4 +103,4 @@ Only when the last review round was clean AND the pipeline of the last commit pa
 
 Then stop and wait for his answer. After his yes, use the teams-approve skill to offer the approval ping.
 
-Not ready yet? Say what is left in one line (round 5 hit, job X failing for infra reasons, manual deploy waiting for his OK). Never say "ready" in that case.
+Not ready yet? Say what is left in one line (a finding came back after its fix, job X failing for infra reasons, manual deploy waiting for his OK). Never say "ready" in that case.
