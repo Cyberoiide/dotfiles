@@ -66,7 +66,9 @@ LANGUAGES = [x for x in os.environ.get("BLURT_LIVE_LANGS", "fr,en").split(",") i
 MAX_STREAM_SECONDS = float(os.environ.get("BLURT_LIVE_MAX_SECONDS", "300"))
 KEY_FILE = os.path.join(C.CONFIG_DIR, "openai.key")
 # Parakeet on the Surface over NetBird (MYS-289, homelab role parakeet_server): the
-# model T3 uses for voice. Tried when the live session fails, before the slow local model.
+# model T3 uses for voice. It goes first; the slow local model runs only if it fails.
+# The OpenAI live session is off unless BLURT_LIVE_OPENAI=1 (it then goes before Parakeet).
+OPENAI_LIVE = os.environ.get("BLURT_LIVE_OPENAI") == "1"
 PARAKEET_URL = os.environ.get("BLURT_PARAKEET_URL",
                               "http://100.82.156.208:8177/transcribe")
 
@@ -425,6 +427,9 @@ def install():
     if getattr(D, "_live_installed", False):
         return
     D.WhisperModel = LiveModel
+    if not OPENAI_LIVE:                          # no session ever opens: Parakeet first
+        D._live_installed = True
+        return
 
     R = D.Recorder
     real_start, real_cb, real_stop = R.start, R._callback, R.stop
