@@ -32,6 +32,7 @@ Live check against a wav:                 python3 -m blurt_live --live FILE.wav
 
 import asyncio
 import base64
+import http.client
 import json
 import os
 
@@ -39,6 +40,7 @@ import sys
 import threading
 import time
 import types
+import urllib.parse
 
 import numpy as np
 
@@ -63,6 +65,28 @@ LANGUAGES = [x for x in os.environ.get("BLURT_LIVE_LANGS", "fr,en").split(",") i
 # cap the session aborts and the local model handles it, free.
 MAX_STREAM_SECONDS = float(os.environ.get("BLURT_LIVE_MAX_SECONDS", "300"))
 KEY_FILE = os.path.join(C.CONFIG_DIR, "openai.key")
+# Parakeet on the Surface over NetBird (MYS-289, homelab role parakeet_server): the
+# model T3 uses for voice. Tried when the live session fails, before the slow local model.
+PARAKEET_URL = os.environ.get("BLURT_PARAKEET_URL",
+                              "http://100.82.156.208:8177/transcribe")
+
+
+def parakeet(audio):
+    """Send the clip as 16 kHz float32 PCM to the Parakeet server. Raises on any failure."""
+    u = urllib.parse.urlsplit(PARAKEET_URL)
+    # Short connect timeout: a Surface that is off must not add more than 2 s.
+    conn = http.client.HTTPConnection(u.hostname, u.port, timeout=2)
+    try:
+        conn.connect()
+        conn.sock.settimeout(60)             # 300 s of audio takes a few seconds
+        conn.request("POST", u.path, body=np.asarray(audio, dtype="<f4").tobytes())
+        r = conn.getresponse()
+        body = json.loads(r.read())
+    finally:
+        conn.close()
+    if r.status != 200:
+        raise RuntimeError(f"HTTP {r.status}: {body.get('error')}")
+    return body["text"]
 
 
 def api_key():
@@ -362,8 +386,17 @@ class LiveModel:
                 return ([types.SimpleNamespace(text=text)],
                         types.SimpleNamespace(language=None, language_probability=None))
             except Exception as e:               # noqa: BLE001
-                print(f"[blurt-live] live session failed ({e}); using local model",
+                print(f"[blurt-live] live session failed ({e}); trying parakeet",
                       file=sys.stderr, flush=True)
+        try:
+            t = time.time()
+            text = parakeet(audio)
+            print(f"[blurt-live] parakeet in {time.time() - t:.2f}s", flush=True)
+            return ([types.SimpleNamespace(text=text)],
+                    types.SimpleNamespace(language=None, language_probability=None))
+        except Exception as e:                   # noqa: BLE001
+            print(f"[blurt-live] parakeet failed ({e}); using local model",
+                  file=sys.stderr, flush=True)
         return self._fallback().transcribe(audio, **kw)
 
 
@@ -470,6 +503,19 @@ def _check():
     segs, info = m.transcribe(np.zeros(C.SAMPLE_RATE, dtype=np.float32))
     assert segs == [] and info.language is None, "warmup must short-circuit"
     assert m._local is None, "warmup must not build the local model"
+
+    # A Parakeet server that is down must fail fast, not hang the dictation.
+    global PARAKEET_URL
+    PARAKEET_URL, url = "http://127.0.0.1:9/transcribe", PARAKEET_URL
+    t = time.time()
+    try:
+        parakeet(np.ones(160, dtype=np.float32))
+        raise AssertionError("parakeet must raise when the server is down")
+    except OSError:
+        pass
+    finally:
+        PARAKEET_URL = url
+    assert time.time() - t < 3, "parakeet failure took too long"
 
     # The cost fuse must be a real number and well clear of normal dictation.
     assert MAX_STREAM_SECONDS >= 120, "cap below plausible dictation length"
