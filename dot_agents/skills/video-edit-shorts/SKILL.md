@@ -15,9 +15,11 @@ Short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Most of wh
 | Kind | What it is | Projects | Read |
 |---|---|---|---|
 | **Fast edit** | His own trip footage, cut to music, color-graded, "with aura". He asks for an edit, TikTok, Reel, montage, fast-paced or aura, or sends TikTok links as references. | `~/Videos/trip-edit` (claude-host) | [fast-edit.md](fast-edit.md), then [incremental.md](incremental.md) for the review order |
+| **Music video** | His footage cut to one song, with an old camcorder or VHS look and the lyrics on top. He asks for a music video, a clip, lyrics on top, VHS or an old camera look. | new, none yet | the `video-edit-music-video` skill |
+| **Humor sketch** | A short absurd joke told in a few still shots, where the timing is the joke: a dead pause, then a hard cut out mid-word. He asks for something funny, for humor, a skit or a meme, or sends a reel like DfhtisHRZLe. | new, none yet | the `video-edit-humor` skill |
 | **Faceless** | No footage: every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions. | `~/Developer/shorts/*` (dellpro), code copies in `~/videos/shorts/` (Surface) | the `video-edit-faceless` skill, then the series' `STYLE.md` |
 
-If he only says "a short" about trip footage, it is a fast edit. A short from a story or a tip with no footage is faceless.
+If he only says "a short" about trip footage, it is a fast edit. Lyrics on screen make it a music video. A short from a story or a tip with no footage is faceless.
 
 ## Projects
 
@@ -34,9 +36,9 @@ Load the `video-edit-faceless` skill: the projects, the series, the reference co
 ## Format for all three apps
 
 - 1080×1920, 30 fps, H.264 with AAC audio. MP3 audio in an MP4 plays silently on phones and in upload tools.
-- His shorts run 20 to 60 s: the faceless ones 20 to 40 s (Reddit stories up to 45 s), the fast edit 54 s.
+- His shorts run 15 to 60 s: the faceless ones 20 to 40 s (Reddit stories about 47 s), humor sketches 15 to 20 s, the fast edit 54 s.
 - The apps lay their caption, buttons and progress bar over the bottom and the right edge. Keep titles, captions and faces clear of those, and check one frame against a screenshot of the app before the master.
-- Faceless: no music in the render, he adds a trending sound in the app. Fast edit: the music is the edit, and every cut sits on a kick or snare.
+- Faceless: no music in the render, he adds a trending sound in the app. Meme sound effects are the real clips, fetched from the internet (`video-edit-faceless`, Sound effects and meme sounds). Fast edit: the music is the edit, and every cut sits on a kick or snare.
 
 ## How he works with you on a short
 
@@ -45,6 +47,10 @@ Load the `video-edit` skill too: it holds the general rules and the pitfalls tha
 - **Start with one A/B,** the smallest phone clip or still that shows the exact choice: one title shot for a fast edit, one shot or voice for a faceless short. Then the opening through the first drop. See [incremental.md](incremental.md#review-in-order-of-cost).
 - **Before changing the style, show 1 or 2 screenshot examples** and let him pick.
 - **Send the checked phone file in T3 as soon as it passes,** with the render's cost.
+
+## Story shorts: pace, shots and sound
+
+For a story short (a Reddit or confession story, the blocky town), read [story-reel.md](story-reel.md) first: the two reels cbosle chose on 9 and 10 Dec 2026 as models for storytelling, shots, zooms, captions and sound effects, measured shot by shot. Take their pace (1.4 to 1.8 s a shot), their deadpan characters and their sound design; keep the clay kit look. Measure a new reference the same way with [`ref_scan.py`](ref_scan.py).
 
 ## Write the script of a toy-3D animal short
 

@@ -71,6 +71,25 @@ Taken from every editing thread up to 29 Nov 2026. One line per remark: what he 
 | 9 Dec | confessions | They have something on a little belly that you need to remove | The torso bump in `people.tsx` is gone, in every project and `_kit` |
 | 9 Dec | confessions | Stop the zooms... keep the zooms, it's normal | Camera moves stay as planned |
 | 9 Dec | confessions | Self verify a video, identify visual artifacts, make a verification loop, report to the skill | `artifacts.py` plus the strip review in `video-edit-faceless` (Verify every render), run on every render |
+| 9 Dec | blocky town | (sent myinstants and TikTok links) for the FAHHH, the 67 and huss huss | Meme sounds come from the real clip |
+| 9 Dec | blocky town | For sound effects like that, always go fetch the real sound effect on the internet | `video-edit-faceless`, Sound effects and meme sounds: myinstants first, yt-dlp plus word timestamps for a video link, never TTS |
+| 9 Dec | all shorts | (sent the "kicking kid" reel) very great for storytelling, plans, zooms, captions, story and especially the sound effects; analyze it and improve the shorts skill | `story-reel.md` in `video-edit-shorts`, measured shot by shot, and `ref_scan.py` to measure the next one |
+| 9 Dec | all shorts | I love the fast pace and the funny guys, but we use our own design system, the clay system | Take the reel's pace, deadpan characters and sound; keep the clay kit |
+| 10 Dec | all shorts | (sent the "roommate" reel) love the sound effects here too, the cuts, the plans, the zoom, the story and text and all | Second reference in `story-reel.md`: sound plays an action in a pause of the voice, one hit per item of a tally, a long quiet stretch before the hits |
+| 10 Dec | 01-smelly-coworker | The very fast shot on the feet is super fucking fast; if it's too fast like this, just remove it | No shot under 0.5 s (`story-reel.md`, Shots and pace) |
+| 10 Dec | 01-smelly-coworker | It says T-O and not "to" | Capital keyword chunks are said in lowercase (`spoken()` in the confessions `_kit` `voice.py`, `video-edit-faceless` Voice); the captions keep the capitals |
+| 10 Dec | 01-smelly-coworker | The deodorant has some kind of airplane sound; the transport sound is like an airplane too | Short action sounds or sounds the picture explains; no long hiss, no drive-by (`video-edit-faceless`, Sound effects and meme sounds) |
+| 14 Dec | confessions 11 to 13 | (posts picked by fit, against the score rule) Read the AFFiNE doc carefully first | `video-edit-faceless` `reddit-stories.md`: read the doc first; rank by score, drop poor fits, show the shortlist |
+| 14 Dec | confessions 11 to 13 | Too direct, every sentence is "so this, then that"; so scattered, so unnatural, hard to actually watch; it should sound like someone actually telling a story | `story-reel.md`, Story: told in flowing sentences, no fragment strings |
+| 14 Dec | confessions 11 to 13 | The black and white with the heartbeat lasts too long, over several shots; one to two shots max | `story-reel.md`, Colour: 1 to 2 shots |
+| 14 Dec | confessions 11 to 13 | Before you rewrite everything, give me a very low-quality render of the first one to check | `reddit-stories.md`: one rough 540p preview before a batch rework |
+| 14 Dec | 11 wife-plants | "She passed away" can have the funny violin meme sound | Sad violin meme on the sad beat, once per reel |
+| 14 Dec | 11 wife-plants | Keep a line that interacts with the viewer: "Would you have done the same? Comment down below" | End on a question plus "Tell me in the comments.", into the lens |
+| 14 Dec | 12 fake-bad-cook | (watched an old copy in Nextcloud) Are you sure Nextcloud updated? It's still the old files | Rescan the folder in Nextcloud after copying a master (`reddit-stories.md`, step 5) |
+| 14 Dec | confessions 11 to 13 | Pretty great, I really like them, ship them | v2 of 11 to 13 is the model for the series |
+| 14 Dec | confessions 14 to 17 | Why are you fetching so much? 6000 posts is huge already | `reddit-stories.md`, step 1: fetch a few days, write each page to a file |
+| 15 Dec | confessions 18 to 27 | I don't need that many posts, I need about 10 more reels to schedule | Fetch about 1,500 posts for 10 picks, then build them in parallel |
+| 15 Dec | confessions 18 to 27 | Analyze the ones that work well and those that don't, then select the Reddit posts from that; read the faceless-channel research | `reddit-stories.md`, step 1: pull the Instagram stats, pick by what works on the account |
 
 ## Things he believed that turned out wrong
 

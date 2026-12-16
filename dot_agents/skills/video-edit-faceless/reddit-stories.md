@@ -1,0 +1,109 @@
+# Reddit-story shorts: the full pipeline
+
+The r/confessions series on Instagram `semioriginalreels`: one real post, retold in the first person in the clay kit, about 42 to 48 s, posted by a job at 12:00 and 18:00 Paris time. The short rules are in `SKILL.md`, Reddit stories. This file holds the whole pipeline and every mistake made so far, so none is made twice.
+
+**Read the AFFiNE doc first.** "semioriginalreels: confession reels" (Personal workspace `4ef3929b-2332-40ef-8b81-0e7584228a67`, doc `bjXvA_XJuj`, `affine-mcp` skill) lists the posts already used, the stats, the analysis of what works and the posting job. cbosle had to say "read the affine doc carefully first" on 14 Dec 2026, after a pick that went against it. Update it after every batch: the stats, the reels tables, new mistakes, rule changes. AFFiNE silently drops a markdown table of more than 20 rows on import: split long tables.
+
+## 1. Pick posts
+
+**Pick by what works on this account, not by the Reddit score alone** (cbosle, 15 Dec 2026: "analyze the ones that work well and those that don't, then select the Reddit posts from that"). Before each batch, pull the Instagram stats of every posted reel and refresh the analysis in the AFFiNE doc. One Composio call returns them all:
+
+```bash
+composio execute INSTAGRAM_GET_IG_USER_MEDIA --account ca_gTsEtL2XnafZ -d '{"ig_user_id":"me","limit":50,"fields":"id,caption,timestamp,media_product_type,insights.metric(views,reach,likes,comments,shares,saved,ig_reels_avg_watch_time)"}'
+```
+
+What the stats said on 15 Dec, with 11 reels posted at about 1,000 to 1,700 reach each:
+
+| Works | Does not work |
+|---|---|
+| A kind secret kept for a partner or a child: 05, 11, 13 got the most likes (up to 5.5 percent of reach) and 20 to 25 s of average watch | Gross or body topics: 10 (a toilet clog, 328 reach), 08 (a period theory), 01 (a smell) had the fewest likes and 15 to 19 s of watch |
+| A "who was right?" scene: 07 got the best watch (25.1 s), the most saves (6) and the only comments | A sad lie to an old person: 03 reached 160 people |
+| Absurd, funny logic: 09 got the most shares | |
+
+The Reddit score did not predict the result: 11 (266 on Reddit) beat most of the 900+ posts. So sort by score, then pick in this order: a warm secret kept for or from a loved one, with a twist; a couple or family moment with a debate question; a petty revenge with a clear payoff; one or two absurd, funny posts. Never gross, sexual, bodily or grim. The market research on faceless channels (dellpro, `~/Documents/research/faceless-channels/Faceless-channels.md`, 14 Dec 2026) agrees: Instagram ranks on watch time, sends per reach and likes per reach, so the first frame must make sense on mute, the finish must be worth staying for, and the reel must be something a viewer sends to a friend.
+
+- Reddit blocks our IPs; use Arctic Shift (`SKILL.md`, Reddit stories, for the URL and the paging). Pages of 50 fail less than pages of 100. A 422 "Timeout. Maybe slow down a bit" comes often, also on a first call: wait 5 to 60 s and retry, up to 15 times.
+- **Fetch a few days, not the archive**, and write every page to a file as it arrives, so a stopped fetch resumes from the last post. 1,500 posts (about 5 days) gave the 10 picks of 18 to 27. On 14 Dec a fetch of the whole archive kept 6,000 posts in memory and lost them all when the 30-minute background limit stopped it; cbosle: "why are you fetching so much, 6000 posts is huge already".
+- Older posts by id: `/api/posts/ids?ids=<id>,<id>&fields=...`. Its JSON can hold raw control characters: parse it with `json.loads(text, strict=False)`.
+- The used post ids: `grep -ho "post [0-9a-z]\{7\}" ~/videos/shorts/confessions/sources/*.md`, or the AFFiNE doc's tables.
+- Skip NSFW, self-harm, suicide, anything sexual involving a minor, then **show him the shortlist before building** unless he says to go ahead. He passed over a son's death and the cost of bringing his body home (score 1020), a rant with no story (354) and a near-repeat of episode 01 (328). A sad twist works if it lands late and is said once (11, 18).
+- Save the post in `~/videos/shorts/confessions/sources/<nn>-<slug>.md`: title, post id, score, date, URL, full text. Never the username.
+
+## 2. Script and voice
+
+How it must sound (v2, 14 Dec, after he found v1 of 11 to 13 "too direct... so scattered, so unnatural... hard for me to actually watch"):
+
+- **Told, not listed.** Full sentences that flow into each other with "and", "but", "so", "when", "because". Never strings of 2 to 4 word fragments ("Bunnings after work. Same size, same shape."), "X? Y." pairs ("If I helped? Doghouse."), colon lines ("First thought: Bunnings."). Short lines only for the twist ("She's not going to notice.").
+- The model is 11 v2 (`~/videos/shorts/confessions/11-wife-plants`): "So on my way home from work, I'd grab one about the same size, and swap it before she saw. When one finally flowered, she'd drag me outside to look at it, and I'd act all surprised."
+- **Hook first**, one flowing line, STRONG on `hookscore.py` ("My husband has no idea my wedding ring cost two dollars.", 84.4). A post with no number or name gives a WEAK hook (26: 47.3): never invent one to fix it.
+- **End by asking the viewer**, then the comment call: "<question that fits the story>? Tell me in the comments." ("Would you tell him you know?", "Was that petty or genius?"). Check the question against the post: in 25 the father had already told his wife, so "Would you tell your wife?" became "Is it too late to change it?". He wants the reel to talk to the viewer; a plain question without the comment call was not enough. No "follow for more".
+- Only facts from the post. A prop that only shows an action is fine (a coin jar for skimmed money, a price tag), but note it in `NOTES.md`.
+- No brand names on the voice, the picture or the caption ("my local sandwich shop", "a gas station store", "cheap fake teeth online"). Soften swear words ("jerk"). A post that refers to Reddit ("someone on my last post") becomes "someone told me".
+- 40 to 46 s of voice with the ending, about 140 to 150 words. Cut side plots, not the flow. A short post makes a shorter reel (42 to 44 s): never pad it with invented facts.
+- `detect.py` flags these scripts on burstiness and digits: expected, ignore it. No em dashes.
+- Pauses (`"pauses"` in `script.json`, then `scripts/pause.py` after `voice.py`): only where a sound plays an action, and the one before the question. A pause filled by a sound lasts as long as the sound needs (the 1 s action pause of `story-reel.md` in the `video-edit-shorts` skill, 1.85 s for a meme). **An empty pause, like the one before the question, is 200 to 350 ms, or gets a soft sound in it** (a shop bell, a thunk, a clock tick): with the TTS gap, a 600 ms pause before the question made 0.9 to 1.1 s of silence on five of 14 to 25, and `artifacts.py` flags a silence over 0.8 s.
+- Check the voice with faster-whisper: every word as written, then again on the master, because a sound under the voice can hide a word (a meme hid "went", a drain sound hid "I think"). Fixes so far: "watch us all open gifts" (heard "watch his open"), "The guy turned out" (for "He", heard "She"), "I took a headbutt" (for "got headbutted"). faster-whisper cannot read the audio file itself on the Surface (PyAV: `open() got an unexpected keyword argument 'metadata_errors'`): decode with ffmpeg to 16 kHz mono first and pass the samples (`SKILL.md`, Sound effects, step 2).
+
+## 3. Shots and sound
+
+- Copy `_kit` without `node_modules`, then `npm ci`. Since 15 Dec `_kit` holds the newer `cut.py`, `pause.py`, `testcomp.py`, `ln.sh`, a `people.tsx` with the `dress` and `ring` options, and the `Bill`, `Pen`, `PiercingGun` and `Wallet` props that `people.tsx` imports: nothing else to copy. Rename the test composition in `testcomp.py` to `Test<nn>`. Props made for one episode stay in its own `clay.tsx`; the AFFiNE doc lists which episode has which.
+- After a re-voice every chunk index can move: re-place shots, pills and sfx in `cuts.json`, then `cut.py` and `npx tsc --noEmit`.
+- **The first shot must read on mute:** the object and the puzzle of the hook in one frame (22: the ring with its price tag). 23 opened on a man on a pile of dirt, and the pool the hook is about only showed from its ladder.
+- **Black and white plus the heartbeat on 1 to 2 shots at most**, on the line where the feeling peaks, colour back on the next shot. v1 ran it over 4 to 5 shots ("it should last one to two shots max").
+- The closing question is its own close-up into the lens (`askLens` in 11: `ecu`, mouth `flat`, gaze `[0, 0]`).
+- **A meme sound can undercut a sad beat or crown a petty win**, once per reel: the sad violin (myinstants `meme-violin-sad-violin.mp3`, 4.5 s) on "She passed away"; he loved it. No meme when nothing calls for one (a mother's death in 18). **Never the same meme twice:** read `~/videos/shorts/confessions/memes-used.txt` before picking and add your line right after, so agents building in parallel do not take the same one. Duck it about 9 dB under the voice, or give it its own pause when it must be heard clear (1.85 s for "emotional damage" in 23). Keep the original download in `public/sfx/meme/`, its URL in `NOTES.md`.
+- Match the size of a sound to the object: a T-rex roar for a toy dino set needs volume 0.3.
+- **The round clay torso reads as pregnant** in a wide or low shot, even slimmed (12, 14, 15): give women and girls the A-line dress (`dress: "<colour>"` on the look), or hide the torso behind a cushion, another character or furniture.
+- The kit's car has no boot: "in the trunk" sits on the rear deck. Its open cabin can read as a golf cart.
+- Hand close-ups show the palm side with the thumb across it: keep rings and small objects in mid shots.
+- Two-shots are wide, so faces are small, and a head near either edge is cut or sits under the app buttons: check both in the strips.
+- Seated head heights: about y 2.2 at the table, 2.38 on the sofa. Raising the look target moves the head down in the frame, not up.
+
+## 4. Renders and checks
+
+- Lambda only, from the Surface (`video-edit-lambda`). The SSO session lasts at least an hour, often more (18 to 27 ran about 85 minutes on one login).
+- `scripts/render.sh` starts the render under `systemd-run`, so variables exported in your shell do not reach it, and every run needs a new unit name (third argument).
+- **A batch in parallel:** four agents at most (no more than 4 full renders at once: the account allows 1,000 Lambdas at the same time, and one reel at `FPL=9` takes about 160), each building 1 to 3 episodes one after another, with its own unit prefix per episode (`e18-`). Tell each agent to run `aws sts get-caller-identity` before each render and, when it fails, to poll it every 60 s for up to 60 minutes instead of logging in; the main agent watches the session and sends cbosle the device-code link. 18 to 27 took 60 to 85 minutes per agent.
+- **Before a batch rework, show one rough preview:** redo one episode at 540p (about $0.15) and let him watch it before redoing the others ("give me some very low-quality render of the first one to check").
+- Loop: framing test (`testcomp.py`, about $0.03), 540p render, `verify.sh`, `artifacts.py` until CLEAN, every strip looked at. A 540p render cost $0.13 to $0.23, a 1080p master $0.15 to $0.22, a whole episode $0.41 to $1.08 (Dec 2026).
+- **1080p master:** keep the previous one first (`out/<nn>-1080.mp4` to `out/<nn>-1080-v1.mp4`), render at scale 1, run both checks, then `ffprobe` must print `1080,1920`. A scale-1 render can stay at -14.5 to -14.9 LUFS after `verify.sh`: level it with `bash scripts/ln.sh out/<nn>-1080.mp4` (in place), then run `artifacts.py` again. `ln.sh` is a two-pass linear loudnorm to -14 LUFS with `alimiter=limit=0.79:level=0` in front: without the limiter, a master came out with a true peak of -0.17 dBTP, which `artifacts.py` flags. Projects copied before 15 Dec lack it: copy it from `_kit/scripts`.
+- Several projects voiced at once: `pause.py` used to write `/tmp/voice-paused.mp3` in every project and they overwrote each other. `_kit`, `07-piercing-twins-v59` and 11 onward write `public/voice-paused.mp3`; an older project still uses `/tmp`.
+
+## 5. Review, NocoDB and posting
+
+- Copy the master to `~/videos/shorts/review/<nn>-<slug>.mp4`, then rescan that folder in Nextcloud. Nextcloud reads the Surface over SFTP and rescans it once a day (container `nextcloud-scan`), so an overwritten file keeps showing the old version: on 14 Dec he watched the old 12 and thought the fix was not made. Rescan only the folder: the whole `shorts/` folder walks every `node_modules` over SFTP and takes minutes.
+
+  ```bash
+  docker exec -u www-data nextcloud php occ files:scan --shallow --path=admin/files/surface/videos/shorts/review
+  ```
+- Add the NocoDB row with the poster's helper on the Surface. Fields: `title`, `slug`, `series` (`confessions`), `file_path` (file name only), `caption`, `source_url`, `render_cost_usd` (reworks included), `notes`, `status` = `review`. The row Id is NocoDB's, given in the order the episodes finish, not the episode number.
+
+  ```bash
+  cd ~/shorts-poster
+  set -a; . ./.env; set +a
+  python3 -c "import json, shorts_nocodb as s; s.connect().create(json.load(open('rows.json')))"
+  python3 -c "import shorts_nocodb as s; s.connect().update(<id>, render_cost_usd=<total>)"
+  ```
+- Caption: the closing question plus "Tell me in the comments." (the same words as the voice), 2 or 3 sentences without the ending, "Real Reddit confession, retold in clay. Adapted from a post on r/confessions.", then `#confessions #redditstories #claymation #<topic> #dramatic #foryou`. No brand names, no `&`, `+` or `%` (the poster refuses them), 2200 characters at most.
+- Only cbosle sets `ready`, or says so. Then `python3 poster.py --sync` moves the files to `ready/` (the timer does it every 2 minutes) and `python3 poster.py --dry-run` shows what the next slot posts. One row per slot, lowest Id first.
+
+## Things that went wrong once
+
+| What happened | Rule now |
+|---|---|
+| Posts picked by fit without asking, against the AFFiNE doc | Read the AFFiNE doc first, show the shortlist |
+| Posts picked by Reddit score while the account's own stats said otherwise | Pick with the stats of the posted reels (step 1) |
+| v1 scripts were strings of fragments | Told in flowing sentences |
+| Black and white over 4 to 5 shots | 1 to 2 shots |
+| Three episodes reworked before he heard the new style | One rough 540p preview first |
+| He watched an old file in Nextcloud | Rescan the folder after every copy |
+| A fetch of the whole archive kept 6,000 posts in memory and lost them when the background limit stopped it | Fetch a few days, write every page to a file |
+| Silences of 0.9 to 1.1 s before the question | An empty pause is 200 to 350 ms, or holds a soft sound |
+| Two agents were about to use the same meme | `memes-used.txt` |
+| The plain two-pass loudnorm left a peak at -0.17 dBTP | `ln.sh`, with a limiter in front |
+| The clay women read as pregnant, even slimmed | The `dress` option |
+| `_kit`'s `people.tsx` imported 4 props its `clay.tsx` did not have (since 14 Dec) | Added to `_kit/src/clay.tsx` on 15 Dec |
+| Captions said "Tell me below." | The same words as the voice |
+| Skill edits made in `~/.agents/skills` vanished within the hour | The hourly `video-edit-update` timer replaces the installed copies with the latest release: change the skills only through a pull request (`video-edit/releasing.md`) |
+| Renders failed with "Value not present for 'clientId' in SSO Token" after a device-code login | `lambda-render.sh` passes the session keys to Remotion (v5.13.0) |
+| `pkill -f "aws sso login"` over ssh killed the ssh command's own shell (exit 255) | Stop it by process id |

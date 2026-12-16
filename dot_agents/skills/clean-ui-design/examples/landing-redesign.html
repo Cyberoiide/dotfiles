@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clean UI — Editorial landing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { sans:['Inter','system-ui','sans-serif'], serif:['Instrument Serif','Georgia','serif'] },
+    colors: { ink:'#1C1C1C', body:'#5D5D5D', muted:'#9E9E9E', card:'#FFFFFF', page:'#FBFBFC', sel:'#F4F4F5', accent:'#F97316' },
+    boxShadow: { chip:'0 0 0 1px rgba(17,17,17,.04), 0 1px 1px rgba(17,17,17,.04)', soft:'0 0 0 1px rgba(17,17,17,.04), 0 1px 2px rgba(17,17,17,.05)' },
+  } } }
+</script>
+<style>
+  html{letter-spacing:-0.15px}.num{font-variant-numeric:tabular-nums}[data-lucide]{stroke-width:1.4}
+  .hero-art{background:
+    radial-gradient(120% 90% at 15% 10%, #FDE1D0 0%, transparent 55%),
+    radial-gradient(120% 90% at 90% 20%, #D7E6F5 0%, transparent 50%),
+    radial-gradient(120% 120% at 70% 100%, #F6D9C7 0%, transparent 55%),
+    linear-gradient(160deg,#FCFCFC, #F3F4F6);}
+</style>
+</head>
+<body class="min-h-screen bg-page text-body font-sans text-[14px] antialiased">
+  <div class="mx-auto max-w-[1120px] px-8 py-6">
+    <!-- nav -->
+    <header class="flex items-center gap-6 mb-14">
+      <div class="flex items-center gap-2 text-ink font-medium">
+        <span class="grid size-7 place-items-center rounded-lg bg-ink text-white"><i data-lucide="asterisk" class="size-4"></i></span>
+        Northwind
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] text-body">
+        <a class="hover:text-ink">Product</a><a class="hover:text-ink">Pricing</a><a class="hover:text-ink">Docs</a><a class="hover:text-ink">Company</a>
+      </nav>
+      <div class="ml-auto flex items-center gap-2">
+        <button class="rounded-lg px-3 py-2 text-[13px] text-body hover:text-ink">Sign in</button>
+        <button class="rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-white">Get started</button>
+      </div>
+    </header>
+
+    <!-- hero -->
+    <section class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[12px] text-body shadow-chip mb-6">
+          <span class="size-1.5 rounded-full bg-accent"></span> New · v2 is live
+        </span>
+        <h1 class="font-serif text-ink leading-[1.02] text-[64px] mb-5">
+          Do your best<br>work with <span class="text-accent italic">clarity</span>
+        </h1>
+        <p class="text-[16px] text-body max-w-[380px] mb-8">
+          A calm workspace that helps you think, plan, and ship at your highest level — without the clutter.
+        </p>
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-accent px-6 py-3.5 text-[15px] font-medium text-white flex items-center gap-2">
+            Start for free <i data-lucide="arrow-right" class="size-4"></i>
+          </button>
+          <button class="rounded-full bg-card px-5 py-3.5 text-[15px] text-ink shadow-chip flex items-center gap-2">
+            <i data-lucide="play" class="size-4"></i> Watch demo
+          </button>
+        </div>
+        <div class="flex items-center gap-2 mt-8">
+          <span class="h-1.5 w-6 rounded-full bg-ink"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-black/20"></span>
+          <span class="h-1.5 w-1.5 rounded-full bg-black/20"></span>
+        </div>
+      </div>
+
+      <!-- hero art + floating product card -->
+      <div class="relative">
+        <div class="hero-art rounded-[2rem] h-[460px] shadow-soft"></div>
+        <!-- floating card 1 -->
+        <div class="absolute left-6 top-8 w-56 rounded-2xl bg-card p-4 shadow-soft">
+          <div class="flex items-center gap-2 text-[13px] text-body mb-2">
+            <span class="grid size-7 place-items-center rounded-lg bg-accent/10 text-accent"><i data-lucide="trending-up" class="size-4"></i></span> Revenue
+          </div>
+          <p class="num text-[28px] font-medium text-ink leading-none">$48.2k</p>
+          <p class="mt-1 text-[12px] text-emerald-600 flex items-center gap-0.5"><i data-lucide="arrow-up-right" class="size-3.5"></i> 18% this week</p>
+        </div>
+        <!-- floating card 2 -->
+        <div class="absolute right-6 bottom-8 w-64 rounded-2xl bg-card p-4 shadow-soft">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[13px] font-medium text-ink">Today</span>
+            <span class="text-[12px] text-muted">3 tasks</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5 text-[13px] text-body"><span class="grid size-4 place-items-center rounded-full bg-emerald-500 text-white"><i data-lucide="check" class="size-3"></i></span> Draft the proposal</div>
+            <div class="flex items-center gap-2.5 text-[13px] text-body"><span class="size-4 rounded-full bg-sel"></span> Review analytics</div>
+            <div class="flex items-center gap-2.5 text-[13px] text-body"><span class="size-4 rounded-full bg-sel"></span> Ship onboarding</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- logos row -->
+    <div class="mt-16 flex items-center gap-8 text-muted text-[13px]">
+      <span class="text-[12px] uppercase tracking-wide">Trusted by teams at</span>
+      <div class="flex items-center gap-8 opacity-70">
+        <span class="font-serif text-[20px] text-ink">Vercel</span>
+        <span class="font-medium text-[16px] text-ink">Linear</span>
+        <span class="font-serif italic text-[20px] text-ink">Ramp</span>
+        <span class="font-medium text-[16px] text-ink">Notion</span>
+      </div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

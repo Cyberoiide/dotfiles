@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clean UI — Dark dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter','SF Pro Text','system-ui','sans-serif'],
+          mono: ['JetBrains Mono','ui-monospace','monospace'],
+        },
+        colors: {
+          page:   '#1C1C1C',
+          surface:'#262626',
+          sel:    '#2E2E2E',
+          ink:    '#E5E5E5',
+          body:   '#B4B4B4',
+          muted:  '#7E7E7E',
+          sky:    '#38BDF8',
+          orange: '#FB923C',
+        },
+        boxShadow: {
+          // dark mode: separate with a hairline ring instead of a drop
+          ring: 'inset 0 0 0 1px rgba(255,255,255,.05)',
+          pop:  'inset 0 0 0 1px rgba(255,255,255,.06), 0 2px 8px -2px rgba(0,0,0,.5)',
+        },
+      }
+    }
+  }
+</script>
+<style>
+  html { letter-spacing: -0.15px; }
+  .num { font-variant-numeric: tabular-nums; }
+  [data-lucide] { stroke-width: 1.4; }
+</style>
+</head>
+<body class="bg-page text-body font-sans text-[14px] antialiased">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-[248px] shrink-0 px-3 py-4 flex flex-col gap-1">
+      <button class="flex items-center gap-2.5 rounded-xl bg-surface px-2.5 py-2 shadow-ring mb-3 text-left">
+        <span class="grid size-8 place-items-center rounded-lg bg-ink text-page"><i data-lucide="hexagon" class="size-4"></i></span>
+        <span class="flex-1 leading-tight">
+          <span class="block text-[13px] font-semibold text-ink">Acme Sales</span>
+          <span class="block text-[12px] text-muted">12 members</span>
+        </span>
+        <i data-lucide="chevrons-up-down" class="size-4 text-muted"></i>
+      </button>
+
+      <div class="flex items-center gap-2 rounded-lg bg-surface px-2.5 py-2 mb-4 shadow-ring">
+        <i data-lucide="search" class="size-4 text-muted"></i>
+        <span class="text-[13px] text-muted flex-1">Search anything</span>
+        <span class="font-mono text-[11px] text-muted rounded-md bg-sel px-1.5 py-0.5">⌘K</span>
+      </div>
+
+      <p class="px-2 text-[11px] font-medium uppercase tracking-wide text-muted mb-1">Main</p>
+      <nav class="flex flex-col gap-0.5">
+        <a class="flex items-center gap-2.5 rounded-lg bg-surface px-2.5 py-2 shadow-ring text-ink font-medium">
+          <i data-lucide="layout-dashboard" class="size-3.5 text-sky"></i> Dashboard
+        </a>
+        <a class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-surface text-body">
+          <i data-lucide="users" class="size-3.5"></i> Leads
+          <span class="ml-auto rounded-full bg-orange px-1.5 py-0.5 text-[11px] font-medium text-page num">6</span>
+        </a>
+        <a class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-surface text-body">
+          <i data-lucide="git-pull-request-arrow" class="size-3.5"></i> Pipeline
+        </a>
+        <a class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-surface text-body">
+          <i data-lucide="calendar" class="size-3.5"></i> Meetings
+        </a>
+      </nav>
+
+      <p class="px-2 text-[11px] font-medium uppercase tracking-wide text-muted mb-1 mt-4">Analytics</p>
+      <nav class="flex flex-col gap-0.5">
+        <a class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-surface text-body"><i data-lucide="chart-pie" class="size-3.5"></i> Reports</a>
+        <a class="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-surface text-body"><i data-lucide="wallet" class="size-3.5"></i> Revenue</a>
+      </nav>
+
+      <div class="mt-auto flex items-center gap-2.5 rounded-xl bg-surface px-2.5 py-2 shadow-ring">
+        <img src="https://i.pravatar.cc/64?img=12" class="size-8 rounded-lg" />
+        <span class="flex-1 leading-tight">
+          <span class="block text-[13px] font-medium text-ink">Théo W.</span>
+          <span class="block text-[12px] text-muted">Admin</span>
+        </span>
+        <i data-lucide="settings" class="size-4 text-muted"></i>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 px-8 py-6">
+      <div class="flex items-center gap-3 mb-6">
+        <div>
+          <h1 class="text-[24px] font-semibold text-ink leading-tight">Sales overview</h1>
+          <p class="text-[13px] text-muted">Track and grow your pipeline</p>
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+          <button class="flex items-center gap-1.5 rounded-lg bg-surface px-3 py-2 shadow-ring text-[13px] text-body"><i data-lucide="calendar-days" class="size-4 text-muted"></i> Last 30 days</button>
+          <button class="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-[13px] font-medium text-page"><i data-lucide="plus" class="size-4"></i> New lead</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div class="rounded-2xl bg-surface p-5 shadow-ring">
+          <div class="flex items-center gap-2 text-[13px] text-body mb-3"><span class="grid size-7 place-items-center rounded-lg bg-sky/15 text-sky"><i data-lucide="user-plus" class="size-4"></i></span> Contacted leads</div>
+          <div class="flex items-end gap-2"><span class="num text-[34px] font-semibold text-ink leading-none">92</span><span class="mb-1 flex items-center gap-0.5 text-[13px] font-medium text-emerald-400 num"><i data-lucide="arrow-up-right" class="size-3.5"></i>25%</span></div>
+          <p class="mt-1 font-mono text-[12px] text-muted">vs last month</p>
+        </div>
+        <div class="rounded-2xl bg-surface p-5 shadow-ring">
+          <div class="flex items-center gap-2 text-[13px] text-body mb-3"><span class="grid size-7 place-items-center rounded-lg bg-orange/15 text-orange"><i data-lucide="badge-check" class="size-4"></i></span> Qualified leads</div>
+          <div class="flex items-end gap-2"><span class="num text-[34px] font-semibold text-ink leading-none">38</span><span class="mb-1 flex items-center gap-0.5 text-[13px] font-medium text-emerald-400 num"><i data-lucide="arrow-up-right" class="size-3.5"></i>12%</span></div>
+          <p class="mt-1 font-mono text-[12px] text-muted">vs last month</p>
+        </div>
+        <div class="rounded-2xl bg-surface p-5 shadow-ring">
+          <div class="flex items-center gap-2 text-[13px] text-body mb-3"><span class="grid size-7 place-items-center rounded-lg bg-sel text-ink"><i data-lucide="flame" class="size-4"></i></span> Hot leads</div>
+          <div class="flex items-end gap-2"><span class="num text-[34px] font-semibold text-ink leading-none">12</span><span class="mb-1 flex items-center gap-0.5 text-[13px] font-medium text-rose-400 num"><i data-lucide="arrow-down-right" class="size-3.5"></i>4%</span></div>
+          <p class="mt-1 font-mono text-[12px] text-muted">vs last month</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-5 gap-4">
+        <div class="col-span-3 rounded-2xl bg-surface p-5 shadow-ring">
+          <div class="flex items-center justify-between mb-5">
+            <div><p class="text-[13px] text-body">New revenue</p><p class="num text-[24px] font-semibold text-ink">$101.34k</p></div>
+            <div class="flex gap-1 rounded-full bg-sel p-0.5 text-[12px]">
+              <button class="rounded-full bg-ink px-3 py-1 font-medium text-page">Weekly</button>
+              <button class="rounded-full px-3 py-1 text-muted">Monthly</button>
+            </div>
+          </div>
+          <div class="flex items-stretch gap-3 h-44">
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-lg bg-sky/20" style="height:55%"></div><span class="font-mono text-[11px] text-muted">Aug</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-lg bg-sky/20" style="height:70%"></div><span class="font-mono text-[11px] text-muted">Sep</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-lg bg-gradient-to-t from-orange to-orange/80" style="height:100%"></div><span class="font-mono text-[11px] text-ink font-medium">Oct</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-lg bg-sky/20" style="height:45%"></div><span class="font-mono text-[11px] text-muted">Nov</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-lg bg-sky/20" style="height:62%"></div><span class="font-mono text-[11px] text-muted">Dec</span></div>
+          </div>
+        </div>
+
+        <div class="col-span-2 rounded-2xl bg-surface p-5 shadow-ring">
+          <p class="text-[13px] text-body mb-1">Segmentation</p>
+          <p class="num text-[24px] font-semibold text-ink mb-4">2,388 <span class="text-[13px] font-normal text-muted">customers</span></p>
+          <div class="flex gap-1 mb-3">
+            <span class="h-2 rounded-full bg-sky" style="flex:5"></span>
+            <span class="h-2 rounded-full bg-orange" style="flex:3"></span>
+            <span class="h-2 rounded-full bg-amber-300" style="flex:1.5"></span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-[13px]"><span class="size-2 rounded-full bg-sky"></span> Mid market <span class="ml-auto num font-mono text-body">2,341</span></div>
+            <div class="flex items-center gap-2 text-[13px]"><span class="size-2 rounded-full bg-orange"></span> Small business <span class="ml-auto num font-mono text-body">1,231</span></div>
+            <div class="flex items-center gap-2 text-[13px]"><span class="size-2 rounded-full bg-amber-300"></span> Individual <span class="ml-auto num font-mono text-body">125</span></div>
+          </div>
+          <button class="mt-5 w-full rounded-lg bg-sel py-2 text-[13px] font-medium text-ink">Full report</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: video-edit
-description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-faceless for a faceless short). Both edit live in Remotion Studio on the Surface (video-edit-studio) and render on Remotion Lambda with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
+description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, a music video with a VHS look and lyrics on top, a humor sketch, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-music-video for a music video, video-edit-humor for a humor sketch, video-edit-faceless for a faceless short). Both edit live in Remotion Studio on the Surface (video-edit-studio) and render on Remotion Lambda with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
 ---
 
 # video-edit
@@ -12,7 +12,7 @@ cbosle edits his videos with you in Remotion. They are of two kinds, and each ha
 | Signal | Kind | Load |
 |---|---|---|
 | A trip told end to end, 20 min or more, horizontal, for YouTube; talk with subtitles; `~/Videos/<trip>-vlog`, `~/videos/vlogs` | **Vlog** | `video-edit-vlog` |
-| Vertical, under a minute or two, for Instagram Reels, TikTok or YouTube Shorts; "edit", "reel", "short", "TikTok", "montage", "aura", a TikTok or Reel link as reference; cut to music, or faceless with a TTS voice; `~/Videos/trip-edit`, `~/Developer/shorts`, `~/videos/shorts` | **Short** | `video-edit-shorts`, plus `video-edit-faceless` when it has no footage (every frame rendered, TTS voice, `~/Developer/shorts`, `~/videos/shorts`) |
+| Vertical, under a minute or two, for Instagram Reels, TikTok or YouTube Shorts; "edit", "reel", "short", "TikTok", "montage", "aura", a TikTok or Reel link as reference; cut to music, or faceless with a TTS voice; `~/Videos/trip-edit`, `~/Developer/shorts`, `~/videos/shorts` | **Short** | `video-edit-shorts`, plus `video-edit-music-video` for a music video (his footage cut to one song, VHS or camcorder look, lyrics on top), plus `video-edit-humor` for a humor sketch (an absurd joke told in a few still shots, the timing is the joke, "funny", "for humor", "meme", "skit"), plus `video-edit-faceless` when it has no footage (every frame rendered, TTS voice, `~/Developer/shorts`, `~/videos/shorts`) |
 
 Trip footage with no format given: a vlog. If the signals still disagree, ask him in one line and start on the parts both kinds share.
 
@@ -29,6 +29,8 @@ He asked for this on 4 and 5 Dec 2026, for every project.
 |---|---|
 | `video-edit-vlog` | Long travel vlogs: pipeline, subtitles, taste, trips, checklist |
 | `video-edit-shorts` | Reels, TikToks, Shorts: fast edits, format, checklist |
+| `video-edit-music-video` | Music video shorts: VHS look, lyrics on top, timing the lyrics |
+| `video-edit-humor` | Humor sketch shorts: the comic timing, the dead pause, the hard cut out, the loop |
 | `video-edit-faceless` | Faceless shorts: three.js kit, voice, reference compare loop, hand and flicker rules |
 | `video-edit-studio` | Studio on the Surface: live editing, editable markup, hand-off |
 | `video-edit-lambda` | Rendering on Lambda, cost, limits, AWS login |
@@ -72,6 +74,6 @@ He hands the edit over, often for the night, and follows from his phone. Most of
 
 ## Keep this skill current
 
-Capture new editing rules, released cuts, and pitfalls in the matching skill: vlog things in `video-edit-vlog`, shorts things in `video-edit-shorts` (faceless ones in `video-edit-faceless`), Studio and Lambda things in theirs, review feedback in [feedback.md](feedback.md). The source is the private `Cyberoiide/video-edit` repository (named `vlog-edit` before v2.0.0). If this installation came from a release archive, make source changes in a repository checkout so the next release includes them.
+Capture new editing rules, released cuts, and pitfalls in the matching skill: vlog things in `video-edit-vlog`, shorts things in `video-edit-shorts` (music videos in `video-edit-music-video`, humor sketches in `video-edit-humor`, faceless ones in `video-edit-faceless`), Studio and Lambda things in theirs, review feedback in [feedback.md](feedback.md). The source is the private `Cyberoiide/video-edit` repository (named `vlog-edit` before v2.0.0). If this installation came from a release archive, make source changes in a repository checkout so the next release includes them.
 
 Never commit to `main`. Every change, however small, goes through a reviewed pull request, a squash merge, and a release. Follow [the release steps](releasing.md).

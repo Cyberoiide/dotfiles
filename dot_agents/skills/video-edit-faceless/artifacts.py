@@ -94,7 +94,7 @@ for part in range(0, len(shots), STEP):
             for name, a, d in group + [(None, 0, 0)] * (STEP - len(group)):
                 out = os.path.join(td, f"{k:03d}.png")
                 if name is not None:
-                    fr = min(pick(a, d), n - 1)
+                    fr = min(pick(a, d), n - 6)  # the last frames can sit past the decodable end
                     r = ff(["-y", "-ss", f"{fr / FPS:.3f}", "-i", f, "-frames:v", "1", "-vf", f"scale=270:480,drawtext=text='{name.split()[0]}':x=8:y=8:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.6", out])
                     if r.returncode != 0 or not os.path.exists(out):
                         issues.append(("strip", fr, f"{name}: could not grab this frame for the strips"))

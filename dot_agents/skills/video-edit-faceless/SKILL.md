@@ -38,11 +38,17 @@ and the checklist before sending are in the `video-edit-shorts` skill.
 A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/shorts/reddit-skip-igreel` (composition `SkipWorkReel`); the r/confessions series is `~/videos/shorts/confessions/<slug>`, one project per post, each copied from `_kit`.
 
 - **Told in the first person, the way the poster would say it out loud.** He rejected a "Rule one... Rule five" list ("pretty lame") and the low-poly survival look ("hell no"). Clay toy kit only.
-- **Script with the `/ig-reel` tools** (`hookscore.py`, `beats.py`, then `ig-human`'s `detect.py` and `humanize.py`): the shocking part of the post as a one-line hook, 30 to 45 s of voice (longer than the 20 to 40 s of the other faceless series), only facts from the post. It is a condensed retelling, not the post read out: say so if he asks.
-- **Reddit blocks our IPs** (403 and 429 on the JSON, RSS and HTML from dellpro and the Surface, in a headless browser too). The Arctic Shift archive works: `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=<sub>&after=<unix>&before=<unix>&limit=100&sort=asc&fields=id,title,score,num_comments,created_utc,over_18,selftext,author`, paged on `created_utc`, about 1.5 s between calls (it answers 422 "slow down" otherwise). Scores are as archived.
+- **Read [reddit-stories.md](reddit-stories.md) and the AFFiNE doc it names before starting an episode.** They hold the whole pipeline (picking, NocoDB, Nextcloud, posting) and every mistake made so far.
+- **Script with the `/ig-reel` tools** (`hookscore.py`, `beats.py`, then `ig-human`'s `detect.py` and `humanize.py`): the shocking part of the post as a one-line hook, 40 to 46 s of voice including the ending (longer than the 20 to 40 s of the other faceless series), only facts from the post. It is a condensed retelling, not the post read out: say so if he asks.
+- **Told, not listed** (14 Dec 2026, v1 of episodes 11 to 13 was "too direct... so scattered, so unnatural... hard for me to actually watch"): full sentences joined with "and", "but", "so", "when", the way a person tells a friend. No strings of short fragments, no "X? Y." pairs, no colon lines. The captions stay 1 or 2 words; only the voice flows.
+- **End by asking the viewer, then "Tell me in the comments."**, in a close-up into the lens ("Would you have done the same? Tell me in the comments.").
+- **Black and white plus the heartbeat on 1 to 2 shots at most**, on the peak line ("one to two shots max").
+- **A meme sound can undercut a sad beat or crown a petty win**, once per reel: the sad violin on "She passed away" (11); he loved it. Never the same meme twice: check and update `~/videos/shorts/confessions/memes-used.txt`.
+- **Pick with the account's own stats** (15 Dec 2026: "analyze the ones that work well and those that don't, then select the Reddit posts from that"): sort by score, then take warm secrets kept for a loved one, couple or family debates, petty revenge with a payoff, and an absurd funny post; never gross, bodily, sexual or grim. Show him the shortlist before building unless he says to go ahead. **Before reworking a batch, show one rough 540p preview.** How to pull the stats and what they said: [reddit-stories.md](reddit-stories.md), step 1.
+- **Reddit blocks our IPs** (403 and 429 on the JSON, RSS and HTML from dellpro and the Surface, in a headless browser too). The Arctic Shift archive works: `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=<sub>&after=<unix>&before=<unix>&limit=50&sort=asc&fields=id,title,score,num_comments,created_utc,over_18,selftext`, paged on `created_utc`, about 1.5 s between calls (it answers 422 "slow down" otherwise). Scores are as archived. A 422 "Timeout. Maybe slow down a bit" comes often, also on a first call: wait 5 to 60 s and retry, up to 15 times. Fetch a few days (about 1,500 posts is enough for 10 picks), never the whole archive, and write each page to a file as it arrives.
 - **Skip** posts marked NSFW, self-harm and suicide posts, and anything sexual involving a minor. Credit the subreddit in the caption, never the username.
 - **Voice:** Andrew `+0%`; `en-US-AvaNeural` `+0%` when the post is clearly written by a woman. Spell numbers out in the chunks: Edge times "75 miles" as one word, which breaks the chunk-to-word mapping in `voice.py`.
-- **The clay people** (`people.tsx`): no bump on the belly (removed 9 Dec, cbosle: "smth on a little belly that u need to remove"). Women use `long` hair and `lips`. Keep the camera moves (the planned push-ins and drifts): he asked to stop the zooms, then to keep them as they are.
+- **The clay people** (`people.tsx`): no bump on the belly (removed 9 Dec, cbosle: "smth on a little belly that u need to remove"). Women use `long` hair and `lips`. The round torso reads as pregnant in a wide or low shot, even slimmed: give women and girls the A-line dress (`dress: "<colour>"` on the look, in `_kit` since 15 Dec), or hide it behind furniture. Keep the camera moves (the planned push-ins and drifts): he asked to stop the zooms, then to keep them as they are.
 
 ## Verify every render
 
@@ -70,11 +76,30 @@ The automatic part catches timing faults only. The framing faults are in the str
 
 Test one shot cheaply before a full render: render its frame range at 540p (`FRAMES=<from>-<to>`, about $0.01) and pull its first, middle and last frames with ffmpeg. A full 540p render of a 35 to 43 s clay short cost $0.09 to $0.27 on 9 Dec 2026.
 
+## Sound effects and meme sounds
+
+**Always use the real sound, fetched from the internet** (cbosle, 9 Dec 2026: "pour les sounds effects comme ça, tjr aller fetch sur internet le vrai sound effect"). A meme sound (FAHHH, "huss huss huss", "6 7", vine boom, bruh...) is only funny when it is the one people know. Never fake it with TTS or ffmpeg: the first blocky-town short (`~/videos/shorts/blocky-house`) did, and he sent the links to the real ones.
+
+1. **Search myinstants** first: `https://www.myinstants.com/en/search/?name=<words>`. Each result's page holds its mp3 under `/media/sounds/`; the first match is the clip, the rest of the page lists related sounds: `curl -sL -A "Mozilla/5.0" <page> | grep -oE '/media/sounds/[^"]+\.mp3' | head -1`. Prefer the shortest clean clip, the one that says only the meme (the "67" result, 1.9 s, not "67 sound", which opens with a scream).
+2. **From a TikTok or YouTube link**, take the audio with `yt-dlp -x --audio-format m4a <url>` (`uv tool install yt-dlp` if missing; the Surface has none) and find the words with faster-whisper word timestamps (feed it raw samples from ffmpeg: `faster-whisper` from `uv run --with faster-whisper --with numpy` fails on file paths with the installed `av`). Cut the clip to those words.
+3. Download into a new empty folder, keep the original clips in the project's `public/sfx/meme/`, note each source URL in `scripts/memesfx.sh` (or `NOTES.md`), and delete the download folder.
+4. **Trim only the silence at the start**; keep the tail of a long cry such as the FAHHH, or it gets cut to half. A louder second round of the same meme can reuse the clip with a slap echo (`aecho=0.7:0.6:45:0.35`) and a little gain.
+5. **Level every piece before the mix** (`loudnorm=I=-17:TP=-3` per segment): meme clips are limited at full scale, the TTS is not, and the single-pass `loudnorm` in `verify.sh` then stops at -16 LUFS instead of -14. `blocky-house/scripts/dialogue.py` does both and builds the mixed track (narrator, character voices, effects) with caption chunks.
+
+Which effects to put where (an effect on every action word, one sound for the feeling, silence before the turn, the opening sound back at the end, an action played only by the sound in a pause of the voice, one hit per item of a tally) is in `story-reel.md` of the `video-edit-shorts` skill.
+
+**Avoid long hisses and drive-bys:** on 01-smelly-coworker a spray-paint can and a car passing by both sounded "like an airplane" to cbosle (10 Dec 2026). Take the short version of the action (a 0.5 s perfume puff for a deodorant) or a sound the picture explains (coins for an empty wallet at the bus stop), and listen to each pick on its own before the render.
+
+Synthesize only what has no known original: a generic boom, a whoosh. Tell him once that a meme clip is someone else's audio and the apps may mute or claim it; the trending sound from the app's own library avoids that. He decides.
+
 ## Voice
 
 `en-US-AndrewNeural` at `+0%`, the same voice as the survival videos (a Reddit story by a woman uses `en-US-AvaNeural`, see [Reddit stories](#reddit-stories)). On 2026-12-04 cbosle
 compared Brian, Christopher and AndrewMultilingual and kept Andrew. `+12%` sounded rushed.
-No music in the render: he adds a trending sound in the app.
+
+**Never send a capital keyword chunk to the TTS** (every faceless series). Edge spells short capital words: the keyword chunk "TO MYSELF." was said "T-O myself" (cbosle, 10 Dec 2026). `voice.py` in the confessions `_kit` says a capital keyword chunk in lowercase and leaves the capitals to the captions (`spoken()`). Keep a real acronym (ER) in a normal chunk, not a keyword chunk, or it is said in lowercase. Only `_kit`, the confessions `-v58`/`-v59` copies and `reddit-skip-igreel-v59` have `spoken()`. Every other chunk-based `voice.py` (toy-kit `~/Developer/shorts/toy-kit/scripts/voice.py`, toy-kit-studio, lamb-jacket, blocky-house, reddit-skip-igreel, the older confession folders) sends keyword chunks as written: copy `_kit/scripts/voice.py` over it before re-voicing (they differ only by `spoken()` and the `TEXT` line that calls it). Check a new script's voice with faster-whisper before the render.
+
+No music in the render: he adds a trending sound in the app. Sound effects are a different thing: see [Sound effects and meme sounds](#sound-effects-and-meme-sounds).
 
 ## Render
 

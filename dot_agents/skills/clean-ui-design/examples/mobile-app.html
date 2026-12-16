@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clean UI — Mobile app</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { sans:['Inter','SF Pro Text','system-ui','sans-serif'], mono:['JetBrains Mono','ui-monospace','monospace'] },
+    colors: { ink:'#292929', body:'#5D5D5D', muted:'#9E9E9E', card:'#FFFFFF', sel:'#F4F4F5', sky:'#0EA5E9', orange:'#F97316' },
+    boxShadow: { chip:'0 0 0 1px rgba(17,17,17,.04), 0 1px 1px rgba(17,17,17,.04)', soft:'0 0 0 1px rgba(17,17,17,.04), 0 1px 2px rgba(17,17,17,.05)' },
+  } } }
+</script>
+<style>
+  html{letter-spacing:-0.15px}.num{font-variant-numeric:tabular-nums}[data-lucide]{stroke-width:1.5}
+  .phone{background:linear-gradient(180deg,#F3F4F6 0%,#FBEDE8 100%)}
+</style>
+</head>
+<body class="min-h-screen grid place-items-center bg-[#E9EAEC] p-8 font-sans">
+  <!-- iPhone frame -->
+  <div class="relative w-[390px] h-[820px] rounded-[3rem] bg-black p-[6px] shadow-[0_40px_80px_-20px_rgba(0,0,0,.35)]">
+    <div class="relative w-full h-full rounded-[2.6rem] overflow-hidden phone">
+      <!-- status bar -->
+      <div class="flex items-center justify-between px-7 pt-4 pb-2 text-[14px] font-semibold text-ink">
+        <span class="num">9:41</span>
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="signal" class="size-4"></i><i data-lucide="wifi" class="size-4"></i><i data-lucide="battery-full" class="size-5"></i>
+        </div>
+      </div>
+      <!-- notch -->
+      <div class="absolute top-2 left-1/2 -translate-x-1/2 h-7 w-32 rounded-full bg-black"></div>
+
+      <div class="px-5 pt-3 pb-28">
+        <!-- header -->
+        <div class="flex items-center justify-between mb-5">
+          <button class="grid size-9 place-items-center rounded-full bg-card shadow-chip text-ink"><i data-lucide="chevron-left" class="size-5"></i></button>
+          <span class="text-[15px] font-semibold text-ink">Nutrition</span>
+          <button class="grid size-9 place-items-center rounded-full bg-card shadow-chip text-muted"><i data-lucide="ellipsis" class="size-5"></i></button>
+        </div>
+
+        <!-- segmented toggle -->
+        <div class="flex gap-1 rounded-full bg-white/60 p-1 shadow-chip text-[13px] mb-6">
+          <button class="flex-1 rounded-full bg-ink py-2 font-medium text-white">Calories</button>
+          <button class="flex-1 rounded-full py-2 text-body">Protein</button>
+        </div>
+
+        <!-- hero number -->
+        <p class="text-[13px] text-body mb-1">Total intake today</p>
+        <div class="flex items-end gap-2 mb-1">
+          <span class="grid size-9 place-items-center rounded-xl bg-orange/15 text-orange mb-1"><i data-lucide="flame" class="size-5"></i></span>
+          <span class="num text-[44px] font-bold text-ink leading-none">1,510</span>
+          <span class="mb-1 text-[15px] text-muted">kcal</span>
+        </div>
+        <p class="font-mono text-[12px] text-muted mb-5">Goal 2,200 kcal · 69% reached</p>
+
+        <!-- chart card -->
+        <div class="rounded-3xl bg-card p-5 shadow-soft mb-4">
+          <div class="flex items-stretch gap-2.5 h-36">
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-xl bg-orange/15" style="height:80%"></div><span class="font-mono text-[11px] text-muted">08</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-xl bg-orange/15" style="height:45%"></div><span class="font-mono text-[11px] text-muted">09</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-xl bg-orange/15" style="height:60%"></div><span class="font-mono text-[11px] text-muted">10</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-xl bg-orange/15" style="height:88%"></div><span class="font-mono text-[11px] text-muted">11</span></div>
+            <div class="flex-1 flex flex-col justify-end items-center gap-2 h-full"><div class="w-full rounded-xl bg-gradient-to-t from-orange to-orange/80" style="height:68%"></div><span class="font-mono text-[11px] text-ink font-medium">12</span></div>
+          </div>
+        </div>
+
+        <!-- macros -->
+        <div class="rounded-3xl bg-card p-5 shadow-soft mb-4">
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <p class="text-[12px] text-muted mb-2">Carbs</p>
+              <div class="h-1.5 rounded-full bg-sel mb-2"><div class="h-full rounded-full bg-orange" style="width:57%"></div></div>
+              <p class="num text-[13px] font-medium text-ink">200<span class="text-muted font-normal">/350g</span></p>
+            </div>
+            <div>
+              <p class="text-[12px] text-muted mb-2">Fats</p>
+              <div class="h-1.5 rounded-full bg-sel mb-2"><div class="h-full rounded-full bg-sky" style="width:36%"></div></div>
+              <p class="num text-[13px] font-medium text-ink">40<span class="text-muted font-normal">/110g</span></p>
+            </div>
+            <div>
+              <p class="text-[12px] text-muted mb-2">Protein</p>
+              <div class="h-1.5 rounded-full bg-sel mb-2"><div class="h-full rounded-full bg-emerald-500" style="width:20%"></div></div>
+              <p class="num text-[13px] font-medium text-ink">15<span class="text-muted font-normal">/75g</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- tip -->
+        <div class="rounded-3xl bg-card p-4 shadow-soft flex items-center gap-3">
+          <span class="grid size-10 place-items-center rounded-2xl bg-sky/10 text-sky"><i data-lucide="sparkles" class="size-5"></i></span>
+          <div>
+            <p class="text-[13px] font-medium text-ink">Keep your next meal light</p>
+            <p class="text-[12px] text-body">Macros look good — carbs a bit low.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom CTA -->
+      <div class="absolute inset-x-0 bottom-0 px-5 pb-8 pt-4 bg-gradient-to-t from-[#FBEDE8] to-transparent">
+        <button class="w-full rounded-full bg-ink py-4 text-[15px] font-medium text-white flex items-center justify-center gap-2">
+          <i data-lucide="plus" class="size-5"></i> Log a meal
+        </button>
+        <div class="mx-auto mt-4 h-1.5 w-32 rounded-full bg-black/70"></div>
+      </div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -6,7 +6,7 @@ GitHub does not enforce it. Branch rules for a private repository need a paid pl
 
 ## Steps
 
-1. **Branch.** In a checkout of `Cyberoiide/video-edit`, start from an up-to-date `main` and create a branch. Other agents may be using the installed copy in the skills directory, so prefer a separate clone or worktree for the change.
+1. **Branch.** In a checkout of `Cyberoiide/video-edit`, start from an up-to-date `main` and create a branch. Other agents may be using the installed copy in the skills directory, so prefer a separate clone or worktree for the change. Never edit the installed copy in `~/.agents/skills`: the hourly `video-edit-update` timer replaces it with the latest release, and on 14 Dec 2026 edits made there vanished within the hour.
 
 2. **Pick the next version** from the latest release (`gh release list --limit 1`):
 
