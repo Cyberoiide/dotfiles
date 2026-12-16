@@ -1,3 +1,9 @@
+# A host with a magpie library gets its skills from magpie, which links them into
+# ~/.claude/skills and ~/.agents/skills itself: chezmoi leaves them alone there and
+# keeps them as the backup for a machine with no magpie. magpie-skills-mirror
+# (homelab, MYS-314) fills that backup from the library, with skillsMirror set.
+{{- $skills := or (hasKey . "skillsMirror") (not (stat (joinPath .chezmoi.homeDir ".config/magpie/library/skills"))) }}
+
 # Repo docs, never applied to ~
 README.md
 
@@ -53,11 +59,15 @@ README.md
 .*
 .claude/*
 !.claude
+{{- if $skills }}
 !.claude/skills
 !.claude/skills/**
+{{- end }}
 # every skill, for Claude (.claude/skills) and Codex (.agents/skills)
+{{- if $skills }}
 !.agents
 !.agents/**
+{{- end }}
 .local/*
 .local/bin/*
 !.local
@@ -97,8 +107,10 @@ README.md
 !.local/bin
 !.local/bin/scw
 !scaleway-defaults.sh
+{{- if $skills }}
 !.agents
 !.agents/**
+{{- end }}
 .claude/*
 !.claude
 !.claude/CLAUDE.md
@@ -109,8 +121,10 @@ README.md
 !.claude/hooks/**
 !.claude/rules
 !.claude/rules/**
+{{- if $skills }}
 !.claude/skills
 !.claude/skills/**
+{{- end }}
 .aws/*
 !.aws
 !.aws/config
