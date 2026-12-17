@@ -1,11 +1,11 @@
 ---
 name: affine-mcp
-description: How to read, search, and edit cbosle's AFFiNE workspaces (self-hosted, https://affine.cyberoiide.qzz.io) via the affine-mcp-server MCP tools (mcp__affine__*). Use whenever the user mentions AFFiNE, wants to find/read/create/update a doc or note, search their knowledge base, manage tags/folders/database blocks/comments in AFFiNE, or references "Sia" or "Fighty" workspace content — even if they don't say "AFFiNE" explicitly (e.g. "check my journal", "what's in the Fighty design system doc", "add a task to my database in affine"). Covers workspace selection between the two configured workspaces (Sia = work, Personal = Fighty project + misc), title-to-ID resolution, and tool sequences for docs/tags/database/comments.
+description: How to read, search, and edit cbosle's AFFiNE workspaces (self-hosted, https://affine.cyberoiide.qzz.io) via the affine-mcp-server MCP tools (mcp__central__affine__*, through the central magpie's MCP router). Use whenever the user mentions AFFiNE, wants to find/read/create/update a doc or note, search their knowledge base, manage tags/folders/database blocks/comments in AFFiNE, or references "Sia" or "Fighty" workspace content — even if they don't say "AFFiNE" explicitly (e.g. "check my journal", "what's in the Fighty design system doc", "add a task to my database in affine"). Covers workspace selection between the two configured workspaces (Sia = work, Personal = Fighty project + misc), title-to-ID resolution, and tool sequences for docs/tags/database/comments.
 ---
 
 # AFFiNE MCP
 
-Two workspaces are configured, reachable via the same MCP connection (`mcp__affine__*` tools, ~95 of them). Every tool takes an optional `workspaceId` — omit it and it falls back to the CLI's saved default (currently Sia), which is often *not* what the user means, so pick explicitly whenever the request has any workspace signal.
+Two workspaces are configured, reachable via the same MCP connection (`mcp__central__affine__*` tools, ~124 of them). Every tool takes an optional `workspaceId` — omit it and it falls back to the CLI's saved default (currently Sia), which is often *not* what the user means, so pick explicitly whenever the request has any workspace signal.
 
 | Workspace | ID | Contents |
 | --- | --- | --- |
