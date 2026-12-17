@@ -14,7 +14,7 @@ Edge TTS voice and burned-in captions. No stock footage: every frame is rendered
 | Toy-3D animal explainers (ashkadfilms "how X helps Y" look) | `~/Developer/shorts/toy-kit` | `~/Developer/shorts/toy-kit/STYLE.md` |
 | Reddit / r/confessions stories, clay toy kit | `~/videos/shorts/confessions/_kit` (Surface) | `~/videos/shorts/confessions/README.md`, and [Reddit stories](#reddit-stories) below |
 
-Read the series' `STYLE.md` before writing a script or a shot. It holds the 7-beat story
+For clay, read [the clay style guide](clay-styles.md) first. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
 formula, the 13-shot table, caption and pill specs, and colour meaning.
 
 Edit the Surface copy, live in Studio (`video-edit-studio` skill): `~/videos/shorts/<name>`.
@@ -24,7 +24,13 @@ the first project edited in Studio and rendered on Lambda. The lamb short is `~/
 hold the recipes (`STYLE.md`) and the reference reels (`ref/`, not in git). The format, the app overlays
 and the checklist before sending are in the `video-edit-shorts` skill.
 
+## Clay style versions
+
+Use [the clay style guide](clay-styles.md) for clay shorts, including a new confession or a request for the old look. Use its project creator in place of copying the clay template. Keep V1 Classic and V2 Deadpan (D) independently selectable. Preserve the project's `clay-style.json` through edit revisions. Other series follow their own templates below.
+
 ## Make a new episode
+
+For versioned clay episodes follow [the clay workflow](clay-styles.md) and [the story steps](reddit-stories.md). The following steps cover the other templates.
 
 1. Copy the template project into `~/videos/shorts/<name>` on the Surface and edit it live in Studio (`video-edit-studio` skill). Run `npm ci` in the copy. Never copy or rsync `node_modules`, it breaks.
 2. Write the script: `scripts/script.json` (toy-kit) or `scripts/scenes.json` (survival). Keyword chunks are `[text, 1]`. For a toy-kit episode, write it with `hooks.md` of the `video-edit-shorts` skill; with no topic, pick from its `ideas.md`.
@@ -35,7 +41,7 @@ and the checklist before sending are in the `video-edit-shorts` skill.
 
 ## Reddit stories
 
-A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/shorts/reddit-skip-igreel` (composition `SkipWorkReel`); the r/confessions series is `~/videos/shorts/confessions/<slug>`, one project per post, each copied from `_kit`.
+A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/shorts/reddit-skip-igreel` (composition `SkipWorkReel`); the r/confessions series is `~/videos/shorts/confessions/<slug>`, one project per post. Start new projects with the [clay style selector](clay-styles.md).
 
 - **Told in the first person, the way the poster would say it out loud.** He rejected a "Rule one... Rule five" list ("pretty lame") and the low-poly survival look ("hell no"). Clay toy kit only.
 - **Read [reddit-stories.md](reddit-stories.md) and the AFFiNE doc it names before starting an episode.** They hold the whole pipeline (picking, NocoDB, Nextcloud, posting) and every mistake made so far.
@@ -43,7 +49,7 @@ A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/sho
 - **Told, not listed** (14 Dec 2026, v1 of episodes 11 to 13 was "too direct... so scattered, so unnatural... hard for me to actually watch"): full sentences joined with "and", "but", "so", "when", the way a person tells a friend. No strings of short fragments, no "X? Y." pairs, no colon lines. The captions stay 1 or 2 words; only the voice flows.
 - **End by asking the viewer, then "Tell me in the comments."**, in a close-up into the lens ("Would you have done the same? Tell me in the comments.").
 - **Black and white plus the heartbeat on 1 to 2 shots at most**, on the peak line ("one to two shots max").
-- **A meme sound can undercut a sad beat or crown a petty win**, once per reel: the sad violin on "She passed away" (11); he loved it. Never the same meme twice: check and update `~/videos/shorts/confessions/memes-used.txt`.
+- **A meme sound can undercut a sad beat or crown a petty win**, once per reel, unless he names more ([reddit-stories.md](reddit-stories.md), step 3): the sad violin on "She passed away" (11); he loved it. Never the same meme twice: check and update `~/videos/shorts/confessions/memes-used.txt`.
 - **Pick with the account's own stats** (15 Dec 2026: "analyze the ones that work well and those that don't, then select the Reddit posts from that"): sort by score, then take warm secrets kept for a loved one, couple or family debates, petty revenge with a payoff, and an absurd funny post; never gross, bodily, sexual or grim. Show him the shortlist before building unless he says to go ahead. **Before reworking a batch, show one rough 540p preview.** How to pull the stats and what they said: [reddit-stories.md](reddit-stories.md), step 1.
 - **Reddit blocks our IPs** (403 and 429 on the JSON, RSS and HTML from dellpro and the Surface, in a headless browser too). The Arctic Shift archive works: `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=<sub>&after=<unix>&before=<unix>&limit=50&sort=asc&fields=id,title,score,num_comments,created_utc,over_18,selftext`, paged on `created_utc`, about 1.5 s between calls (it answers 422 "slow down" otherwise). Scores are as archived. A 422 "Timeout. Maybe slow down a bit" comes often, also on a first call: wait 5 to 60 s and retry, up to 15 times. Fetch a few days (about 1,500 posts is enough for 10 picks), never the whole archive, and write each page to a file as it arrives.
 - **Skip** posts marked NSFW, self-harm and suicide posts, and anything sexual involving a minor. Credit the subreddit in the caption, never the username.
@@ -52,7 +58,7 @@ A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/sho
 
 ## Verify every render
 
-Run both checks on every render before sending it, and loop until both are clean (he asked for this on 9 Dec 2026). They work in projects whose `src/Edit.tsx` has one literal `<Sequence name="<n> ..." from={..} durationInFrames={..} premountFor>` per shot: the confessions projects (copied from `~/videos/shorts/confessions/_kit`, which has both scripts) and `reddit-skip-igreel`. The Surface has no installed copy of this skill, so copy the scripts into the project's `scripts/` (from `_kit/scripts`, or `artifacts.py` from this skill's folder). `toy-kit-studio`, `lamb-jacket` and `reddit-skip-work` have such an `Edit.tsx` too, so `artifacts.py` runs there once copied in; they have no `verify.sh` (copy it from `_kit/scripts`). The survival projects and `toy-kit` have no `Edit.tsx`: check them with the brightness test in toy-kit `STYLE.md` ("No flicker") and a frame sheet.
+Run both checks on every render before sending it, and loop until both are clean (he asked for this on 9 Dec 2026). They work in projects whose `src/Edit.tsx` has one literal `<Sequence name="<n> ..." from={..} durationInFrames={..} premountFor>` per shot: the confessions projects and `reddit-skip-igreel`. The clay selector includes both checks. If either is missing, copy the missing script from `~/videos/shorts/confessions/_kit/scripts` into the project’s `scripts/` directory. `toy-kit-studio`, `lamb-jacket` and `reddit-skip-work` have such an `Edit.tsx` too, so `artifacts.py` runs there once copied in; they have no `verify.sh` (copy it from `_kit/scripts`). The survival projects and `toy-kit` have no `Edit.tsx`: check them with the brightness test in toy-kit `STYLE.md` ("No flicker") and a frame sheet.
 
 ```bash
 bash scripts/verify.sh out/<name>-phone.mp4        # codec, flashes, -14 LUFS (normalizes in place), one frame per shot

@@ -14,6 +14,8 @@ cbosle edits his videos with you in Remotion. They are of two kinds, and each ha
 | A trip told end to end, 20 min or more, horizontal, for YouTube; talk with subtitles; `~/Videos/<trip>-vlog`, `~/videos/vlogs` | **Vlog** | `video-edit-vlog` |
 | Vertical, under a minute or two, for Instagram Reels, TikTok or YouTube Shorts; "edit", "reel", "short", "TikTok", "montage", "aura", a TikTok or Reel link as reference; cut to music, or faceless with a TTS voice; `~/Videos/trip-edit`, `~/Developer/shorts`, `~/videos/shorts` | **Short** | `video-edit-shorts`, plus `video-edit-music-video` for a music video (his footage cut to one song, VHS or camcorder look, lyrics on top), plus `video-edit-humor` for a humor sketch (an absurd joke told in a few still shots, the timing is the joke, "funny", "for humor", "meme", "skit"), plus `video-edit-faceless` when it has no footage (every frame rendered, TTS voice, `~/Developer/shorts`, `~/videos/shorts`) |
 
+For clay animation, including a comedy sketch, also load `video-edit-faceless` and follow its clay style guide. Preserve the chosen visual version across edits.
+
 Trip footage with no format given: a vlog. If the signals still disagree, ask him in one line and start on the parts both kinds share.
 
 ## Both kinds, always
@@ -75,5 +77,7 @@ He hands the edit over, often for the night, and follows from his phone. Most of
 ## Keep this skill current
 
 Capture new editing rules, released cuts, and pitfalls in the matching skill: vlog things in `video-edit-vlog`, shorts things in `video-edit-shorts` (music videos in `video-edit-music-video`, humor sketches in `video-edit-humor`, faceless ones in `video-edit-faceless`), Studio and Lambda things in theirs, review feedback in [feedback.md](feedback.md). The source is the private `Cyberoiide/video-edit` repository (named `vlog-edit` before v2.0.0). If this installation came from a release archive, make source changes in a repository checkout so the next release includes them.
+
+**Every correction he makes goes back into the skills, in the same session, without being asked again** (17 Dec 2026: "every time I correct you... put it back into the skill... and commit it, so that we don't do the same mistake ever again"). That covers his notes on a video, a rule of his that a skill missed, and anything you found out along the way (a tool that failed, a sound that worked). Add a row to [feedback.md](feedback.md) and the rule to the skill it belongs to, open the pull request, and send him its link with the video.
 
 Never commit to `main`. Every change, however small, goes through a reviewed pull request, a squash merge, and a release. Follow [the release steps](releasing.md).

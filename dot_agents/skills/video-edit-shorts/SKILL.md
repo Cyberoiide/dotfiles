@@ -31,6 +31,8 @@ If he only says "a short" about trip footage, it is a fast edit. Lyrics on scree
 
 ### Faceless
 
+For clay shorts, read `clay-styles.md` in `video-edit-faceless` before choosing a template. “Old clay” means V1 Classic. “D” means V2 Deadpan. Keep the episode’s saved style through revisions. Give future looks their own numbers and keep earlier versions available.
+
 Load the `video-edit-faceless` skill: the projects, the series, the reference compare loop and the 3D rules live there.
 
 ## Format for all three apps

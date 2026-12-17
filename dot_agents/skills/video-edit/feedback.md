@@ -90,6 +90,12 @@ Taken from every editing thread up to 29 Nov 2026. One line per remark: what he 
 | 14 Dec | confessions 14 to 17 | Why are you fetching so much? 6000 posts is huge already | `reddit-stories.md`, step 1: fetch a few days, write each page to a file |
 | 15 Dec | confessions 18 to 27 | I don't need that many posts, I need about 10 more reels to schedule | Fetch about 1,500 posts for 10 picks, then build them in parallel |
 | 15 Dec | confessions 18 to 27 | Analyze the ones that work well and those that don't, then select the Reddit posts from that; read the faceless-channel research | `reddit-stories.md`, step 1: pull the Instagram stats, pick by what works on the account |
+| 17 Dec | 17 gas-station-sixpack v1 | You mentioned beer but these don't look like beers at all; take a beer image as an example and replicate it | `reddit-stories.md`, step 3: build a named real-world prop from a photo of the real thing |
+| 17 Dec | 17 gas-station-sixpack v1 | What is that laugh? Take a real laugh, like the cat pointing and laughing very hard meme | `reddit-stories.md`, step 3: a laugh is a laugh face plus a real laugh clip, in its own pause |
+| 17 Dec | 17 gas-station-sixpack v1 | (on "He said he never asked for it") nuh uh sound effect | `reddit-stories.md`, step 3: a meme the owner names is used, even past one per reel |
+| 17 Dec | 17 gas-station-sixpack v1 | Stop the heartbeat here, it's angriness, like steam noises | `reddit-stories.md`, step 3: the feeling sound follows the feeling; anger gets steam, not the heartbeat |
+| 17 Dec | all | Every time I correct you, put what you learned back into the skill and commit it, so we don't make the same mistake again | `SKILL.md`, Keep this skill current: every correction ships as a skills PR in the same session |
+| 17 Dec | clay shorts | Keep the old clay animation available by name or number as the style improves. The big eyes felt scary. D looked funny and simple. | `video-edit-faceless` → `clay-styles.md` preserves V1 Classic and V2 Deadpan (D) in separate snapshots and pins each episode. |
 
 ## Things he believed that turned out wrong
 
