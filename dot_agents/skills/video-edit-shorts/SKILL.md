@@ -71,4 +71,4 @@ For the survival series, follow its own `STYLE.md` instead.
 6. Toy-3D animal short: the first line shows the odd thing, the payoff answers it, and the fact's source is in `NOTES.md` ([hooks.md](hooks.md)).
 7. Watch it yourself before sending.
 
-Review feedback for shorts goes in `feedback.md` of the `video-edit` skill, like the vlogs'.
+His review feedback on shorts is in `feedback.md` of the `video-edit` skill, like the vlogs'; the `video-edit-learner` skill adds it.

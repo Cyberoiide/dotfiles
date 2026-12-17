@@ -109,7 +109,7 @@ How it must sound (v2, 14 Dec, after he found v1 of 11 to 13 "too direct... so s
 | The clay women read as pregnant, even slimmed | The `dress` option |
 | `_kit`'s `people.tsx` imported 4 props its `clay.tsx` did not have (since 14 Dec) | Added to `_kit/src/clay.tsx` on 15 Dec |
 | Captions said "Tell me below." | The same words as the voice |
-| Skill edits made in `~/.agents/skills` vanished within the hour | The hourly `video-edit-update` timer replaces the installed copies with the latest release: change the skills only through a pull request (`video-edit/releasing.md`) |
+| Skill edits made in `~/.agents/skills` vanished within the hour | The hourly `video-edit-update` timer replaces the installed copies with the latest release: only the `video-edit-learner` skill changes the skills, through a pull request (`video-edit/releasing.md`) |
 | Renders failed with "Value not present for 'clientId' in SSO Token" after a device-code login | `lambda-render.sh` passes the session keys to Remotion (v5.13.0) |
 | `pkill -f "aws sso login"` over ssh killed the ssh command's own shell (exit 255) | Stop it by process id |
 | 17 v1's six-pack read as paper cups | Build a named prop from a photo of the real thing |

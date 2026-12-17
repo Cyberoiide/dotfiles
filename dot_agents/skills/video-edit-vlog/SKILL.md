@@ -55,7 +55,7 @@ These came from his reviews. They matter more than any default.
 
 Load the `video-edit` skill too: it holds the general rules and the pitfalls that already cost a night. For vlogs:
 
-- **Every correction goes into this skill, in the same session.** When he corrects something, or your own review finds a mistake he would have caught, fix the vlog and then add the lesson here: the rule in the right file, plus a row in `feedback.md` (the `video-edit` skill). Release it the usual way (branch, PR, review, release). He asked for this loop on 6 Dec 2026 so the next vlog does not repeat the mistake.
+- **Every correction goes into this skill.** He asked for this loop on 6 Dec 2026 so the next vlog does not repeat the mistake. The `video-edit-learner` skill writes his corrections into the skills within 10 minutes; you fix the vlog. When your own review finds a mistake he would have caught, end your message with a `Lesson:` line so the learner adds it.
 
 - **Send the first 2 min at 540p** and any changed scene that needs a decision before the full render.
 - **Ask with pictures:** for names, a numbered face sheet ("1 is ..., 2 is ..."); for a clip you are unsure about, a frame strip, not a file name.
@@ -78,4 +78,4 @@ Every line here is a mistake he caught himself in an earlier version. Check them
 8. **Contact sheet** (one frame every 2 min) and the chunk seams look right; loudness is -14 LUFS.
 9. Watch the result yourself before sending. He asked for this in so many words: "review your stuff and fix anything that's not right".
 
-See the review history (`feedback.md` in the `video-edit` skill). Add to it after every review.
+See the review history (`feedback.md` in the `video-edit` skill). The `video-edit-learner` skill adds his review notes to it.
