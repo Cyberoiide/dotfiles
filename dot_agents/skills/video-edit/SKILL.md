@@ -21,12 +21,13 @@ Trip footage with no format given: a vlog. If the signals still disagree, ask hi
 
 ## Both kinds, always
 
-He asked for this on 4 and 5 Dec 2026, for every project.
+He asked for these for every project, the first four on 4 and 5 Dec 2026.
 
 - **Edit live in Remotion Studio on the Surface,** in the Surface's own files, so he watches each change appear and can take over. An edit made in a copy on dellpro or claude-host is invisible to him. Load `video-edit-studio`.
 - **Every render goes to Remotion Lambda:** test clips, A/B shots, 540p previews, stills, title windows, the phone copy and the master. Never `npx remotion render` or `still` on a machine, unless Lambda cannot render and he says yes for that render. Never Studio's Render button. Load `video-edit-lambda`.
 - **Report the cost of each render** and the project's total so far. The render script prints both.
 - **Footage** (Samsung USB, iCloud, shared albums, which machine has what): load `video-edit-footage`.
+- **Split a big build across subagents.** When a job has parts that do not depend on each other (new sets, props, characters, a sound bank), give each part to its own subagent and run them at the same time. On 18 Dec, building the Night Shift brand kit, he said "you can spawn as many sub agents as you need" and "it would be great if we can have like speed and quality at the same time". Keep the final checks and the putting together in the main agent, and keep the machine's total load under its core count. Renders have their own cap: no more than 4 full Lambda renders at once (`video-edit-faceless/reddit-stories.md`, A batch in parallel).
 
 HyperFrames shorts are not Remotion, so the first two rules do not apply to them: they are made in their project folder (`shorts/aviation` in the `Cyberoiide/videos` repo, on any agent machine) and render on the HyperFrames Lambda stack (`video-edit-hyperframes`). Report the cost of each render all the same.
 
