@@ -10,7 +10,7 @@ Short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Most of wh
 - **Edit live in Studio on the Surface:** load `video-edit-studio`. The faceless projects have code copies in `~/videos/shorts` on the Surface; edit those, not the dellpro copies.
 - **Render every clip, still and master on Lambda, and tell him the cost:** load `video-edit-lambda`.
 
-Both are for Remotion shorts. A HyperFrames short is made on dellpro and renders on its own Lambda stack: `video-edit-hyperframes`.
+Both are for Remotion shorts. A HyperFrames short is made on any agent machine, in the `Cyberoiide/videos` repo, and renders on its own Lambda stack: `video-edit-hyperframes`.
 
 ## Which kind
 
@@ -22,7 +22,7 @@ Both are for Remotion shorts. A HyperFrames short is made on dellpro and renders
 | **Humor sketch** | A short absurd joke told in a few still shots, where the timing is the joke: a dead pause, then a hard cut out mid-word. He asks for something funny, for humor, a skit or a meme, or sends a reel like DfhtisHRZLe. | new, none yet | the `video-edit-humor` skill |
 | **Sample breakdown** | A track's sample shown and rebuilt, Tracklib-style: the source, its chops, then the beat layer by layer. He asks for a sample breakdown or sends a Tracklib video. | new, none yet (concept demos in `~/Videos/sample-breakdown-concepts`, Surface) | [Sample breakdowns](#sample-breakdowns) below |
 | **Faceless** | No footage: every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions. | `~/Developer/shorts/*` (dellpro), code copies in `~/videos/shorts/` (Surface) | the `video-edit-faceless` skill, then the series' `STYLE.md` |
-| **HyperFrames** | Faceless too, but made with HyperFrames (HTML rendered to video) and three.js, not Remotion: the aviation channel @semiplanefacts. No Studio on the Surface, and renders go to the HyperFrames Lambda stack. | `~/Developer/shorts/aviation/*` (dellpro) | the `video-edit-hyperframes` skill, then the account's brief |
+| **HyperFrames** | Faceless too, but made with HyperFrames (HTML rendered to video) and three.js, not Remotion: the aviation channel @semiplanefacts. No Studio on the Surface, and renders go to the HyperFrames Lambda stack. | `shorts/aviation/*` in `~/videos` (any agent machine) | the `video-edit-hyperframes` skill, then the account's brief |
 
 If he only says "a short" about trip footage, it is a fast edit. Lyrics on screen make it a music video. A short from a story or a tip with no footage is faceless.
 

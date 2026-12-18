@@ -28,7 +28,7 @@ He asked for this on 4 and 5 Dec 2026, for every project.
 - **Report the cost of each render** and the project's total so far. The render script prints both.
 - **Footage** (Samsung USB, iCloud, shared albums, which machine has what): load `video-edit-footage`.
 
-HyperFrames shorts are not Remotion, so the first two rules do not apply to them: they are made in their project folder on dellpro and render on the HyperFrames Lambda stack (`video-edit-hyperframes`). Report the cost of each render all the same.
+HyperFrames shorts are not Remotion, so the first two rules do not apply to them: they are made in their project folder (`shorts/aviation` in the `Cyberoiide/videos` repo, on any agent machine) and render on the HyperFrames Lambda stack (`video-edit-hyperframes`). Report the cost of each render all the same.
 
 | Skill | For |
 |---|---|
