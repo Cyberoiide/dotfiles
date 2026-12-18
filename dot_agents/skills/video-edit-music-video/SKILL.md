@@ -5,7 +5,7 @@ description: Use for cbosle's music video shorts - his footage cut to a song, ma
 
 # Music video (VHS look, lyrics on top)
 
-His footage, cut to one song, made to look like an old camcorder tape, with the lyrics on top. It is a short: vertical, for Reels, TikTok and Shorts. Load `video-edit-shorts` too for the format, his review order and the checklist, and edit live in Studio (`video-edit-studio`) and render on Lambda (`video-edit-lambda`) as for every edit.
+His footage, cut to one song, made to look like an old camcorder tape, with the lyrics on top. It is a short: vertical, for Reels, TikTok and Shorts. Load `video-edit-shorts` too for the format, his review order and the checklist, and edit live in Studio (`video-edit-studio`) and render on Lambda, or on the free ROG when it can wait (`video-edit-lambda`), as for every edit.
 
 It differs from the fast edit in `video-edit-shorts` (`fast-edit.md`): the lyrics carry the rhythm, not the cuts. Shots are long and loose, the picture is soft and worn, and there are no city titles, HUD or punch-ins.
 

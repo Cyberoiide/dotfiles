@@ -95,7 +95,7 @@ Test one shot cheaply before a full render: render its frame range at 540p (`FRA
 
 Which effects to put where (an effect on every action word, one sound for the feeling, silence before the turn, the opening sound back at the end, an action played only by the sound in a pause of the voice, one hit per item of a tally) is in `story-reel.md` of the `video-edit-shorts` skill.
 
-**A sound plays only with its action on screen.** A chop under a shot where nobody chops (Night Shift) and a bag rustle all through 21 v1 both bothered him (17 Dec 2026: "anything should have a meaning behind it"). A small sound on each visible action is wanted: "it's what drives attention". An object in shot all reel long sounds only when it is acted on (the bag when it is grabbed or set down, once or twice per reel), not every time it is seen: the 21 v1 rustle was "really exhausting throughout the video". **A mood sound ends with its scene:** in 18 v3 the sad violin ran on past the graveyard into the next shots ("no more sad music after the graveyars scene"). Cut it at the scene's last frame with a short fade (about 0.45 s).
+**A sound plays only with its action on screen.** A chop under a shot where nobody chops (Night Shift) and a bag rustle all through 21 v1 both bothered him (17 Dec 2026: "anything should have a meaning behind it"). A small sound on each visible action is wanted: "it's what drives attention". An object in shot all reel long sounds only when it is acted on (the bag when it is grabbed or set down, once or twice per reel), not every time it is seen: the 21 v1 rustle was "really exhausting throughout the video". **A mood sound ends with its scene:** in 18 v3 the sad violin ran on past the graveyard into the next shots ("no more sad music after the graveyars scene"). Cut it at the scene's last frame with a short fade (about 0.45 s). **A long ambience sits far under the music.** A sound that lasts the whole scene (ocean, street, room tone) is background once music plays: on the House Call remake the ocean ran nearly as loud as the music and he asked that "something that's lasting long should like be disminished a lot". Keep it well below the music bed (about 12 dB under it is a first guess, not a measured value: replace it with the gap of the first mix he approves) and leave the short action sounds on top.
 
 **Match the clips to the look, and keep the processed copy.** In a retro or low-res look (Night Shift), give effects and meme clips a light bitcrush so they fit with the rest, and keep the voice clean ("rework them so that they're also low poly bit crush"). Use `~/videos/shorts/sound-library/retro.py`: it caches each result by checksum, so a clip downloaded again or renamed is not processed twice. Check its `README.md` for a processed WAV before downloading.
 
@@ -116,11 +116,12 @@ No music in the render: he adds a trending sound in the app. The one exception i
 
 ## Render
 
-Every render goes to Lambda with the `video-edit-lambda` skill's script, drafts and stills included: run it from the project folder with `COMP=<Comp>`. Each project's own `scripts/lambda-render.sh` is an older copy (fixed site `toykit`, `FPL=5`, about $0.45 for 25 s): prefer the skill's script. A local render needs his OK for that render.
+Every render goes to Lambda with the `video-edit-lambda` skill's script, drafts and stills included: run it from the project folder with `COMP=<Comp>`. Each project's own `scripts/lambda-render.sh` is an older copy (fixed site `toykit`, `FPL=5`, about $0.45 for 25 s): prefer the skill's script. A render that can wait goes to the free ROG instead (`rog.md` in `video-edit-lambda`). A render on an agent machine needs his OK for that render.
 
 | Where | How | 25 s video |
 |---|---|---|
-| **Remotion Lambda** (every render) | `COMP=<Comp> FPL=5 bash ~/.agents/skills/video-edit-lambda/lambda-render.sh out/x.mp4` | ~40 to 50 s, about $0.45 |
+| **Remotion Lambda** (every render he waits for) | `COMP=<Comp> FPL=5 bash ~/.agents/skills/video-edit-lambda/lambda-render.sh out/x.mp4` | ~40 to 50 s, about $0.45 |
+| **The ROG**, when free and the render can wait | `rog.md` in `video-edit-lambda` | about 54 s for 31 s of Night Shift, $0 |
 | dellpro, only with his OK | `npx remotion render <Comp> out/x.mp4 --gl=angle-egl` (add `--scale=0.25` for a quick look) | 1 to 1.5 min, slower when hot |
 | claude-host | no GPU, ~5.6 s per frame | ~70 min, avoid |
 

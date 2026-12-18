@@ -1,6 +1,6 @@
 ---
 name: video-edit-vlog
-description: Use for cbosle's long YouTube travel vlogs (25 to 45 min, from raw phone footage) in ~/Videos/<trip>-vlog - Japan, Albania, Taiwan and new trips. Covers starting a new trip from an existing kit, the cutting pipeline (inventory, Whisper, cut plan, assemble), French subtitles with a yellow translation, Sickos pacing and "mot fort" words, payoff checks, the nostalgia kit, trip notes, Shotcut hand edits, and the checklist before sending a version. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda (video-edit-lambda).
+description: Use for cbosle's long YouTube travel vlogs (25 to 45 min, from raw phone footage) in ~/Videos/<trip>-vlog - Japan, Albania, Taiwan and new trips. Covers starting a new trip from an existing kit, the cutting pipeline (inventory, Whisper, cut plan, assemble), French subtitles with a yellow translation, Sickos pacing and "mot fort" words, payoff checks, the nostalgia kit, trip notes, Shotcut hand edits, and the checklist before sending a version. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda, or to the free ROG when it can wait (video-edit-lambda).
 ---
 
 # Vlogs
@@ -10,7 +10,7 @@ Most of his videos are long YouTube travel vlogs (25 to 45 min) made from raw ph
 Two things are shared with the shorts and live in their own skills:
 
 - **Edit live in Studio on the Surface:** load `video-edit-studio`. A vlog's edit is generated (`edl.json` from `assemble.py`), so the first vlog moved into Studio needs a timeline file written once; that skill says how. Tell him you are doing it and carry on.
-- **Render every preview, still and master on Lambda, and tell him the cost:** load `video-edit-lambda`. Run it from the vlog's `edit/` folder.
+- **Render every preview, still and master on Lambda, or on the free ROG when it can wait, and tell him the cost:** load `video-edit-lambda`. Run it from the vlog's `edit/` folder.
 
 Footage import and which machine holds what: load `video-edit-footage`.
 

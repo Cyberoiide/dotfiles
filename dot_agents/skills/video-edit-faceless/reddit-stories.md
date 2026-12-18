@@ -68,7 +68,7 @@ How it must sound (v2, 14 Dec, after he found v1 of 11 to 13 "too direct... so s
 
 ## 4. Renders and checks
 
-- Lambda only, from the Surface (`video-edit-lambda`). The SSO session lasts at least an hour, often more (18 to 27 ran about 85 minutes on one login).
+- Lambda from the Surface (`video-edit-lambda`); in an overnight batch, the free ROG takes one episode at a time alongside it (`rog.md` there). The SSO session lasts at least an hour, often more (18 to 27 ran about 85 minutes on one login).
 - `scripts/render.sh` starts the render under `systemd-run`, so variables exported in your shell do not reach it, and every run needs a new unit name (third argument).
 - **A batch in parallel:** four agents at most (no more than 4 full renders at once: the account allows 1,000 Lambdas at the same time, and one reel at `FPL=9` takes about 160), each building 1 to 3 episodes one after another, with its own unit prefix per episode (`e18-`). Tell each agent to run `aws sts get-caller-identity` before each render and, when it fails, to poll it every 60 s for up to 60 minutes instead of logging in; the main agent watches the session and sends cbosle the device-code link. 18 to 27 took 60 to 85 minutes per agent.
 - **Before a batch rework, show one rough preview:** redo one episode at 540p (about $0.15) and let him watch it before redoing the others ("give me some very low-quality render of the first one to check").

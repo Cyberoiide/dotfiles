@@ -5,7 +5,7 @@ description: Edit cbosle's videos live in Remotion Studio on the Surface, so he 
 
 # Edit live in Remotion Studio
 
-Since 4 Dec 2026 every edit goes through Remotion Studio, so he can always see the edit, take over, and hand it back. He decided this in the MYS-142 thread, and on 5 Dec 2026 made it explicit: do the edit live in the Studio on the Surface so he can watch what you do. This holds for vlogs and shorts alike. Every render goes to Lambda: load the `video-edit-lambda` skill. He watches renders on his phone but never edits there: Studio is for a computer.
+Since 4 Dec 2026 every edit goes through Remotion Studio, so he can always see the edit, take over, and hand it back. He decided this in the MYS-142 thread, and on 5 Dec 2026 made it explicit: do the edit live in the Studio on the Surface so he can watch what you do. This holds for vlogs and shorts alike. Every render goes to Lambda, or to the free ROG when it can wait: load the `video-edit-lambda` skill. He watches renders on his phone but never edits there: Studio is for a computer.
 
 The first project done this way is the dog short, `~/videos/shorts/toy-kit-studio` on the Surface (composition `PuppyStudio`, `src/Edit.tsx`). No long vlog or fast edit has gone through Studio or Lambda yet. The first one will hit new problems: write them down here.
 

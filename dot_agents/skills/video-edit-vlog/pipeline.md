@@ -1,6 +1,6 @@
 # Pipeline
 
-Run from `~/Videos/<trip>-vlog`. Each step is rerun-safe and caches its output. The edit and the renders happen in Studio on the Surface and on Lambda: copy the outputs there, see Edit live in Studio (the `video-edit-studio` skill).
+Run from `~/Videos/<trip>-vlog`. Each step is rerun-safe and caches its output. The edit and the renders happen in Studio on the Surface and on Lambda (or the free ROG when a render can wait): copy the outputs there, see Edit live in Studio (the `video-edit-studio` skill).
 
 Check the trip's scripts and notes for their tool paths. The core pipeline uses Python, ffmpeg and ffprobe, faster-whisper for transcription, and Node.js with the trip's Remotion dependencies for rendering. Footage import and Shotcut hand edits have separate requirements.
 
@@ -58,7 +58,7 @@ Rules:
 
 ## Rendering
 
-Every render goes to Remotion Lambda, previews and stills included: load the `video-edit-lambda` skill. The local render below runs only when Lambda cannot render and he said yes for that render.
+Every render goes to Remotion Lambda, previews and stills included, or to the free ROG when it can wait (`rog.md` in the `video-edit-lambda` skill): load the `video-edit-lambda` skill. The local render below runs only when neither can render and he said yes for that render.
 
 On a host with a systemd user manager, run the local render as a named unit:
 

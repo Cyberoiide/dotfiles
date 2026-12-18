@@ -20,7 +20,7 @@ Render every clip and still below on Lambda with `lambda-render.sh` from the `vi
 
 ## Export and revise with cached ranges
 
-The exporter below renders on the local machine, so it runs only when Lambda cannot render and he said yes. On Lambda, render the phone draft and the master whole. Review a changed title window first with `FRAMES`, then render the whole file again: a short edit costs cents there and takes minutes. Never re-encode the whole master on a shared host to splice one range in: that is what ran it out of memory.
+The exporter below renders on the local machine, so it runs only when neither Lambda nor the free ROG (`rog.md` in `video-edit-lambda`) can render and he said yes. On Lambda, render the phone draft and the master whole. Review a changed title window first with `FRAMES`, then render the whole file again: a short edit costs cents there and takes minutes. Never re-encode the whole master on a shared host to splice one range in: that is what ran it out of memory.
 
 The packaged [TripEdit exporter](render_trip.py) supports the 30 fps hard-cut `TripEdit` kit with its existing `public/edl.json` and Remotion install. It uses Python 3.10+, the project's local Remotion CLI, FFmpeg and ffprobe on Linux. It expects shot-local effects, grain and fades in absolute timeline coordinates, and audio from the music bed and the shot effects. If the composition adds effects or audio that span shots in new ways, review the range and audio cache dependencies before reusing the exporter.
 

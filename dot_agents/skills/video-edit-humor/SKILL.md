@@ -5,7 +5,7 @@ description: Use for cbosle's humor sketch shorts - a short absurd joke told in 
 
 # Humor sketch (absurd joke, timing first)
 
-A short absurd joke, 15 to 20 s, told in a few still shots. It is a short: vertical, for Reels, TikTok and Shorts. Load `video-edit-shorts` for the format and the checklist, edit live in Studio (`video-edit-studio`) and render on Lambda (`video-edit-lambda`) as for every edit. With no footage it is also faceless: take the TTS voice from `video-edit-faceless`, but not its sound effects (see Sound).
+A short absurd joke, 15 to 20 s, told in a few still shots. It is a short: vertical, for Reels, TikTok and Shorts. Load `video-edit-shorts` for the format and the checklist, edit live in Studio (`video-edit-studio`) and render on Lambda, or on the free ROG when it can wait (`video-edit-lambda`), as for every edit. With no footage it is also faceless: take the TTS voice from `video-edit-faceless`, but not its sound effects (see Sound).
 
 The timing is the joke. The drawing, the voice and the premise only carry it. Write the beat map (below) before any drawing or code, and check every render against it.
 

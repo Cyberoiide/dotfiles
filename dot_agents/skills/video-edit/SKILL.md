@@ -1,6 +1,6 @@
 ---
 name: video-edit
-description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, a music video with a VHS look and lyrics on top, a humor sketch, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-music-video for a music video, video-edit-humor for a humor sketch, video-edit-faceless for a faceless short, video-edit-hyperframes for a short made with HyperFrames such as the aviation channel @semiplanefacts). Remotion work edits live in Remotion Studio on the Surface (video-edit-studio) and renders on Remotion Lambda with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
+description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, a music video with a VHS look and lyrics on top, a humor sketch, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-music-video for a music video, video-edit-humor for a humor sketch, video-edit-faceless for a faceless short, video-edit-hyperframes for a short made with HyperFrames such as the aviation channel @semiplanefacts). Remotion work edits live in Remotion Studio on the Surface (video-edit-studio) and renders on Remotion Lambda, or on his idle ROG laptop when the job can wait, with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
 ---
 
 # video-edit
@@ -24,9 +24,10 @@ Trip footage with no format given: a vlog. If the signals still disagree, ask hi
 He asked for these for every project, the first four on 4 and 5 Dec 2026.
 
 - **Edit live in Remotion Studio on the Surface,** in the Surface's own files, so he watches each change appear and can take over. An edit made in a copy on dellpro or claude-host is invisible to him. Load `video-edit-studio`.
-- **Every render goes to Remotion Lambda:** test clips, A/B shots, 540p previews, stills, title windows, the phone copy and the master. Never `npx remotion render` or `still` on a machine, unless Lambda cannot render and he says yes for that render. Never Studio's Render button. Load `video-edit-lambda`.
+- **Every render goes to Remotion Lambda,** test clips, A/B shots, 540p previews, stills, title windows, the phone copy and the master, **or to his ROG laptop when it is free and the job can wait** (overnight, or the least urgent reel of a batch). On 18 Dec he asked for the ROG to save Lambda cost on work nobody is waiting for: `rog.md` in `video-edit-lambda` says which jobs, how to check it is free and how to render there. Never `npx remotion render` or `still` on dellpro, claude-host or the Surface, unless Lambda cannot render, the ROG is busy and he says yes for that render. Never Studio's Render button. Load `video-edit-lambda`.
 - **Report the cost of each render** and the project's total so far. The render script prints both.
 - **Footage** (Samsung USB, iCloud, shared albums, which machine has what): load `video-edit-footage`.
+- **Keep the sounds he liked in the channel's sound bank,** with what each is and where it played, and look there before searching online. Add each sound when its video goes to review and mark it approved once he approves the video. On 18 Dec he asked that every sound from an approved video be kept "so that at least we will reuse the sound that we currently have". Night Shift's bank is `~/videos/shorts/sound-library/README.md` (`video-edit-shorts/night-shift.md`), the aviation channel's `shorts/aviation/kit/sfx/SOUNDS.md` (`video-edit-hyperframes`, Sound).
 - **Split a big build across subagents.** When a job has parts that do not depend on each other (new sets, props, characters, a sound bank), give each part to its own subagent and run them at the same time. On 18 Dec, building the Night Shift brand kit, he said "you can spawn as many sub agents as you need" and "it would be great if we can have like speed and quality at the same time". Keep the final checks and the putting together in the main agent, and keep the machine's total load under its core count. Renders have their own cap: no more than 4 full Lambda renders at once (`video-edit-faceless/reddit-stories.md`, A batch in parallel).
 
 HyperFrames shorts are not Remotion, so the first two rules do not apply to them: they are made in their project folder (`shorts/aviation` in the `Cyberoiide/videos` repo, on any agent machine) and render on the HyperFrames Lambda stack (`video-edit-hyperframes`). Report the cost of each render all the same.
@@ -40,7 +41,7 @@ HyperFrames shorts are not Remotion, so the first two rules do not apply to them
 | `video-edit-faceless` | Faceless shorts: three.js kit, voice, reference compare loop, hand and flicker rules |
 | `video-edit-hyperframes` | HyperFrames shorts (the aviation channel): project layout, draft and master build, 3D world, sound, HyperFrames Lambda, checks |
 | `video-edit-studio` | Studio on the Surface: live editing, editable markup, hand-off |
-| `video-edit-lambda` | Rendering on Lambda, cost, limits, AWS login |
+| `video-edit-lambda` | Rendering on Lambda or the free ROG (`rog.md`), cost, limits, AWS login |
 | `video-edit-footage` | Importing footage, machines |
 
 ## Remotion skills do the Remotion part
@@ -53,7 +54,7 @@ These skills wrap Remotion's official skills (`remotion-dev/skills`, installed n
 | Write or restructure an edit | `remotion-interactivity` (with `timeline-structure.md`), `remotion-markup` (`video-editing.md`, `transitions.md`, `color-correction.md`, `sfx.md`, `local-fonts.md`, `video-matting.md`) | `video-edit-studio` (Make an edit Studio can change) |
 | Preview in Studio | `remotion-studio` | Do not start `npx remotion studio` for his projects. Studio already runs on the Surface: send him its link. A Studio you start has no listen-address flag, so it is open on every network of that machine. Never deploy Studio as a static bundle (`npx remotion bundle`): that cannot save his edits |
 | Subtitles | `remotion-captions` for the `Caption` type and display | Keep transcribing with faster-whisper on CPU (`pipeline.md` in `video-edit-vlog`). Its cached transcripts and fixes feed the whole pipeline. Remotion's `whisper-webgpu` needs a compatible GPU and has not been tried on his machines |
-| Render | `remotion-render` for flags, stills and frame ranges | Every render, still and preview goes to Lambda: `video-edit-lambda`. Not a local render, not Studio's Render button |
+| Render | `remotion-render` for flags, stills and frame ranges | Every render, still and preview goes to Lambda, or to the free ROG when it can wait: `video-edit-lambda`. Not a render on the agent machines, not Studio's Render button |
 | Set up Lambda | `remotion-saas` (`rendering.md`) has Remotion's generic steps | Not its IAM user and `.env` keys: he logs in with AWS SSO. Not `npx remotion lambda functions deploy`: the function is in Terraform |
 | Upgrade Remotion | `remotion-upgrade` | Pin the version the Lambda function uses: `npx remotion upgrade --version=4.0.548`, not the latest |
 | Look something up | `remotion-docs` | |
@@ -75,7 +76,7 @@ He hands the edit over, often for the night, and follows from his phone. Most of
 
 - **Run long jobs under `systemd-run --user --unit=<trip>-<job>`** on hosts with a systemd user manager. On other hosts, use a job runner that survives the agent session and keeps logs. T3 stopped a render at frame 8999 of 9000 after the session ended despite `setsid nohup`.
 - **Never `pkill -f` or `pgrep -f` with a pattern that is also in your own command line.** It kills your own shell (exit 144). Stop only your own systemd units, by name. Never `pkill node` or `pkill chrome`: another trip's render may be running.
-- **Local renders (only with his OK):** each trip has its own Remotion port (Japan 3001, Albania 3011, Taiwan 3021, fast edit 3041; Studio on the Surface uses 3031), so two renders can run side by side.
+- **Renders on dellpro or claude-host (only with his OK):** each trip has its own Remotion port (Japan 3001, Albania 3011, Taiwan 3021, fast edit 3041; Studio on the Surface uses 3031), so two renders can run side by side.
 - **`--scale` must give whole pixels**: `0.6666666666666666` or `0.5`, never `0.6667`.
 - **Local render memory:** concurrency 8 got OOM-killed twice on dellpro (30 GB, `/tmp` is tmpfs). On dellpro, use `CONC=4` and `systemd-run -p MemoryMax=20G`; on claude-host (15 GB, shared) cap each job lower, see `incremental.md` in `video-edit-shorts`.
 

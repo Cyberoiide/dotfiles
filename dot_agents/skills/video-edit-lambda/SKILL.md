@@ -1,12 +1,12 @@
 ---
 name: video-edit-lambda
-description: Render any of cbosle's Remotion videos (vlogs and shorts) on Remotion Lambda on AWS and report what each render cost. Covers the render script (videos, frame ranges, stills), project setup, the 4.0.548 version lock, limits for long vlogs, the Terraform-managed function, and the AWS SSO login. Use for every render, preview or still, since he wants nothing rendered locally.
+description: Render any of cbosle's Remotion videos (vlogs and shorts) on Remotion Lambda on AWS and report what each render cost. Covers the render script (videos, frame ranges, stills), project setup, the 4.0.548 version lock, limits for long vlogs, the Terraform-managed function, and the AWS SSO login. Use for every render, preview or still, since he wants nothing rendered on the agent machines; the jobs that can wait go to his idle ROG laptop (rog.md).
 ---
 
 # Render on Lambda
 
 
-Every render goes to Remotion Lambda: test clips, A/B shots, 540p previews, stills for overlay checks, title windows, the phone copy and the master. Do not render on a machine with `npx remotion render`, `npx remotion still` or a local render script. Launch from the Studio host (the Surface), where the project now lives. Any machine with the project, Node and an AWS session also works. The script that does it ships with this skill: [`lambda-render.sh`](lambda-render.sh). It follows Remotion's own Lambda steps:
+Every render goes to Remotion Lambda: test clips, A/B shots, 540p previews, stills for overlay checks, title windows, the phone copy and the master. The exception is a job nobody is waiting for (overnight, or the least urgent reel of a batch) while his ROG laptop is free: it renders there for free, see [rog.md](rog.md). Do not render on dellpro, claude-host or the Surface with `npx remotion render`, `npx remotion still` or a local render script. Launch from the Studio host (the Surface), where the project now lives. Any machine with the project, Node and an AWS session also works. The script that does it ships with this skill: [`lambda-render.sh`](lambda-render.sh). It follows Remotion's own Lambda steps:
 1. It checks that `remotion` and `@remotion/lambda` have the same version, that the AWS session is live, and that the account has a Lambda function for that version.
 2. `npx remotion lambda sites create` uploads the bundle and `public/` to S3.
 3. `npx remotion lambda render` renders on Lambda and downloads the MP4. With `STILL`, `npx remotion lambda still` downloads a PNG.
@@ -63,7 +63,7 @@ COMP=PuppyStudio STILL=120 bash "$SKILL_DIR/lambda-render.sh" out/f120.png 0.5  
 - Each Lambda may run 240 s. For a short video, a smaller `FPL` spreads the work over more Lambdas. A long vlog cannot do that: with at most 200 Lambdas, a 46-min vlog (82,800 frames) needs at least 414 frames per Lambda. If those time out, the fix is a function with a longer timeout (up to 900 s). See below.
 - If chunks of a long vlog time out before the function gets a longer timeout, render it in ranges with `FRAMES` (for example 5-min ranges of 9,000 frames) and join them with ffmpeg by stream copy. This has not been tried yet: check the seams.
 - Loudness: check the downloaded master for -14 LUFS. If it is off, fix the audio with ffmpeg `loudnorm` and copy the video stream unchanged. That is a fix to the file, not a new render.
-- There is no local fallback. If Lambda cannot render (no AWS session, function error, timeout), keep editing in Studio, tell him the error, and send him the [AWS login](#aws-login) link if that is the cause. Render on a machine only if he says yes for that render. The local tools are kept for that case: Rendering in `pipeline.md` of the `video-edit-vlog` skill, and `incremental.md` of the `video-edit-shorts` skill.
+- If Lambda cannot render (no AWS session, function error, timeout), render on the ROG when [`rog-check.ps1`](rog-check.ps1) says it is free ([rog.md](rog.md); a standing permission he gave on 17 Dec). Otherwise keep editing in Studio, tell him the error, and send him the [AWS login](#aws-login) link if that is the cause. Render on dellpro, claude-host or the Surface only if he says yes for that render. The local tools are kept for that case: Rendering in `pipeline.md` of the `video-edit-vlog` skill, and `incremental.md` of the `video-edit-shorts` skill.
 
 ## The AWS side
 

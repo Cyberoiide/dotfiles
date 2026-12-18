@@ -1,6 +1,6 @@
 ---
 name: video-edit-shorts
-description: Use for cbosle's short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Covers Night Shift (Psychonauts-inspired retro 3D comedy with Neil, Ed, June and Pep, Atlas sets, voices and sound effects), fast edits cut to music from his trip footage (~/Videos/trip-edit, beat grid, grade, city titles behind buildings), and faceless shorts where every frame is rendered (their own skill, video-edit-faceless; HyperFrames ones such as the aviation channel in video-edit-hyperframes). Also sample breakdowns, where a track's sample is shown on a waveform and rebuilt Tracklib-style. Holds the format for the three apps, how he reviews a short, and the checklist before sending one. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda (video-edit-lambda).
+description: Use for cbosle's short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Covers Night Shift (Psychonauts-inspired retro 3D comedy with Neil, Ed, June and Pep), fast edits cut to music from his trip footage (~/Videos/trip-edit, beat grid, grade, city titles behind buildings), and faceless shorts where every frame is rendered (their own skill, video-edit-faceless; HyperFrames ones such as the aviation channel in video-edit-hyperframes). Also sample breakdowns, where a track's sample is shown on a waveform and rebuilt Tracklib-style. Holds the format for the three apps, how he reviews a short, and the checklist before sending one. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda, or to the free ROG when it can wait (video-edit-lambda).
 ---
 
 # Shorts
@@ -8,7 +8,7 @@ description: Use for cbosle's short vertical videos for Instagram Reels, TikTok 
 Short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Most of what was learned on the long vlogs does not apply here: this skill holds what was learned on shorts. Two things are shared with the vlogs and live in their own skills:
 
 - **Edit live in Studio on the Surface:** load `video-edit-studio`. The faceless projects have code copies in `~/videos/shorts` on the Surface; edit those, not the dellpro copies.
-- **Render every clip, still and master on Lambda, and tell him the cost:** load `video-edit-lambda`.
+- **Render every clip, still and master on Lambda, or on the free ROG when it can wait, and tell him the cost:** load `video-edit-lambda`.
 
 Both are for Remotion shorts. A HyperFrames short is made on any agent machine, in the `Cyberoiide/videos` repo, and renders on its own Lambda stack: `video-edit-hyperframes`.
 
@@ -18,7 +18,7 @@ Both are for Remotion shorts. A HyperFrames short is made on any agent machine, 
 |---|---|---|---|
 | **Fast edit** | His own trip footage, cut to music, color-graded, "with aura". He asks for an edit, TikTok, Reel, montage, fast-paced or aura, or sends TikTok links as references. | `~/Videos/trip-edit` (claude-host) | [fast-edit.md](fast-edit.md), then [incremental.md](incremental.md) for the review order |
 | **Music video** | His footage cut to one song, with an old camcorder or VHS look and the lyrics on top. He asks for a music video, a clip, lyrics on top, VHS or an old camera look. | new, none yet | the `video-edit-music-video` skill |
-| **Night Shift** | Psychonauts or Plaitronaut style, retro game comedy, Double Toast, Neil and Ed, June or Pep. Use for both silent sketches and narrated stories. | `~/videos/shorts/toy-kit-studio` (Surface) | [Night Shift production guide](night-shift.md), [Atlas kit](night-shift-atlas.md) and `video-edit-faceless` |
+| **Night Shift** | Psychonauts or Plaitronaut style, retro game comedy, Double Toast, Neil and Ed, June or Pep. Use for both silent sketches and narrated stories. | `~/videos/shorts/toy-kit-studio` (Surface) | [Night Shift production guide](night-shift.md), [rigs and asset map](night-shift-assets.md) and `video-edit-faceless` |
 | **Humor sketch** | A short absurd joke told in a few still shots, where the timing is the joke: a dead pause, then a hard cut out mid-word. He asks for something funny, for humor, a skit or a meme, or sends a reel like DfhtisHRZLe. | new, none yet | the `video-edit-humor` skill |
 | **Sample breakdown** | A track's sample shown and rebuilt, Tracklib-style: the source, its chops, then the beat layer by layer. He asks for a sample breakdown or sends a Tracklib video. | new, none yet (concept demos in `~/Videos/sample-breakdown-concepts`, Surface) | [Sample breakdowns](#sample-breakdowns) below |
 | **Faceless** | No footage: every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions. | `~/Developer/shorts/*` (dellpro), code copies in `~/videos/shorts/` (Surface) | the `video-edit-faceless` skill, then the series' `STYLE.md` |
