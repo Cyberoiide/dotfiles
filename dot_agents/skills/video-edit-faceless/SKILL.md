@@ -15,7 +15,7 @@ Edge TTS voice and burned-in captions. No stock footage: every frame is rendered
 | Reddit / r/confessions stories, clay toy kit | `~/videos/shorts/confessions/_kit` (Surface) | `~/videos/shorts/confessions/README.md`, and [Reddit stories](#reddit-stories) below |
 | Night Shift, retro game sketches and narrated stories | `~/videos/shorts/toy-kit-studio` (compositions `Night*` and `DoubleToast`) | [Night Shift](#night-shift) below |
 
-For clay, read [the clay style guide](clay-styles.md) first. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
+For clay, read [the clay style guide](clay-styles.md) first, including for a new confession or a request for the old look: use its project creator in place of copying the clay template, keep V1 Classic and V2 Deadpan (D) independently selectable, and preserve the project's `clay-style.json` through every revision. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
 formula, the 13-shot table, caption and pill specs, and colour meaning.
 
 Edit the Surface copy, live in Studio (`video-edit-studio` skill): `~/videos/shorts/<name>`.
@@ -24,10 +24,6 @@ the first project edited in Studio and rendered on Lambda. The lamb short is `~/
 (composition `LambStudio`), the second, and the first rendered in shared-services. The dellpro copies in `~/Developer/shorts`
 hold the recipes (`STYLE.md`) and the reference reels (`ref/`, not in git). The format, the app overlays
 and the checklist before sending are in the `video-edit-shorts` skill.
-
-## Clay style versions
-
-Use [the clay style guide](clay-styles.md) for clay shorts, including a new confession or a request for the old look. Use its project creator in place of copying the clay template. Keep V1 Classic and V2 Deadpan (D) independently selectable. Preserve the project's `clay-style.json` through edit revisions. Other series follow their own templates below.
 
 ## Make a new episode
 
@@ -54,17 +50,11 @@ A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/sho
 - **Pick with the account's own stats** (15 Dec 2026: "analyze the ones that work well and those that don't, then select the Reddit posts from that"): sort by score, then take warm secrets kept for a loved one, couple or family debates, petty revenge with a payoff, and an absurd funny post; never gross, bodily, sexual or grim. Show him the shortlist before building unless he says to go ahead. **Before reworking a batch, show one rough 540p preview.** How to pull the stats and what they said: [reddit-stories.md](reddit-stories.md), step 1.
 - **Reddit blocks our IPs** (403 and 429 on the JSON, RSS and HTML from dellpro and the Surface, in a headless browser too). The Arctic Shift archive works: `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=<sub>&after=<unix>&before=<unix>&limit=50&sort=asc&fields=id,title,score,num_comments,created_utc,over_18,selftext`, paged on `created_utc`, about 1.5 s between calls (it answers 422 "slow down" otherwise). Scores are as archived. A 422 "Timeout. Maybe slow down a bit" comes often, also on a first call: wait 5 to 60 s and retry, up to 15 times. Fetch a few days (about 1,500 posts is enough for 10 picks), never the whole archive, and write each page to a file as it arrives.
 - **Skip** posts marked NSFW, self-harm and suicide posts, and anything sexual involving a minor. Credit the subreddit in the caption, never the username.
-- **Voice:** Andrew `+0%`; `en-US-AvaNeural` `+0%` when the post is clearly written by a woman. Spell numbers out in the chunks: Edge times "75 miles" as one word, which breaks the chunk-to-word mapping in `voice.py`.
 - **The clay people** (`people.tsx`): no bump on the belly (removed 9 Dec, cbosle: "smth on a little belly that u need to remove"). Women use `long` hair and `lips`. The round torso reads as pregnant in a wide or low shot, even slimmed: give women and girls the A-line dress (`dress: "<colour>"` on the look, in `_kit` since 15 Dec), or hide it behind furniture. Keep the camera moves (the planned push-ins and drifts): he asked to stop the zooms, then to keep them as they are.
 
 ## Night Shift
 
-For the Psychonauts-inspired game look, read `night-shift.md` in `video-edit-shorts`. It covers both `DoubleToast` and the full cooking confession `NightStory` in `~/videos/shorts/toy-kit-studio`.
-
-- **Game look, not clay:** rounded shapes, painted shadows, a low render resolution with visible pixels, warm light. When he asked for a simpler, funnier lead, the new faces drifted to clay and he pulled them back: "we don't want to be clay animation... we still want to keep the Psychonauts style".
-- **Game art is a reference, never an asset.** Study screenshots and wikis for props and mood, then make your own: he rejected a game character's face on the milk carton ("we don't want to have copyright claims").
-- **Every prop has a reason in the story.** Do not add one because the reference has it: the medal and the crown went ("every asset should have a meaning").
-- **Keep every character you design as a reusable asset.** He liked Pep, the green alien, and asked to keep him while trying other leads: his rig, faces and approved performance are in `assets/cast/Pep/`. From the six-lead casting he picked A (Neil) and E (Ed) as the two recurring leads and asked to keep all six, "maybe they can be some protagonist or other people": save each one as its own rig, apart from the scene it was cast in. Characters from earlier episodes belong to the cast too: when the cast pack listed only the six from the casting, he asked for June (the woman with the high bun who catches Pep cooking) and Pep back ("i also liked the women on the og ones", "and the alien too"). The casting is in `assets/cast/NightShift/`.
+For the Psychonauts-inspired game look, read `night-shift.md` in `video-edit-shorts`: it holds the series' rules (game look not clay, original art, a reason for every prop, every character kept as an asset) and covers both `DoubleToast` and the full cooking confession `NightStory` in `~/videos/shorts/toy-kit-studio`. For its sound and render checks, use the "Sound effects and meme sounds" and "Verify every render" sections below.
 
 ## Verify every render
 
@@ -105,7 +95,7 @@ Test one shot cheaply before a full render: render its frame range at 540p (`FRA
 
 Which effects to put where (an effect on every action word, one sound for the feeling, silence before the turn, the opening sound back at the end, an action played only by the sound in a pause of the voice, one hit per item of a tally) is in `story-reel.md` of the `video-edit-shorts` skill.
 
-**A sound plays only with its action on screen.** A chop under a shot where nobody chops (Night Shift) and a bag rustle all through 21 v1 both bothered him (17 Dec 2026: "anything should have a meaning behind it"). A small sound on each visible action is wanted: "it's what drives attention". **A mood sound ends with its scene:** in 18 v3 the sad violin ran on past the graveyard into the next shots ("no more sad music after the graveyars scene"). Cut it at the scene's last frame with a short fade (about 0.45 s).
+**A sound plays only with its action on screen.** A chop under a shot where nobody chops (Night Shift) and a bag rustle all through 21 v1 both bothered him (17 Dec 2026: "anything should have a meaning behind it"). A small sound on each visible action is wanted: "it's what drives attention". An object in shot all reel long sounds only when it is acted on (the bag when it is grabbed or set down, once or twice per reel), not every time it is seen: the 21 v1 rustle was "really exhausting throughout the video". **A mood sound ends with its scene:** in 18 v3 the sad violin ran on past the graveyard into the next shots ("no more sad music after the graveyars scene"). Cut it at the scene's last frame with a short fade (about 0.45 s).
 
 **Match the clips to the look, and keep the processed copy.** In a retro or low-res look (Night Shift), give effects and meme clips a light bitcrush so they fit with the rest, and keep the voice clean ("rework them so that they're also low poly bit crush"). Use `~/videos/shorts/sound-library/retro.py`: it caches each result by checksum, so a clip downloaded again or renamed is not processed twice. Check its `README.md` for a processed WAV before downloading.
 
@@ -115,12 +105,14 @@ Synthesize only what has no known original: a generic boom, a whoosh. Tell him o
 
 ## Voice
 
-`en-US-AndrewNeural` at `+0%`, the same voice as the survival videos (a Reddit story by a woman uses `en-US-AvaNeural`, see [Reddit stories](#reddit-stories)). On 2026-12-04 cbosle
+`en-US-AndrewNeural` at `+0%`, the same voice as the survival videos; a Reddit story clearly written by a woman uses `en-US-AvaNeural` at `+0%`. On 2026-12-04 cbosle
 compared Brian, Christopher and AndrewMultilingual and kept Andrew. `+12%` sounded rushed.
+
+Spell numbers out in the chunks: Edge times "75 miles" as one word, which breaks the chunk-to-word mapping in `voice.py`.
 
 **Never send a capital keyword chunk to the TTS** (every faceless series). Edge spells short capital words: the keyword chunk "TO MYSELF." was said "T-O myself" (cbosle, 10 Dec 2026). `voice.py` in the confessions `_kit` says a capital keyword chunk in lowercase and leaves the capitals to the captions (`spoken()`). Keep a real acronym (ER) in a normal chunk, not a keyword chunk, or it is said in lowercase. Only `_kit`, the confessions `-v58`/`-v59` copies and `reddit-skip-igreel-v59` have `spoken()`. Every other chunk-based `voice.py` (toy-kit `~/Developer/shorts/toy-kit/scripts/voice.py`, toy-kit-studio, lamb-jacket, blocky-house, reddit-skip-igreel, the older confession folders) sends keyword chunks as written: copy `_kit/scripts/voice.py` over it before re-voicing (they differ only by `spoken()` and the `TEXT` line that calls it). Check a new script's voice with faster-whisper before the render.
 
-No music in the render: he adds a trending sound in the app. Sound effects are a different thing: see [Sound effects and meme sounds](#sound-effects-and-meme-sounds).
+No music in the render: he adds a trending sound in the app. The one exception is a Night Shift episode that remakes a trend: it keeps the trend's own track (`night-shift.md` in `video-edit-shorts`). Sound effects are a different thing: see [Sound effects and meme sounds](#sound-effects-and-meme-sounds).
 
 ## Render
 

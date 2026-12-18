@@ -1,6 +1,6 @@
 ---
 name: video-edit-shorts
-description: Use for cbosle's short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Covers Night Shift (Psychonauts-inspired retro 3D comedy with Neil, Ed, June and Pep), fast edits cut to music from his trip footage (~/Videos/trip-edit, beat grid, grade, city titles behind buildings), and faceless shorts where every frame is rendered (their own skill, video-edit-faceless). Also sample breakdowns, where a track's sample is shown on a waveform and rebuilt Tracklib-style. Holds the format for the three apps, how he reviews a short, and the checklist before sending one. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda (video-edit-lambda).
+description: Use for cbosle's short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Covers Night Shift (Psychonauts-inspired retro 3D comedy with Neil, Ed, June and Pep), fast edits cut to music from his trip footage (~/Videos/trip-edit, beat grid, grade, city titles behind buildings), and faceless shorts where every frame is rendered (their own skill, video-edit-faceless; HyperFrames ones such as the aviation channel in video-edit-hyperframes). Also sample breakdowns, where a track's sample is shown on a waveform and rebuilt Tracklib-style. Holds the format for the three apps, how he reviews a short, and the checklist before sending one. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda (video-edit-lambda).
 ---
 
 # Shorts
@@ -9,6 +9,8 @@ Short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Most of wh
 
 - **Edit live in Studio on the Surface:** load `video-edit-studio`. The faceless projects have code copies in `~/videos/shorts` on the Surface; edit those, not the dellpro copies.
 - **Render every clip, still and master on Lambda, and tell him the cost:** load `video-edit-lambda`.
+
+Both are for Remotion shorts. A HyperFrames short is made on dellpro and renders on its own Lambda stack: `video-edit-hyperframes`.
 
 ## Which kind
 
@@ -20,6 +22,7 @@ Short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Most of wh
 | **Humor sketch** | A short absurd joke told in a few still shots, where the timing is the joke: a dead pause, then a hard cut out mid-word. He asks for something funny, for humor, a skit or a meme, or sends a reel like DfhtisHRZLe. | new, none yet | the `video-edit-humor` skill |
 | **Sample breakdown** | A track's sample shown and rebuilt, Tracklib-style: the source, its chops, then the beat layer by layer. He asks for a sample breakdown or sends a Tracklib video. | new, none yet (concept demos in `~/Videos/sample-breakdown-concepts`, Surface) | [Sample breakdowns](#sample-breakdowns) below |
 | **Faceless** | No footage: every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions. | `~/Developer/shorts/*` (dellpro), code copies in `~/videos/shorts/` (Surface) | the `video-edit-faceless` skill, then the series' `STYLE.md` |
+| **HyperFrames** | Faceless too, but made with HyperFrames (HTML rendered to video) and three.js, not Remotion: the aviation channel @semiplanefacts. No Studio on the Surface, and renders go to the HyperFrames Lambda stack. | `~/Developer/shorts/aviation/*` (dellpro) | the `video-edit-hyperframes` skill, then the account's brief |
 
 If he only says "a short" about trip footage, it is a fast edit. Lyrics on screen make it a music video. A short from a story or a tip with no footage is faceless.
 
@@ -33,16 +36,14 @@ If he only says "a short" about trip footage, it is a fast edit. Lyrics on scree
 
 ### Faceless
 
-For clay shorts, read `clay-styles.md` in `video-edit-faceless` before choosing a template. “Old clay” means V1 Classic. “D” means V2 Deadpan. Keep the episode’s saved style through revisions. Give future looks their own numbers and keep earlier versions available.
-
-Load the `video-edit-faceless` skill: the projects, the series, the reference compare loop and the 3D rules live there.
+Load the `video-edit-faceless` skill: the projects, the series, the reference compare loop and the 3D rules live there. For clay, read its `clay-styles.md` before choosing a template: “old clay” means V1 Classic and “D” means V2 Deadpan, keep the episode's saved style through revisions, and give a future look its own number while keeping the earlier ones available.
 
 ## Format for all three apps
 
 - 1080×1920, 30 fps, H.264 with AAC audio. MP3 audio in an MP4 plays silently on phones and in upload tools.
 - His shorts run 15 to 60 s: the faceless ones 20 to 40 s (Reddit stories about 47 s), humor sketches 15 to 20 s, the fast edit 54 s.
 - The apps lay their caption, buttons and progress bar over the bottom and the right edge. Keep titles, captions and faces clear of those, and check one frame against a screenshot of the app before the master.
-- Faceless: no music in the render, he adds a trending sound in the app. Meme sound effects are the real clips, fetched from the internet (`video-edit-faceless`, Sound effects and meme sounds). Fast edit: the music is the edit, and every cut sits on a kick or snare.
+- Faceless: no music in the render, he adds a trending sound in the app, except a Night Shift trend remake, which keeps the trend's own track ([night-shift.md](night-shift.md)). Meme sound effects are the real clips, fetched from the internet (`video-edit-faceless`, Sound effects and meme sounds). Fast edit: the music is the edit, and every cut sits on a kick or snare.
 
 ## How he works with you on a short
 

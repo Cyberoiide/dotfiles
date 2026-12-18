@@ -1,11 +1,11 @@
 ---
 name: video-edit
-description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, a music video with a VHS look and lyrics on top, a humor sketch, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-music-video for a music video, video-edit-humor for a humor sketch, video-edit-faceless for a faceless short). Both edit live in Remotion Studio on the Surface (video-edit-studio) and render on Remotion Lambda with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
+description: Router for all of cbosle's video-edit skills. Use when editing any of his videos in Remotion - a long YouTube travel vlog, or a short for Instagram Reels, TikTok or YouTube Shorts (a fast edit cut to music, a music video with a VHS look and lyrics on top, a humor sketch, or a faceless explainer). Decides vlog or short, then loads video-edit-vlog or video-edit-shorts (plus video-edit-music-video for a music video, video-edit-humor for a humor sketch, video-edit-faceless for a faceless short, video-edit-hyperframes for a short made with HyperFrames such as the aviation channel @semiplanefacts). Remotion work edits live in Remotion Studio on the Surface (video-edit-studio) and renders on Remotion Lambda with the cost reported (video-edit-lambda). Read before touching ~/Videos/<trip>-vlog, ~/Videos/trip-edit, ~/Developer/shorts or ~/videos on the Surface.
 ---
 
 # video-edit
 
-cbosle edits his videos with you in Remotion. They are of two kinds, and each has its own skill. Load the right one first.
+cbosle edits his videos with you in Remotion, and the aviation channel's shorts in HyperFrames. They are of two kinds, and each has its own skill. Load the right one first.
 
 ## Vlog or short?
 
@@ -13,6 +13,7 @@ cbosle edits his videos with you in Remotion. They are of two kinds, and each ha
 |---|---|---|
 | A trip told end to end, 20 min or more, horizontal, for YouTube; talk with subtitles; `~/Videos/<trip>-vlog`, `~/videos/vlogs` | **Vlog** | `video-edit-vlog` |
 | Vertical, under a minute or two, for Instagram Reels, TikTok or YouTube Shorts; "edit", "reel", "short", "TikTok", "montage", "aura", a TikTok or Reel link as reference; cut to music, or faceless with a TTS voice; `~/Videos/trip-edit`, `~/Developer/shorts`, `~/videos/shorts` | **Short** | `video-edit-shorts`, plus `video-edit-music-video` for a music video (his footage cut to one song, VHS or camcorder look, lyrics on top), plus `video-edit-humor` for a humor sketch (an absurd joke told in a few still shots, the timing is the joke, "funny", "for humor", "meme", "skit"), plus `video-edit-faceless` when it has no footage (every frame rendered, TTS voice, `~/Developer/shorts`, `~/videos/shorts`) |
+| Made with HyperFrames (HTML and GSAP rendered to video, three.js in a canvas), not Remotion; the aviation channel @semiplanefacts, a Semi video `semiplanefacts-*`, `~/Developer/shorts/aviation` | **Short (HyperFrames)** | `hyperframes` and `hyperframes-cli`, then `video-edit-hyperframes`, plus `video-edit-shorts` for the format |
 
 For clay animation, including a comedy sketch, also load `video-edit-faceless` and follow its clay style guide. Preserve the chosen visual version across edits.
 
@@ -27,6 +28,8 @@ He asked for this on 4 and 5 Dec 2026, for every project.
 - **Report the cost of each render** and the project's total so far. The render script prints both.
 - **Footage** (Samsung USB, iCloud, shared albums, which machine has what): load `video-edit-footage`.
 
+HyperFrames shorts are not Remotion, so the first two rules do not apply to them: they are made in their project folder on dellpro and render on the HyperFrames Lambda stack (`video-edit-hyperframes`). Report the cost of each render all the same.
+
 | Skill | For |
 |---|---|
 | `video-edit-vlog` | Long travel vlogs: pipeline, subtitles, taste, trips, checklist |
@@ -34,6 +37,7 @@ He asked for this on 4 and 5 Dec 2026, for every project.
 | `video-edit-music-video` | Music video shorts: VHS look, lyrics on top, timing the lyrics |
 | `video-edit-humor` | Humor sketch shorts: the comic timing, the dead pause, the hard cut out, the loop |
 | `video-edit-faceless` | Faceless shorts: three.js kit, voice, reference compare loop, hand and flicker rules |
+| `video-edit-hyperframes` | HyperFrames shorts (the aviation channel): project layout, draft and master build, 3D world, sound, HyperFrames Lambda, checks |
 | `video-edit-studio` | Studio on the Surface: live editing, editable markup, hand-off |
 | `video-edit-lambda` | Rendering on Lambda, cost, limits, AWS login |
 | `video-edit-footage` | Importing footage, machines |
@@ -76,7 +80,7 @@ He hands the edit over, often for the night, and follows from his phone. Most of
 
 ## Keep this skill current
 
-New editing rules, released cuts, and pitfalls belong in the matching skill (the `video-edit-learner` skill writes them there): vlog things in `video-edit-vlog`, shorts things in `video-edit-shorts` (music videos in `video-edit-music-video`, humor sketches in `video-edit-humor`, faceless ones in `video-edit-faceless`), Studio and Lambda things in theirs, review feedback in [feedback.md](feedback.md). The source is the private `Cyberoiide/video-edit` repository (named `vlog-edit` before v2.0.0). If this installation came from a release archive, make source changes in a repository checkout so the next release includes them.
+New editing rules, released cuts, and pitfalls belong in the matching skill (the `video-edit-learner` skill writes them there): vlog things in `video-edit-vlog`, shorts things in `video-edit-shorts` (music videos in `video-edit-music-video`, humor sketches in `video-edit-humor`, faceless ones in `video-edit-faceless`, HyperFrames ones in `video-edit-hyperframes`), Studio and Lambda things in theirs, review feedback in [feedback.md](feedback.md). The source is the private `Cyberoiide/video-edit` repository (named `vlog-edit` before v2.0.0). If this installation came from a release archive, make source changes in a repository checkout so the next release includes them.
 
 **Every correction he makes goes back into the skills, without being asked again** (17 Dec 2026: "every time I correct you... put it back into the skill... and commit it, so that we don't do the same mistake ever again"). The `video-edit-learner` skill does the writing: every 10 minutes it reads his new comments in all video threads, turns them into rules, merges repeats, logs each change in [learning-log.md](learning-log.md) and releases. He edits many videos at once, and one writer keeps parallel agents from racing on the same files. So in a video thread, fix the video and do not edit the skills yourself. When you found something worth keeping on your own (a tool that failed, a sound that worked), end your message with a line that starts `Lesson:`; the learner picks it up.
 
