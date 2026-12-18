@@ -77,6 +77,8 @@ He hands the edit over, often for the night, and follows from his phone. Most of
 - **Run long jobs under `systemd-run --user --unit=<trip>-<job>`** on hosts with a systemd user manager. On other hosts, use a job runner that survives the agent session and keeps logs. T3 stopped a render at frame 8999 of 9000 after the session ended despite `setsid nohup`.
 - **Never `pkill -f` or `pgrep -f` with a pattern that is also in your own command line.** It kills your own shell (exit 144). Stop only your own systemd units, by name. Never `pkill node` or `pkill chrome`: another trip's render may be running.
 - **Renders on dellpro or claude-host (only with his OK):** each trip has its own Remotion port (Japan 3001, Albania 3011, Taiwan 3021, fast edit 3041; Studio on the Surface uses 3031), so two renders can run side by side.
+- **Semi's `/media/<video>/v<k>.mp4` link answers 403 from dellpro.** Take the current version from the project's `out/` on the Surface instead (night-shift-001, 18 Dec).
+- **Read a file into a variable before you write it back.** In Python, `open(p, 'w').write(f(open(p).read()))` empties the file before it is read: it wiped a HyperFrames template and every frame of reel 006 came out blank.
 - **`--scale` must give whole pixels**: `0.6666666666666666` or `0.5`, never `0.6667`.
 - **Local render memory:** concurrency 8 got OOM-killed twice on dellpro (30 GB, `/tmp` is tmpfs). On dellpro, use `CONC=4` and `systemd-run -p MemoryMax=20G`; on claude-host (15 GB, shared) cap each job lower, see `incremental.md` in `video-edit-shorts`.
 

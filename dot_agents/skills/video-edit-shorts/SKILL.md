@@ -43,7 +43,7 @@ Load the `video-edit-faceless` skill: the projects, the series, the reference co
 - 1080×1920, 30 fps, H.264 with AAC audio. MP3 audio in an MP4 plays silently on phones and in upload tools.
 - His shorts run 15 to 60 s: the faceless ones 20 to 40 s (Reddit stories about 47 s), humor sketches 15 to 20 s, the fast edit 54 s.
 - The apps lay their caption, buttons and progress bar over the bottom and the right edge. Keep titles, captions and faces clear of those, and check one frame against a screenshot of the app before the master.
-- Faceless: no music in the render, he adds a trending sound in the app, except a Night Shift trend remake, which keeps the trend's own track ([night-shift.md](night-shift.md)). Meme sound effects are the real clips, fetched from the internet (`video-edit-faceless`, Sound effects and meme sounds). Fast edit: the music is the edit, and every cut sits on a kick or snare.
+- Faceless: no music in the render, he adds a trending sound in the app, except a Night Shift trend remake, which keeps the trend's own track and any music a character plays on screen ([night-shift.md](night-shift.md)). Meme sound effects are the real clips, fetched from the internet (`video-edit-faceless`, Sound effects and meme sounds). Fast edit: the music is the edit, and every cut sits on a kick or snare.
 
 ## How he works with you on a short
 
@@ -89,9 +89,11 @@ For the survival series, follow its own `STYLE.md` instead.
 4. Audio plays on a phone (AAC), and the loudness matches the reference.
 5. No friend's face or name without his OK, and no unlicensed track in the upload.
 6. Toy-3D animal short: the first line shows the odd thing, the payoff answers it, and the fact's source is in `NOTES.md` ([hooks.md](hooks.md)).
-7. Clay story short: everything the voice names or does is on screen and reads at a glance: a sign says its word, a key word like "banned" gets a banner (`reddit-stories.md` in `video-edit-faceless`, step 3). He gave it on five videos. A named prop, food, paper or money included, is modelled from photos of the real thing.
+7. Clay story short and Night Shift: everything the voice or the lines name or do is on screen and reads at a glance, where it belongs: a sign says its word, a key word like "banned" gets a banner, a bar is a building on the street (`reddit-stories.md` in `video-edit-faceless`, step 3; [night-shift.md](night-shift.md)). He gave it on six videos. A named prop, food, paper or money included, is modelled from photos of the real thing.
 8. Clay story short: black and white and the heartbeat on 1 to 2 shots at most, counted in `cuts.json` (`reddit-stories.md`, step 3). He gave it three times.
 9. Clay story short: every sound or meme his notes name (a "nuh-uh", an "OH", a crowd "ooh") is in the cut, logged in `memes-used.txt` and listed in the review message (`reddit-stories.md`, step 3). He gave it four times.
-10. Watch it yourself before sending.
+10. Faceless short and Night Shift: every visible action has a sound, and it is that action's own sound, not a stand-in (a trip is not a door) (`video-edit-faceless`, Sound effects). He gave it four times.
+11. Night Shift voice with a reference clip: each take played back to back with the clip, and it carries the clip's accent, pace and pitch line, not the speaker's identity ([night-shift.md](night-shift.md)). He gave it four times.
+12. Watch it yourself before sending.
 
 His review feedback on shorts is in `feedback.md` of the `video-edit` skill, like the vlogs'; the `video-edit-learner` skill adds it.
