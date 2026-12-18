@@ -1,6 +1,6 @@
 ---
 name: video-edit-faceless
-description: Use for cbosle's faceless shorts, where every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions, no footage - the low-poly survival series (zombie-saigon, zombie-jakarta, zombie-hanoi, raphael-date) and the toy-3D animal explainers that copy an Instagram reel (toy-kit, the dog short toy-kit-studio / PuppyStudio, the lamb short lamb-jacket / LambStudio), and the clay Reddit-story shorts told in the first person (reddit-skip-igreel, the r/confessions series in ~/videos/shorts/confessions). Covers starting an episode, the voice, comparing every change with the reference reel, the artifact check before sending (artifacts.py), the hand and towel rules, the flicker fix, and rendering 3D on Lambda with FPL=5. Projects in ~/Developer/shorts (dellpro, recipes) and ~/videos/shorts (Surface, edited live in Studio). Load video-edit-shorts too for the format and the checklist before sending.
+description: Use for cbosle's faceless shorts, where every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions, no footage - the low-poly survival series (zombie-saigon, zombie-jakarta, zombie-hanoi, raphael-date) and the toy-3D animal explainers that copy an Instagram reel (toy-kit, the dog short toy-kit-studio / PuppyStudio, the lamb short lamb-jacket / LambStudio), and the clay Reddit-story shorts told in the first person (reddit-skip-igreel, the r/confessions series in ~/videos/shorts/confessions), and Night Shift, a game-look cooking confession (toy-kit-studio). Covers starting an episode, the voice, comparing every change with the reference reel, the artifact check before sending (artifacts.py), the hand and towel rules, the flicker fix, and rendering 3D on Lambda with FPL=5. Projects in ~/Developer/shorts (dellpro, recipes) and ~/videos/shorts (Surface, edited live in Studio). Load video-edit-shorts too for the format and the checklist before sending.
 ---
 
 # Faceless shorts
@@ -13,6 +13,7 @@ Edge TTS voice and burned-in captions. No stock footage: every frame is rendered
 | Low-poly survival / life tips | `~/Developer/shorts/raphael-date` (newest) | `~/Developer/shorts/zombie-saigon/STYLE.md` |
 | Toy-3D animal explainers (ashkadfilms "how X helps Y" look) | `~/Developer/shorts/toy-kit` | `~/Developer/shorts/toy-kit/STYLE.md` |
 | Reddit / r/confessions stories, clay toy kit | `~/videos/shorts/confessions/_kit` (Surface) | `~/videos/shorts/confessions/README.md`, and [Reddit stories](#reddit-stories) below |
+| Night Shift, a cooking confession in an early-2000s game look (not clay) | `~/videos/shorts/toy-kit-studio` (compositions `Night*`) | [Night Shift](#night-shift) below |
 
 For clay, read [the clay style guide](clay-styles.md) first. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
 formula, the 13-shot table, caption and pill specs, and colour meaning.
@@ -56,6 +57,15 @@ A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/sho
 - **Voice:** Andrew `+0%`; `en-US-AvaNeural` `+0%` when the post is clearly written by a woman. Spell numbers out in the chunks: Edge times "75 miles" as one word, which breaks the chunk-to-word mapping in `voice.py`.
 - **The clay people** (`people.tsx`): no bump on the belly (removed 9 Dec, cbosle: "smth on a little belly that u need to remove"). Women use `long` hair and `lips`. The round torso reads as pregnant in a wide or low shot, even slimmed: give women and girls the A-line dress (`dress: "<colour>"` on the look, in `_kit` since 15 Dec), or hide it behind furniture. Keep the camera moves (the planned push-ins and drifts): he asked to stop the zooms, then to keep them as they are.
 
+## Night Shift
+
+A first-person cooking confession (17 Dec 2026), in `~/videos/shorts/toy-kit-studio` (compositions `Night*`, the full episode `NightStory`).
+
+- **Game look, not clay:** rounded shapes, painted shadows, a low render resolution with visible pixels, warm light. When he asked for a simpler, funnier lead, the new faces drifted to clay and he pulled them back: "we don't want to be clay animation... we still want to keep the Psychonauts style".
+- **Game art is a reference, never an asset.** Study screenshots and wikis for props and mood, then make your own: he rejected a game character's face on the milk carton ("we don't want to have copyright claims").
+- **Every prop has a reason in the story.** Do not add one because the reference has it: the medal and the crown went ("every asset should have a meaning").
+- **Keep every character you design as a reusable asset.** He liked Pep, the green alien, and asked to keep him while trying other leads: his rig, faces and approved performance are in `assets/cast/Pep/`. From the six-lead casting he picked A (Neil) and E (Ed) as the two recurring leads and asked to keep all six, "maybe they can be some protagonist or other people": save each one as its own rig, apart from the scene it was cast in. Characters from earlier episodes belong to the cast too: when the cast pack listed only the six from the casting, he asked for June (the woman with the high bun who catches Pep cooking) and Pep back ("i also liked the women on the og ones", "and the alien too"). The casting is in `assets/cast/NightShift/`.
+
 ## Verify every render
 
 Run both checks on every render before sending it, and loop until both are clean (he asked for this on 9 Dec 2026). They work in projects whose `src/Edit.tsx` has one literal `<Sequence name="<n> ..." from={..} durationInFrames={..} premountFor>` per shot: the confessions projects and `reddit-skip-igreel`. The clay selector includes both checks. If either is missing, copy the missing script from `~/videos/shorts/confessions/_kit/scripts` into the project’s `scripts/` directory. `toy-kit-studio`, `lamb-jacket` and `reddit-skip-work` have such an `Edit.tsx` too, so `artifacts.py` runs there once copied in; they have no `verify.sh` (copy it from `_kit/scripts`). The survival projects and `toy-kit` have no `Edit.tsx`: check them with the brightness test in toy-kit `STYLE.md` ("No flicker") and a frame sheet.
@@ -75,7 +85,8 @@ The automatic part catches timing faults only. The framing faults are in the str
 | A move that ends too far (the subject shrinks to a dot) | shot 9 | shorten the move (scale 1 to 0.55, not 0.32) |
 | Half a character at the frame edge, or a lone limb | shots 4, 9, 10: a blurred background boss sliced to an arm | move him fully into frame or out of it |
 | A pill over a head | shots 2 and 12: the pill at the top sat on the cap | raise the camera and its look point so the head starts below the pill (~y 330) |
-| A limb through a face or a body | shot 3 (his own arm raised past his face), shot 6 (her hand in his face) | lower the arm, move the two apart |
+| Anything through a face, a body or a prop | shot 3 (his own arm raised past his face), shot 6 (her hand in his face); confessions 19 v1: a door swinging through a man, a hand inside a booth desk ("his hand is clipping") | lower the arm, move the two apart, check a door's whole swing and a raised arm's hand against the desk in the first, middle and last frame |
+| A held prop floating in the air | confessions 18 v3: the laptop hung free of the hands in the hand-off ("the laptop is floating") | rest it on the hands or arms in the first, middle and last frame of every shot that moves it, a hand-off included |
 | A face hidden by another character | shot 1 | spread them in x |
 | The subject in the right 230 px (app buttons) | shot 10 after a first fix | centre the pair: aim the camera between them and pull back |
 | A face buried under a cap brim or behind a desk | shot 17 | lower the camera, lift the head (`nod` < 0) |
@@ -93,6 +104,10 @@ Test one shot cheaply before a full render: render its frame range at 540p (`FRA
 5. **Level every piece before the mix** (`loudnorm=I=-17:TP=-3` per segment): meme clips are limited at full scale, the TTS is not, and the single-pass `loudnorm` in `verify.sh` then stops at -16 LUFS instead of -14. `blocky-house/scripts/dialogue.py` does both and builds the mixed track (narrator, character voices, effects) with caption chunks.
 
 Which effects to put where (an effect on every action word, one sound for the feeling, silence before the turn, the opening sound back at the end, an action played only by the sound in a pause of the voice, one hit per item of a tally) is in `story-reel.md` of the `video-edit-shorts` skill.
+
+**A sound plays only with its action on screen.** A chop under a shot where nobody chops (Night Shift) and a bag rustle all through 21 v1 both bothered him (17 Dec 2026: "anything should have a meaning behind it"). A small sound on each visible action is wanted: "it's what drives attention". **A mood sound ends with its scene:** in 18 v3 the sad violin ran on past the graveyard into the next shots ("no more sad music after the graveyars scene"). Cut it at the scene's last frame with a short fade (about 0.45 s).
+
+**Match the clips to the look, and keep the processed copy.** In a retro or low-res look (Night Shift), give effects and meme clips a light bitcrush so they fit with the rest, and keep the voice clean ("rework them so that they're also low poly bit crush"). Use `~/videos/shorts/sound-library/retro.py`: it caches each result by checksum, so a clip downloaded again or renamed is not processed twice. Check its `README.md` for a processed WAV before downloading.
 
 **Avoid long hisses and drive-bys:** on 01-smelly-coworker a spray-paint can and a car passing by both sounded "like an airplane" to cbosle (10 Dec 2026). Take the short version of the action (a 0.5 s perfume puff for a deodorant) or a sound the picture explains (coins for an empty wallet at the bus stop), and listen to each pick on its own before the render.
 
