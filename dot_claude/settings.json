@@ -259,5 +259,6 @@
       "claude-host (ssh alias, user `claude`) is the user's own EC2 instance. Inspecting and configuring its AWS CLI config, SSO cache and user systemd units for sso-guard is authorized. Changing shared AWS org settings (IAM Identity Center session duration, permission sets, users) is NOT authorized."
     ]
   },
-  "attribution": false
+  "attribution": false,
+  "autoMemoryEnabled": false
 }
