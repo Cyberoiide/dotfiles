@@ -1,6 +1,6 @@
 ---
 name: video-edit-shorts
-description: Use for cbosle's short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Two kinds - fast edits cut to music from his trip footage (~/Videos/trip-edit, beat grid, grade, city titles behind buildings), and faceless shorts where every frame is rendered (their own skill, video-edit-faceless). Also sample breakdowns, where a track's sample is shown on a waveform and rebuilt Tracklib-style. Holds the format for the three apps, how he reviews a short, and the checklist before sending one. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda (video-edit-lambda).
+description: Use for cbosle's short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Covers Night Shift (Psychonauts-inspired retro 3D comedy with Neil, Ed, June and Pep), fast edits cut to music from his trip footage (~/Videos/trip-edit, beat grid, grade, city titles behind buildings), and faceless shorts where every frame is rendered (their own skill, video-edit-faceless). Also sample breakdowns, where a track's sample is shown on a waveform and rebuilt Tracklib-style. Holds the format for the three apps, how he reviews a short, and the checklist before sending one. Edits happen live in Studio (video-edit-studio) and every render goes to Lambda (video-edit-lambda).
 ---
 
 # Shorts
@@ -16,6 +16,7 @@ Short vertical videos for Instagram Reels, TikTok and YouTube Shorts. Most of wh
 |---|---|---|---|
 | **Fast edit** | His own trip footage, cut to music, color-graded, "with aura". He asks for an edit, TikTok, Reel, montage, fast-paced or aura, or sends TikTok links as references. | `~/Videos/trip-edit` (claude-host) | [fast-edit.md](fast-edit.md), then [incremental.md](incremental.md) for the review order |
 | **Music video** | His footage cut to one song, with an old camcorder or VHS look and the lyrics on top. He asks for a music video, a clip, lyrics on top, VHS or an old camera look. | new, none yet | the `video-edit-music-video` skill |
+| **Night Shift** | Psychonauts or Plaitronaut style, retro game comedy, Double Toast, Neil and Ed, June or Pep. Use for both silent sketches and narrated stories. | `~/videos/shorts/toy-kit-studio` (Surface) | [Night Shift production guide](night-shift.md) and `video-edit-faceless` |
 | **Humor sketch** | A short absurd joke told in a few still shots, where the timing is the joke: a dead pause, then a hard cut out mid-word. He asks for something funny, for humor, a skit or a meme, or sends a reel like DfhtisHRZLe. | new, none yet | the `video-edit-humor` skill |
 | **Sample breakdown** | A track's sample shown and rebuilt, Tracklib-style: the source, its chops, then the beat layer by layer. He asks for a sample breakdown or sends a Tracklib video. | new, none yet (concept demos in `~/Videos/sample-breakdown-concepts`, Surface) | [Sample breakdowns](#sample-breakdowns) below |
 | **Faceless** | No footage: every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions. | `~/Developer/shorts/*` (dellpro), code copies in `~/videos/shorts/` (Surface) | the `video-edit-faceless` skill, then the series' `STYLE.md` |
@@ -53,7 +54,7 @@ Load the `video-edit` skill too: it holds the general rules and the pitfalls tha
 
 ## Story shorts: pace, shots and sound
 
-For a story short (a Reddit or confession story, the blocky town), read [story-reel.md](story-reel.md) first: the two reels cbosle chose on 9 and 10 Dec 2026 as models for storytelling, shots, zooms, captions and sound effects, measured shot by shot. Take their pace (1.4 to 1.8 s a shot), their deadpan characters and their sound design; keep the clay kit look (Night Shift keeps its game look: `video-edit-faceless`, Night Shift). Measure a new reference the same way with [`ref_scan.py`](ref_scan.py).
+For a story short (a Reddit or confession story, the blocky town), read [story-reel.md](story-reel.md) first: the two reels cbosle chose on 9 and 10 Dec 2026 as models for storytelling, shots, zooms, captions and sound effects, measured shot by shot. Take their pace (1.4 to 1.8 s a shot), their deadpan characters and their sound design; keep the clay kit look ([Night Shift](night-shift.md) keeps its game look). Measure a new reference the same way with [`ref_scan.py`](ref_scan.py).
 
 ## Sample breakdowns
 
@@ -67,6 +68,7 @@ Started 17 Dec 2026 from Tracklib's breakdown of DJ Mehdi's "Signatune" (`https:
 - **Match the pace and length of the Tracklib reference** (about 57 s): a 32 s demo of the same steps was "a little bit too fast". Measure the reference with [`ref_scan.py`](ref_scan.py).
 - **A transition between every stage, as on Tracklib.** In the High Fidelity test (Daft Punk's "High Fidelity" from Billy Joel's "Just the Way You Are", 17 Dec, in `~/Videos/sample-breakdown-concepts`) the chops cut straight to the chops played together, and he missed it: "We love transition, we love things that appear like slowly, zoom out". Fade each new layer in and zoom out from the chops to the full loop.
 - **One letter and one colour per sound, not per slice.** The VOGUE test (18 Dec) lettered each slice by position, ABCDE for the opening stutters then ABCD for the longer phrase, so one chop repeated looked like nine samples: "i dont see the diff between the first abcde and the abcd"; "why not just keep the same letter and color when its the same sample repeating?". Match the repeats by ear or by waveform first, give each distinct sound its own letter and colour everywhere in the video, and let the playhead show which repeat is playing.
+- **Once the beat comes in, every chop stays on screen with the beat, in its own letter and colour.** The VOGUE test dropped the A chops when B appeared and B when the full mix came in, so the picture never showed how they sit on the beat: "you forgot to put together the voc chops with their respective color over the beat visually". Gather all the chops in one row above the waveform and keep them there through the drums and the full mix.
 - **Two passes of a loop before the next stage, not more.** The High Fidelity test played the chop loop eight times before the drums: "You play the loop with the little cuts for so fucking long".
 - **Once the drums come in, the chops sound as in the released song.** In the High Fidelity test they were "really low and off compared to like the real song": the loop had dropped almost 8 dB before the drums. Compare each layered stage with the released track at the same moment, for level and for pitch and timing, before rendering.
 - The song is a commercial track: the licence rule of the fast edit applies ([His rules still apply](fast-edit.md#his-rules-still-apply)).
@@ -86,7 +88,9 @@ For the survival series, follow its own `STYLE.md` instead.
 4. Audio plays on a phone (AAC), and the loudness matches the reference.
 5. No friend's face or name without his OK, and no unlicensed track in the upload.
 6. Toy-3D animal short: the first line shows the odd thing, the payoff answers it, and the fact's source is in `NOTES.md` ([hooks.md](hooks.md)).
-7. Clay story short: everything the voice names or does is on screen and reads at a glance: a sign says its word, a key word like "banned" gets a banner (`reddit-stories.md` in `video-edit-faceless`, step 3). He gave it three times.
-8. Watch it yourself before sending.
+7. Clay story short: everything the voice names or does is on screen and reads at a glance: a sign says its word, a key word like "banned" gets a banner (`reddit-stories.md` in `video-edit-faceless`, step 3). He gave it on five videos. A named prop, food, paper or money included, is modelled from photos of the real thing.
+8. Clay story short: black and white and the heartbeat on 1 to 2 shots at most, counted in `cuts.json` (`reddit-stories.md`, step 3). He gave it three times.
+9. Clay story short: every sound or meme his notes name (a "nuh-uh", an "OH", a crowd "ooh") is in the cut, logged in `memes-used.txt` and listed in the review message (`reddit-stories.md`, step 3). He gave it four times.
+10. Watch it yourself before sending.
 
 His review feedback on shorts is in `feedback.md` of the `video-edit` skill, like the vlogs'; the `video-edit-learner` skill adds it.

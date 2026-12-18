@@ -1,6 +1,6 @@
 ---
 name: video-edit-faceless
-description: Use for cbosle's faceless shorts, where every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions, no footage - the low-poly survival series (zombie-saigon, zombie-jakarta, zombie-hanoi, raphael-date) and the toy-3D animal explainers that copy an Instagram reel (toy-kit, the dog short toy-kit-studio / PuppyStudio, the lamb short lamb-jacket / LambStudio), and the clay Reddit-story shorts told in the first person (reddit-skip-igreel, the r/confessions series in ~/videos/shorts/confessions), and Night Shift, a game-look cooking confession (toy-kit-studio). Covers starting an episode, the voice, comparing every change with the reference reel, the artifact check before sending (artifacts.py), the hand and towel rules, the flicker fix, and rendering 3D on Lambda with FPL=5. Projects in ~/Developer/shorts (dellpro, recipes) and ~/videos/shorts (Surface, edited live in Studio). Load video-edit-shorts too for the format and the checklist before sending.
+description: Use for cbosle's faceless shorts, where every frame is rendered in Remotion with three.js, a free Edge TTS voice and burned-in captions, no footage - the low-poly survival series (zombie-saigon, zombie-jakarta, zombie-hanoi, raphael-date) and the toy-3D animal explainers that copy an Instagram reel (toy-kit, the dog short toy-kit-studio / PuppyStudio, the lamb short lamb-jacket / LambStudio), and the clay Reddit-story shorts told in the first person (reddit-skip-igreel, the r/confessions series in ~/videos/shorts/confessions), and Night Shift, including silent game-style sketches (DoubleToast) and the cooking confession (NightStory) in toy-kit-studio. Covers starting an episode, the voice, comparing every change with the reference reel, the artifact check before sending (artifacts.py), the hand and towel rules, the flicker fix, and rendering 3D on Lambda with FPL=5. Projects in ~/Developer/shorts (dellpro, recipes) and ~/videos/shorts (Surface, edited live in Studio). Load video-edit-shorts too for the format and the checklist before sending.
 ---
 
 # Faceless shorts
@@ -13,7 +13,7 @@ Edge TTS voice and burned-in captions. No stock footage: every frame is rendered
 | Low-poly survival / life tips | `~/Developer/shorts/raphael-date` (newest) | `~/Developer/shorts/zombie-saigon/STYLE.md` |
 | Toy-3D animal explainers (ashkadfilms "how X helps Y" look) | `~/Developer/shorts/toy-kit` | `~/Developer/shorts/toy-kit/STYLE.md` |
 | Reddit / r/confessions stories, clay toy kit | `~/videos/shorts/confessions/_kit` (Surface) | `~/videos/shorts/confessions/README.md`, and [Reddit stories](#reddit-stories) below |
-| Night Shift, a cooking confession in an early-2000s game look (not clay) | `~/videos/shorts/toy-kit-studio` (compositions `Night*`) | [Night Shift](#night-shift) below |
+| Night Shift, retro game sketches and narrated stories | `~/videos/shorts/toy-kit-studio` (compositions `Night*` and `DoubleToast`) | [Night Shift](#night-shift) below |
 
 For clay, read [the clay style guide](clay-styles.md) first. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
 formula, the 13-shot table, caption and pill specs, and colour meaning.
@@ -59,7 +59,7 @@ A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/sho
 
 ## Night Shift
 
-A first-person cooking confession (17 Dec 2026), in `~/videos/shorts/toy-kit-studio` (compositions `Night*`, the full episode `NightStory`).
+For the Psychonauts-inspired game look, read `night-shift.md` in `video-edit-shorts`. It covers both `DoubleToast` and the full cooking confession `NightStory` in `~/videos/shorts/toy-kit-studio`.
 
 - **Game look, not clay:** rounded shapes, painted shadows, a low render resolution with visible pixels, warm light. When he asked for a simpler, funnier lead, the new faces drifted to clay and he pulled them back: "we don't want to be clay animation... we still want to keep the Psychonauts style".
 - **Game art is a reference, never an asset.** Study screenshots and wikis for props and mood, then make your own: he rejected a game character's face on the milk carton ("we don't want to have copyright claims").
@@ -68,7 +68,7 @@ A first-person cooking confession (17 Dec 2026), in `~/videos/shorts/toy-kit-stu
 
 ## Verify every render
 
-Run both checks on every render before sending it, and loop until both are clean (he asked for this on 9 Dec 2026). They work in projects whose `src/Edit.tsx` has one literal `<Sequence name="<n> ..." from={..} durationInFrames={..} premountFor>` per shot: the confessions projects and `reddit-skip-igreel`. The clay selector includes both checks. If either is missing, copy the missing script from `~/videos/shorts/confessions/_kit/scripts` into the project’s `scripts/` directory. `toy-kit-studio`, `lamb-jacket` and `reddit-skip-work` have such an `Edit.tsx` too, so `artifacts.py` runs there once copied in; they have no `verify.sh` (copy it from `_kit/scripts`). The survival projects and `toy-kit` have no `Edit.tsx`: check them with the brightness test in toy-kit `STYLE.md` ("No flicker") and a frame sheet.
+Run both checks on every render before sending it, and loop until both are clean (he asked for this on 9 Dec 2026). They work in projects whose `src/Edit.tsx` has one literal `<Sequence name="<n> ..." from={..} durationInFrames={..} premountFor>` per shot: the confessions projects and `reddit-skip-igreel`. The clay selector includes both checks. If either is missing, copy the missing script from `~/videos/shorts/confessions/_kit/scripts` into the project’s `scripts/` directory. For Night Shift in `toy-kit-studio`, use the shot-specific verification wrappers in `night-shift.md`. `lamb-jacket` and `reddit-skip-work` have such an `Edit.tsx` too, so `artifacts.py` runs there once copied in; they have no `verify.sh` (copy it from `_kit/scripts`). The survival projects and `toy-kit` have no `Edit.tsx`: check them with the brightness test in toy-kit `STYLE.md` ("No flicker") and a frame sheet.
 
 ```bash
 bash scripts/verify.sh out/<name>-phone.mp4        # codec, flashes, -14 LUFS (normalizes in place), one frame per shot
@@ -85,8 +85,8 @@ The automatic part catches timing faults only. The framing faults are in the str
 | A move that ends too far (the subject shrinks to a dot) | shot 9 | shorten the move (scale 1 to 0.55, not 0.32) |
 | Half a character at the frame edge, or a lone limb | shots 4, 9, 10: a blurred background boss sliced to an arm | move him fully into frame or out of it |
 | A pill over a head | shots 2 and 12: the pill at the top sat on the cap | raise the camera and its look point so the head starts below the pill (~y 330) |
-| Anything through a face, a body or a prop | shot 3 (his own arm raised past his face), shot 6 (her hand in his face); confessions 19 v1: a door swinging through a man, a hand inside a booth desk ("his hand is clipping") | lower the arm, move the two apart, check a door's whole swing and a raised arm's hand against the desk in the first, middle and last frame |
-| A held prop floating in the air | confessions 18 v3: the laptop hung free of the hands in the hand-off ("the laptop is floating") | rest it on the hands or arms in the first, middle and last frame of every shot that moves it, a hand-off included |
+| Anything through a face, a body or a prop | shot 3 (his own arm raised past his face), shot 6 (her hand in his face); confessions 19 v1: a door swinging through a man, a hand inside a booth desk ("his hand is clipping"); 16 v1: a hand inside a prop ("his hand is inside") | lower the arm, move the two apart, check a door's whole swing and a raised arm's hand against the desk in the first, middle and last frame |
+| A held prop floating in the air | confessions 18 v3: the laptop hung free of the hands in the hand-off ("the laptop is floating"); 16 v1: a prop in mid-air with nothing holding it ("why is it flying") | rest it on the hands or arms in the first, middle and last frame of every shot that moves it, a hand-off included |
 | A face hidden by another character | shot 1 | spread them in x |
 | The subject in the right 230 px (app buttons) | shot 10 after a first fix | centre the pair: aim the camera between them and pull back |
 | A face buried under a cap brim or behind a desk | shot 17 | lower the camera, lift the head (`nod` < 0) |
@@ -146,7 +146,7 @@ What the faceless shorts taught about Lambda (the account, function, Terraform a
 
 - Portrait frames have a narrow horizontal FOV. Head close-ups need ~5 to 6 units of camera distance at fov 30.
 - Drive all motion from `useCurrentFrame()`. Never use `useFrame()`: frames render out of order on Lambda.
-- Each character gets its own `Layer` (separate `ThreeCanvas`) so the CSS glow outline wraps only that character. The background layer is blurred at 0.25 resolution, which fakes depth of field.
+- Each character gets its own `Layer` (separate `ThreeCanvas`) so the CSS glow outline wraps only that character. The background layer is blurred at 0.25 resolution, which fakes depth of field. It is drawn behind every character layer, so anything a character stands or sits behind (a table, a counter) goes in the same sharp layer as that character (`near`, not `far`, in the clay `Story.tsx`): in Semi 016 v1 a table in the background layer made the sandwich on it look like it floated in front of him.
 - Wrap globbing shell commands in `bash -c`. zsh aborts on "no matches found".
 - The human hand follows the toy-kit `STYLE.md` "The hand" section: bare skin, big, from the top of the frame, touching the object. Small food: one index finger. A towel: the whole flat hand rubs it and the towel slides with the hand ("if it's a towel, it should be the whole hand"). A sleeve, a single finger on a towel, or a towel that moves with one fingertip looks wrong, and cbosle noticed.
 - No flicker: every three.js `Layer` must hold the frame until its canvas has drawn (`Settle` in toy-kit `src/toy.tsx`). Without it, the first frame of each `<Sequence>` and of each Lambda chunk was sometimes captured with empty layers: 24 one-frame flashes in the 25 s dog short (v3). Check a render's brightness per frame (toy-kit `STYLE.md`, "No flicker") before sending it.
