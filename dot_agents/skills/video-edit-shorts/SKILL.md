@@ -91,9 +91,10 @@ For the survival series, follow its own `STYLE.md` instead.
 6. Toy-3D animal short: the first line shows the odd thing, the payoff answers it, and the fact's source is in `NOTES.md` ([hooks.md](hooks.md)).
 7. Clay story short and Night Shift: everything the voice or the lines name or do is on screen and reads at a glance, where it belongs: a sign says its word, a key word like "banned" gets a banner, a bar is a building on the street (`reddit-stories.md` in `video-edit-faceless`, step 3; [night-shift.md](night-shift.md)). He gave it on six videos. A named prop, food, paper or money included, is modelled from photos of the real thing.
 8. Clay story short: black and white and the heartbeat on 1 to 2 shots at most, counted in `cuts.json` (`reddit-stories.md`, step 3). He gave it three times.
-9. Clay story short: every sound or meme his notes name (a "nuh-uh", an "OH", a crowd "ooh") is in the cut, logged in `memes-used.txt` and listed in the review message (`reddit-stories.md`, step 3). He gave it four times.
+9. Clay story short and Night Shift: every sound or meme his notes name (a "nuh-uh", an "OH", a crowd "ooh"; on Night Shift a record scratch, a vinyl stop, a ba-dum-tss, a "bruh") is in the cut as the real clip and listed in the review message; a clay story also logs it in `memes-used.txt` (`reddit-stories.md`, step 3; [night-shift.md](night-shift.md)). He gave it four times on clay stories and four times on Night Shift.
 10. Faceless short and Night Shift: every visible action has a sound, and it is that action's own sound, not a stand-in (a trip is not a door) (`video-edit-faceless`, Sound effects). He gave it four times.
 11. Night Shift voice with a reference clip: each take played back to back with the clip, and it carries the clip's accent, pace and pitch line, not the speaker's identity ([night-shift.md](night-shift.md)). He gave it four times.
-12. Watch it yourself before sending.
+12. Faceless short and Night Shift: nothing passes through anything. A hand, a door or a body meets a prop or a seat and stops there, checked in the first, middle and last frame of every shot (`video-edit-faceless`, Verify every render). He gave it four times.
+13. Watch it yourself before sending.
 
 His review feedback on shorts is in `feedback.md` of the `video-edit` skill, like the vlogs'; the `video-edit-learner` skill adds it.
