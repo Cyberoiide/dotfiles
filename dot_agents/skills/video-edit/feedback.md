@@ -113,6 +113,8 @@ Taken from every editing thread up to 29 Nov 2026. One line per remark: what he 
 | 18 Dec | sample breakdown, VOGUE test | "yea but then you forgot to put together the voc chops with their respective color over the beat visually" | `video-edit-shorts`, Sample breakdowns: once the beat comes in, every chop stays on screen with it, in its own letter and colour |
 | 18 Dec | Night Shift, Automatic Doors | "can we use the actual In This Town music in the background too?" | `video-edit-shorts/night-shift.md`, Sound and checks: a trend remake keeps the trend's own music, matched by waveform and ducked under the dialogue |
 | 18 Dec | Night Shift | "documenting all of that, all the tech u used, the assets, the props, the colors, the camera and all. update the sub skill of video edit shorts for this specific genre psychonauts too" | Route Night Shift requests through the dedicated shorts reference and the illustrated AFFiNE guide. |
+| 18 Dec | semiplanefacts-004 (Aloha 243) | Stopped the thread because its OCR jobs held dellpro's CPU at 100% (paraphrased in the takeover brief) and moved the video to another machine | `video-edit-hyperframes`, Make a reel, Facts first: OCR only the pages you need, threads capped |
+| 18 Dec | semiplanefacts-004 (Aloha 243) | "actually you can run several onnxruntime processes in parallel, just make sure to not crash the machine" | `video-edit-hyperframes`, Make a reel, Facts first: parallel OCR (onnxruntime) processes are fine, each with `OMP_NUM_THREADS=4` and together under the core count (replaces "one at a time") |
 
 ## Things he believed that turned out wrong
 
