@@ -93,7 +93,7 @@ For the survival series, follow its own `STYLE.md` instead.
 8. Clay story short: black and white and the heartbeat on 1 to 2 shots at most, counted in `cuts.json` (`reddit-stories.md`, step 3). He gave it three times.
 9. Clay story short and Night Shift: every sound or meme his notes name (a "nuh-uh", an "OH", a crowd "ooh"; on Night Shift a record scratch, a vinyl stop, a ba-dum-tss, a "bruh") is in the cut as the real clip and listed in the review message; a clay story also logs it in `memes-used.txt` (`reddit-stories.md`, step 3; [night-shift.md](night-shift.md)). He gave it four times on clay stories and four times on Night Shift.
 10. Faceless short and Night Shift: every visible action has a sound, and it is that action's own sound, not a stand-in (a trip is not a door) (`video-edit-faceless`, Sound effects). He gave it four times.
-11. Night Shift voice with a reference clip: each take played back to back with the clip, and it carries the clip's accent, pace and pitch line, not the speaker's identity ([night-shift.md](night-shift.md)). He gave it four times.
+11. Night Shift voice with a reference clip: each take played back to back with the clip, and it carries the clip's accent, pace and pitch line, not the speaker's identity ([night-shift.md](night-shift.md#a-voice-from-a-reference-clip)). He gave it four times.
 12. Faceless short and Night Shift: nothing passes through anything. A hand, a door or a body meets a prop or a seat and stops there, checked in the first, middle and last frame of every shot (`video-edit-faceless`, Verify every render). He gave it four times.
 13. Watch it yourself before sending.
 
