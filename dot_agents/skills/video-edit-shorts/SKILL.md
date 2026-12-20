@@ -55,7 +55,7 @@ Load the `video-edit` skill too: it holds the general rules and the pitfalls tha
 
 ## Story shorts: pace, shots and sound
 
-For a story short (a Reddit or confession story, the blocky town), read [story-reel.md](story-reel.md) first: the two reels cbosle chose on 9 and 10 Dec 2026 as models for storytelling, shots, zooms, captions and sound effects, measured shot by shot. Take their pace (1.4 to 1.8 s a shot), their deadpan characters and their sound design; keep the clay kit look ([Night Shift](night-shift.md) keeps its game look). Measure a new reference the same way with [`ref_scan.py`](ref_scan.py).
+For a story short (a Reddit or confession story, the blocky town), read [story-reel.md](story-reel.md) first: the two reels cbosle chose on 9 and 10 Dec 2026 as models for storytelling, shots, zooms, captions and sound effects, measured shot by shot, and the one he sent on 20 Dec 2026 for a comic hit timed to the frame. Take the two story reels' pace (1.4 to 1.8 s a shot), their deadpan characters and their sound design; keep the clay kit look ([Night Shift](night-shift.md) keeps its game look). Measure a new reference the same way with [`ref_scan.py`](ref_scan.py).
 
 ## Sample breakdowns
 
