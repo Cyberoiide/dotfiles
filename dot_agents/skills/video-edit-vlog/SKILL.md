@@ -55,7 +55,7 @@ These came from his reviews. They matter more than any default.
 
 Load the `video-edit` skill too: it holds the general rules and the pitfalls that already cost a night. For vlogs:
 
-- **Every correction goes into this skill.** He asked for this loop on 6 Dec 2026 so the next vlog does not repeat the mistake. The `video-edit-learner` skill writes his corrections into the skills within 10 minutes; you fix the vlog. When your own review finds a mistake he would have caught, end your message with a `Lesson:` line so the learner adds it.
+- **Every correction goes into this skill.** He asked for this loop on 6 Dec 2026 so the next vlog does not repeat the mistake. The `video-edit-learner` skill writes his corrections into the skills; you fix the vlog. A vlog edit is a standalone edit: register it and report a decision for each of his messages, as `reporting.md` in the `video-edit` skill says. When your own review finds a mistake he would have caught, report it the same way and end your message with its `Lesson: [<key>] ...` line.
 
 - **Send the first 2 min at 540p** and any changed scene that needs a decision before the full render.
 - **Ask with pictures:** for names, a numbered face sheet ("1 is ..., 2 is ..."); for a clip you are unsure about, a frame strip, not a file name.

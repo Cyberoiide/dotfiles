@@ -44,6 +44,7 @@ GitHub does not enforce it. Branch rules for a private repository need a paid pl
 
    | Where | Kind | Updated by |
    |---|---|---|
+   | Surface `~/.local/share/video-edit` and `~/.agents/skills/video-edit*` | checkout and installed copies; verify the resolved `~/.claude/skills/` links too | the learner runs `scripts/update.sh` after release |
    | claude-host `~/.local/share/video-edit` | git checkout of `main` | the timer |
    | claude-host `~/.agents/skills/video-edit*`, linked from `~/.claude/skills/` | one extracted copy per skill | the timer |
    | dellpro `~/.local/share/video-edit` | git checkout of `main` | the timer |
