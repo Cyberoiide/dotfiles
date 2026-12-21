@@ -1,3 +1,19 @@
+# >>> quiet-mind servers (NetBird, root, mesh key) >>>
+Host hyperion
+    HostName hyperion.netbird.cloud
+Host rpi-staging temu-robin
+    HostName rpi-staging.netbird.cloud
+Host batman scw-darkfindr
+    HostName scw-darkfindr.netbird.cloud
+Host robin scw-robin
+    HostName scw-robin.netbird.cloud
+Host huntress scw-huntress
+    HostName scw-huntress.netbird.cloud
+Host hyperion rpi-staging temu-robin batman scw-darkfindr robin scw-robin huntress scw-huntress
+    User root
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+# <<< quiet-mind servers <<<
 Host github.com
     HostName github.com
     User git
@@ -15,6 +31,11 @@ Host git.sia.partners
     user git
     IdentityFile ~/.ssh/id_ed25519_stratumn_gitlab
     IdentitiesOnly yes
+    # TEMPORARY 2026-10-06: this network rejects all outbound port 22 (github.com:22
+    # and 1.1.1.1:22 are refused too, 443 is fine), so reach GitLab through the mesh.
+    # Only forwards TCP — the SSH session stays end-to-end encrypted to GitLab.
+    # Delete these two lines once `nc -z git.sia.partners 22` succeeds directly.
+    ProxyJump hetzner
 
 Host claude-host 100.82.25.208
     HostName 100.82.25.208
@@ -34,8 +55,69 @@ Host pavillon 100.82.208.178
     IdentityFile ~/.ssh/id_ed25519_pavillon
     IdentitiesOnly yes
 
-Host hyperion
-    HostName 192.168.0.60
-    User root
-    IdentityFile ~/.ssh/id_ed25519_hyperion
+Host temurobin
+    HostName 100.82.224.141
+    User temurobin
+    IdentityFile ~/.ssh/id_ed25519_temurobin
     IdentitiesOnly yes
+Host livius 100.82.160.187
+    HostName 100.82.160.187
+    User claude
+    IdentityFile ~/.ssh/dellpro.pem
+    IdentitiesOnly yes
+
+
+Host elitebook 100.82.188.170
+    HostName 100.82.188.170
+    User bosle
+    IdentityFile ~/.ssh/id_ed25519_elitebook
+    IdentitiesOnly yes
+
+Host surface 100.82.156.208
+    HostName 100.82.156.208
+    User bosle
+    IdentityFile ~/.ssh/id_ed25519_surface
+    IdentitiesOnly yes
+
+Host hermiosa 100.82.118.236
+    HostName hermiosa.netbird.cloud
+    User admin
+    IdentityFile ~/.ssh/id_ed25519_hermiosa
+    IdentitiesOnly yes
+# BEGIN homelab mesh_ssh (Ansible)
+Host hetzner
+    HostName ilubuntu-8gb.netbird.cloud
+    User root
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+Host elitebook
+    HostName elitebook.netbird.cloud
+    User bosle
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+Host surface
+    HostName surface.netbird.cloud
+    User bosle
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+Host xps
+    HostName xps.netbird.cloud
+    User bosle
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+Host pavilion
+    HostName pavilion.netbird.cloud
+    User bosle
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+Host hermiosa
+    HostName hermiosa.netbird.cloud
+    User admin
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+Host claude-host
+    HostName ip-10-1-0-224.netbird.cloud
+    User claude
+    IdentityFile ~/.ssh/id_ed25519_mesh
+    IdentitiesOnly yes
+# END homelab mesh_ssh (Ansible)
