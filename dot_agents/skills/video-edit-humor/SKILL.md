@@ -5,7 +5,7 @@ description: Use for cbosle's humor sketch shorts - a short absurd joke told in 
 
 # Humor sketch (absurd joke, timing first)
 
-A short absurd joke, 15 to 20 s, told in a few still shots. It is a short: vertical, for Reels, TikTok and Shorts. Load `video-edit-shorts` for the format and the checklist, edit live in Studio (`video-edit-studio`) and render on Lambda, or on the free ROG when it can wait (`video-edit-lambda`), as for every edit. With no footage it is also faceless: take the TTS voice from `video-edit-faceless`, but not its sound effects (see Sound).
+A short absurd joke, 15 to 20 s, told in a few still shots. It is a short: vertical, for Reels, TikTok and Shorts. Load `video-edit-shorts` for the format and the checklist, edit live in Studio (`video-edit-studio`) and render on Lambda, or on the free ROG when it can wait (`video-edit-lambda`), as for every edit. With no footage it is also faceless: take the TTS voice from `video-edit-faceless`, and its sound effects and meme sounds (see Sound).
 
 The timing is the joke. The drawing, the voice and the premise only carry it. Write the beat map (below) before any drawing or code, and check every render against it.
 
@@ -60,7 +60,8 @@ Other looks keep the same timing: stills of his own footage, his friends drawn a
 
 ## Sound
 
-- **Voices only.** The reference has no music and no sound effects. Faceless: one Edge TTS voice per character (the narrator on `en-US-AndrewNeural` as in `video-edit-faceless`, Voice; pick the others from the Edge voice list, `edge-tts --list-voices`), each line levelled before the mix (`loudnorm=I=-17:TP=-3`, step 5 of "Sound effects and meme sounds" in that skill).
+- **Sound effects and meme sounds on the gags, as on Night Shift.** The reference is voices only, but he wants the humor sketches to have sound too: "humour is also from sound effecst lol i like the one we just had on night shift" (22 Dec 2026). Put a sound on the actions and a known meme clip on a gag beat, placed as on Night Shift (`night-shift.md` of `video-edit-shorts`) but blended as `video-edit-faceless` says (Sound effects and meme sounds), without the bitcrush: the doodle look is not the retro game one. No music. The dead pause stays silent (below).
+- **The voices.** Faceless: one Edge TTS voice per character (the narrator on `en-US-AndrewNeural` as in `video-edit-faceless`, Voice; pick the others from the Edge voice list, `edge-tts --list-voices`), each line levelled before the mix (`loudnorm=I=-17:TP=-3`, step 5 of "Sound effects and meme sounds" in that skill).
 - The panic lines overlap: each starts about 0.1 s before the one before it ends. Mix them into the one voice track with ffmpeg. Each line's delay in ms is the previous line's delay plus its length, minus 100 (for 0.3 s lines: 0, 200, 400): `ffmpeg -i l1.wav -i l2.wav -i l3.wav -filter_complex "[1]adelay=200:all=1[b];[2]adelay=400:all=1[c];[0][b][c]amix=3:normalize=0,alimiter=limit=0.89" panic.wav` (`normalize=0` keeps each line's level, and the limiter stops the sum from clipping), then mix `panic.wav` into the voice track at the last shot's start the same way, so the sketch keeps one voice file.
 - The dead pause is real silence (below -40 dB), not room tone with a whoosh.
 - The last word is cut, not faded: the audio ends on the same frame as the picture.
@@ -119,3 +120,4 @@ Run the shorts checklist (`video-edit-shorts`, "Before you send a short"), plus:
 4. The punchline is never shown or said.
 5. The boil runs on every shot (no frozen span: `artifacts.py` of `video-edit-faceless` flags them), and no pose tweens.
 6. Original characters and premise, no frame traced from the reference.
+7. Each action and gag beat has its sound, and the dead pause has none.

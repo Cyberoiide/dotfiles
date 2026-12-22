@@ -44,7 +44,7 @@ Load the `video-edit-faceless` skill: the projects, the series, the reference co
 - 1080×1920, 30 fps, H.264 with AAC audio. MP3 audio in an MP4 plays silently on phones and in upload tools.
 - His shorts run 15 to 60 s: the faceless ones 20 to 40 s (Reddit stories about 47 s), humor sketches 15 to 20 s, the fast edit 54 s.
 - The apps lay their caption, buttons and progress bar over the bottom and the right edge. Keep titles, captions and faces clear of those, and check one frame against a screenshot of the app before the master.
-- On-camera selfie footage (a personal series he films on his phone, such as the Bahasa challenge): subtitles sit lower, at about 69% of the height, his voice is cleaned and levelled, every cut is silent and keeps his own breath. Read [on-camera.md](on-camera.md) before the first cut.
+- On-camera selfie footage (a personal series he films on his phone, such as the Bahasa challenge): subtitles sit lower, at about 69% of the height, his voice is cleaned and levelled, every cut of his voice is silent and keeps his own breath. Read [on-camera.md](on-camera.md) before the first cut.
 - Faceless: no music in the render, he adds a trending sound in the app, except a Night Shift trend remake, which keeps the trend's own track and any music a character plays on screen ([night-shift.md](night-shift.md)). Meme sound effects are the real clips, fetched from the internet (`video-edit-faceless`, Sound effects and meme sounds). Fast edit: the music is the edit, and every cut sits on a kick or snare.
 
 ## How he works with you on a short
