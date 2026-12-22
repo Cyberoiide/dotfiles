@@ -10,3 +10,7 @@ A T3 thread works on one ticket, and its title starts with that ticket's ID. A t
 
 - Never rename a thread to another ticket's ID. Docket finds a ticket's threads by the ID in the title, so a rename moves the whole thread, old work included, under the wrong ticket.
 - Work that needs another ticket goes into a new T3 thread: create the ticket (as a sub-ticket, see above), then start a thread for it with `t3_thread_launch`, with the new ID at the start of its title and a message that says what to do.
+
+## Subagents in magpie threads
+
+When the `runner`, `executor`, `senior` and `reviewer` subagents exist (magpie threads; `editor` and `runner` in video threads), hand work to them, never to `general-purpose`: it runs on your own, most expensive model. Never pass `model` to the Agent tool: it replaces the subagent's tier. Hand out any step bigger than a few tool calls. In magpie threads, `~/.claude/hooks/lead-subagent-guard.sh` refuses both.

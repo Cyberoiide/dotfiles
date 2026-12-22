@@ -59,6 +59,16 @@
             "command": "$HOME/.claude/hooks/rtk-rewrite.sh"
           }
         ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/lead-subagent-guard.sh",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
