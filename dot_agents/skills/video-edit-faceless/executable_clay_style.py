@@ -11,7 +11,8 @@ KIT = Path.home() / "videos/shorts/confessions/_kit"
 PIN = "clay-style.json"
 ALIASES = {
     "V1": ("v1", "classic", "old", "original", "old clay style", "old clay animation style", "original clay style", "old clay"),
-    "V2": ("v2", "d", "deadpan", "new", "new clay style", "new clay animation style", "d / deadpan"),
+    "V2": ("v2", "d", "deadpan", "d / deadpan"),
+    "V3": ("v3", "wings", "wings style", "wings reel", "new", "new clay style", "new clay animation style"),
 }
 BASE = ("package.json", "package-lock.json", "tsconfig.json", "eslint.config.mjs",
         "remotion.config.ts", ".gitignore", "src/index.ts", "scripts")
@@ -46,8 +47,10 @@ def select(project, request):
     return version
 
 
-def create(project, request, kit=KIT):
+def create(project, request, kit=KIT, example=False):
     version = resolve(request)
+    if example and version != "V3":
+        raise ValueError("Only V3 has an example episode.")
     if project.exists() or project.is_symlink():
         raise FileExistsError(f"Destination exists: {project}. Use 'use' on a pinned project.")
     if project.resolve().is_relative_to(kit.resolve()):
@@ -65,10 +68,20 @@ def create(project, request, kit=KIT):
         for name in ("public", "out"):
             (stage / name).mkdir()
         # Copy the released renderers, never the moving kit's current character.
-        shutil.copytree(ASSETS / "v1", stage / "src", dirs_exist_ok=True)
-        shutil.copytree(ASSETS / "v2", stage / "src/v2")
-        shutil.copy2(ASSETS / "Story.tsx", stage / "src/Story.tsx")
-        (stage / PIN).write_text(json.dumps({"version": version, "available": list(ALIASES)}, indent=2) + "\n")
+        if version == "V3":  # its own cast, props, sets and scripts: a V3 project holds no other look
+            shutil.copytree(ASSETS / "v3/src", stage / "src", dirs_exist_ok=True)
+            shutil.copytree(ASSETS / "v3/scripts", stage / "scripts", dirs_exist_ok=True)
+            shutil.copytree(ASSETS / "v3/docs", stage, dirs_exist_ok=True)
+            (stage / "public/sfx").mkdir()
+            if example:
+                shutil.copytree(ASSETS / "v3/example", stage, dirs_exist_ok=True)
+                shutil.move(stage / "SOURCES.md", stage / "public/sfx/SOURCES.md")
+        else:
+            shutil.copytree(ASSETS / "v1", stage / "src", dirs_exist_ok=True)
+            shutil.copytree(ASSETS / "v2", stage / "src/v2")
+            shutil.copy2(ASSETS / "Story.tsx", stage / "src/Story.tsx")
+        available = ["V3"] if version == "V3" else ["V1", "V2"]
+        (stage / PIN).write_text(json.dumps({"version": version, "available": available}, indent=2) + "\n")
         stage.rename(project)
     return version
 
@@ -76,11 +89,13 @@ def create(project, request, kit=KIT):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("new", "use"))
-    parser.add_argument("style", help="V1 / classic / old, or V2 / D / deadpan")
+    parser.add_argument("style", help="V1 / classic / old, V2 / D / deadpan, or V3 / wings / new")
     parser.add_argument("project", type=Path)
+    parser.add_argument("--example", action="store_true", help="with new V3: also copy the secret wings reel's shots, cut and brief")
     args = parser.parse_args()
     try:
-        version = (create if args.operation == "new" else select)(args.project, args.style)
+        version = (create(args.project, args.style, example=args.example) if args.operation == "new"
+                   else select(args.project, args.style))
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(f"{args.project}: clay {version}")

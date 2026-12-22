@@ -115,6 +115,9 @@ The rules this gives, for any comic hit in a short:
 2. **The sound is far bigger than the thing:** a cannon-sized boom on a dog. The size gap is the joke.
 3. **The payoff is instant:** the character is gone or has reacted within 1 to 3 frames of the hit, with no wind-up. Sound, reaction and a one-frame flash (a colour inversion) happen together.
 4. **Then a small deadpan aftermath** that gets its own beat: the collar bouncing alone, nothing said.
+
+   Built and approved on clay (22 Dec 2026, the wings reel): a tray of food slams onto the table with a cannon boom, the flash and a shake on the contact frame, and the man only blinks. The steps are in `clay-v3.md` of the `video-edit-faceless` skill.
+
 5. **A short wait before a hit can help:** in the drip gag, two quick "Nothing" shots before the drop make it land harder (the opening gag has none, so this is an option).
 
 The rule "No shot under 0.5 s in our story shorts" above still holds for shots that must be read. The hit and its reaction (here 0.43 to 0.57 s: the ball in, the boom and its flash, the dog gone, the collar) count as one moment, not as separate shots, so their frames can be a few hundredths of a second apart.

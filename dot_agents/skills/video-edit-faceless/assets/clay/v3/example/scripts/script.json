@@ -1,0 +1,16 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+0%",
+ "chunks": [
+  ["My girlfriend"], ["thinks I have"], ["a"], ["DRINKING PROBLEM.", 1], ["The truth"], ["is"], ["SO MUCH WORSE.", 1],
+  ["When we"], ["first started"], ["dating,"], ["I went for"], ["a"], ["CHECK-UP,", 1], ["and the doctor"], ["said"], ["I was fine,"], ["but I should"], ["cut back on"], ["FAST FOOD.", 1],
+  ["She's been"], ["on me"], ["about it"], ["EVER SINCE.", 1],
+  ["Now, I'm"], ["a huge"], ["SPORTS FAN,", 1], ["so I tell her"], ["I'm going to"], ["the"], ["SPORTS BAR", 1], ["to watch"], ["the game"], ["with"], ["my friends."],
+  ["Really,"], ["I'm"], ["SNEAKING OUT", 1], ["with"], ["my brother"], ["for super"], ["GREASY FOOD,", 1], ["like giant"], ["fried"], ["PORK SANDWICHES,", 1], ["WINGS,", 1], ["and breadsticks"], ["with"], ["CHEESE SAUCE.", 1],
+  ["But last night,"], ["I went"], ["TOO FAR,", 1], ["and at"], ["MIDNIGHT", 1], ["I ate"], ["leftover"], ["BURGERS", 1], ["out of my"], ["BACKPACK.", 1],
+  ["Today"], ["I feel"], ["AWFUL,", 1], ["and she's sure"], ["it's the"], ["BEER", 1], ["and the"], ["LIQUOR.", 1],
+  ["And I can't"], ["COME CLEAN,", 1], ["because I've been"], ["stone-cold"], ["SOBER,", 1], ["eating"], ["TEN-PIECE WINGS", 1], ["behind"], ["HER BACK.", 1],
+  ["Should I"], ["tell her"], ["THE TRUTH?", 1], ["Tell me"], ["in the"], ["COMMENTS.", 1]
+ ],
+ "pauses": [ {"after": "BACKPACK.", "ms": 850}, {"after": "HER BACK.", "ms": 250} ]
+}

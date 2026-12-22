@@ -37,7 +37,7 @@ If he only says "a short" about trip footage, it is a fast edit. Lyrics on scree
 
 ### Faceless
 
-Load the `video-edit-faceless` skill: the projects, the series, the reference compare loop and the 3D rules live there. For clay, read its `clay-styles.md` before choosing a template: “old clay” means V1 Classic and “D” means V2 Deadpan, keep the episode's saved style through revisions, and give a future look its own number while keeping the earlier ones available.
+Load the `video-edit-faceless` skill: the projects, the series, the reference compare loop and the 3D rules live there. For clay, read its `clay-styles.md` before choosing a template: a new episode starts in V3 Wings (its `clay-v3.md`), “old clay” means V1 Classic and “D” means V2 Deadpan, keep the episode's saved style through revisions, and give a future look its own number while keeping the earlier ones available.
 
 ## Format for all three apps
 

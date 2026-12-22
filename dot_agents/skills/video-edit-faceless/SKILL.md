@@ -12,10 +12,10 @@ Edge TTS voice and burned-in captions. No stock footage: every frame is rendered
 |---|---|---|
 | Low-poly survival / life tips | `~/Developer/shorts/raphael-date` (newest) | `~/Developer/shorts/zombie-saigon/STYLE.md` |
 | Toy-3D animal explainers (ashkadfilms "how X helps Y" look) | `~/Developer/shorts/toy-kit` | `~/Developer/shorts/toy-kit/STYLE.md` |
-| Reddit / r/confessions stories, clay toy kit | `~/videos/shorts/confessions/_kit` (Surface) | `~/videos/shorts/confessions/README.md`, and [Reddit stories](#reddit-stories) below |
+| Reddit / r/confessions stories, clay | Clay V3 Wings, `clay_style.py new V3`; model `~/videos/shorts/semioriginalreels/mys403-a` (Surface) | [clay-v3.md](clay-v3.md), and [Reddit stories](#reddit-stories) below |
 | Night Shift, retro game sketches and narrated stories | `~/videos/shorts/toy-kit-studio` (compositions `Night*` and `DoubleToast`) | [Night Shift](#night-shift) below |
 
-For clay, read [the clay style guide](clay-styles.md) first, including for a new confession or a request for the old look: use its project creator in place of copying the clay template, keep V1 Classic and V2 Deadpan (D) independently selectable, and preserve the project's `clay-style.json` through every revision. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
+For clay, read [the clay style guide](clay-styles.md) first, including for a new confession or a request for the old look: use its project creator in place of copying the clay template, start new episodes in V3 Wings ([clay-v3.md](clay-v3.md), the reel he approved on 22 Dec 2026), keep V1 Classic and V2 Deadpan (D) independently selectable, and preserve the project's `clay-style.json` through every revision. For the other series read their `STYLE.md` before writing a script or a shot. It holds the 7-beat story
 formula, the 13-shot table, caption and pill specs, and colour meaning.
 
 Edit the Surface copy, live in Studio (`video-edit-studio` skill): `~/videos/shorts/<name>`.
@@ -38,7 +38,7 @@ For versioned clay episodes follow [the clay workflow](clay-styles.md) and [the 
 
 ## Reddit stories
 
-A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/shorts/reddit-skip-igreel` (composition `SkipWorkReel`); the r/confessions series is `~/videos/shorts/confessions/<slug>`, one project per post. Start new projects with the [clay style selector](clay-styles.md).
+A short made from a Reddit post (cbosle, 9 Dec 2026). The first is `~/videos/shorts/reddit-skip-igreel` (composition `SkipWorkReel`); the r/confessions series is one project per post: `~/videos/shorts/confessions/<slug>` up to 27, `~/videos/shorts/semioriginalreels/<Semi video id>` since. Start new projects with the [clay style selector](clay-styles.md).
 
 - **Told in the first person, the way the poster would say it out loud.** He rejected a "Rule one... Rule five" list ("pretty lame") and the low-poly survival look ("hell no"). Clay toy kit only.
 - **Read [reddit-stories.md](reddit-stories.md) and the AFFiNE doc it names before starting an episode.** They hold the whole pipeline (picking, NocoDB, Nextcloud, posting) and every mistake made so far.
