@@ -37,7 +37,7 @@ How it must sound (v2, 14 Dec, after he found v1 of 11 to 13 "too direct... so s
 - **Told, not listed.** Full sentences that flow into each other with "and", "but", "so", "when", "because". Never strings of 2 to 4 word fragments ("Bunnings after work. Same size, same shape."), "X? Y." pairs ("If I helped? Doghouse."), colon lines ("First thought: Bunnings."). Short lines only for the twist ("She's not going to notice.").
 - The model is 11 v2 (`~/videos/shorts/confessions/11-wife-plants`): "So on my way home from work, I'd grab one about the same size, and swap it before she saw. When one finally flowered, she'd drag me outside to look at it, and I'd act all surprised."
 - **Hook first**, one flowing line, STRONG on `hookscore.py` ("My husband has no idea my wedding ring cost two dollars.", 84.4). A post with no number or name gives a WEAK hook (26: 47.3): never invent one to fix it.
-- **End by asking the viewer**, then the comment call: "<question that fits the story>? Tell me in the comments." ("Would you tell him you know?", "Was that petty or genius?"). Check the question against the post: in 25 the father had already told his wife, so "Would you tell your wife?" became "Is it too late to change it?". He wants the reel to talk to the viewer; a plain question without the comment call was not enough. No "follow for more".
+- **End by asking the viewer**, then the comment call: "<question that fits the story>? Tell me in the comments." ("Would you tell him you know?", "Was that petty or genius?"). Check the question against the post: in 25 the father had already told his wife, so "Would you tell your wife?" became "Is it too late to change it?". He wants the reel to talk to the viewer; a plain question without the comment call was not enough (in the voice; the caption drops the line, step 5). No "follow for more".
 - Only facts from the post. A prop that only shows an action is fine (a coin jar for skimmed money, a price tag), but note it in `NOTES.md`.
 - No brand names on the voice, the picture or the caption ("my local sandwich shop", "a gas station store", "cheap fake teeth online"). Soften swear words ("jerk"). A post that refers to Reddit ("someone on my last post") becomes "someone told me".
 - 40 to 46 s of voice with the ending, about 140 to 150 words. Cut side plots, not the flow. A short post makes a shorter reel (42 to 44 s): never pad it with invented facts.
@@ -95,7 +95,7 @@ How it must sound (v2, 14 Dec, after he found v1 of 11 to 13 "too direct... so s
   python3 -c "import json, shorts_nocodb as s; s.connect().create(json.load(open('rows.json')))"
   python3 -c "import shorts_nocodb as s; s.connect().update(<id>, render_cost_usd=<total>)"
   ```
-- Caption: the closing question plus "Tell me in the comments." (the same words as the voice), 2 or 3 sentences without the ending, "Real Reddit confession, retold in clay. Adapted from a post on r/confessions.", then `#confessions #redditstories #claymation #<topic> #dramatic #foryou`. No brand names, no `&`, `+` or `%` (the poster refuses them), 2200 characters at most.
+- Caption: the closing question alone, without "Tell me in the comments." (since 23 Dec: the line drew 5 comments over 24 reels; `~/.claude/skills/ig-caption/caption.py` then warns "no call to action", which is expected), 2 or 3 sentences without the ending, "Real Reddit confession, retold in clay. Adapted from a post on r/confessions.", then `#confessions #redditstories #claymation #<topic> #dramatic #foryou`. No brand names, no `&`, `+` or `%` (the poster refuses them), 2200 characters at most.
 - Only cbosle sets `ready`, or says so. Then `python3 poster.py --sync` moves the files to `ready/` (the timer does it every 2 minutes) and `python3 poster.py --dry-run` shows what the next slot posts. One row per slot, lowest Id first.
 
 ## Things that went wrong once
@@ -114,7 +114,7 @@ How it must sound (v2, 14 Dec, after he found v1 of 11 to 13 "too direct... so s
 | The plain two-pass loudnorm left a peak at -0.17 dBTP | `ln.sh`, with a limiter in front |
 | The clay women read as pregnant, even slimmed | The `dress` option |
 | `_kit`'s `people.tsx` imported 4 props its `clay.tsx` did not have (since 14 Dec) | Added to `_kit/src/clay.tsx` on 15 Dec |
-| Captions said "Tell me below." | The same words as the voice |
+| Captions said "Tell me below." | The voice says "Tell me in the comments."; since 23 Dec the caption has no comment line (step 5) |
 | Skill edits made in `~/.agents/skills` vanished within the hour | The hourly `video-edit-update` timer replaces the installed copies with the latest release: only the `video-edit-learner` skill changes the skills, through a pull request (`video-edit/releasing.md`) |
 | Renders failed with "Value not present for 'clientId' in SSO Token" after a device-code login | `lambda-render.sh` passes the session keys to Remotion (v5.13.0) |
 | `pkill -f "aws sso login"` over ssh killed the ssh command's own shell (exit 255) | Stop it by process id |
