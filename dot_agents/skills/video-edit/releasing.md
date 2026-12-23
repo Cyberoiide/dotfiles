@@ -12,7 +12,7 @@ GitHub does not enforce it. Branch rules for a private repository need a paid pl
 
    | Change | Bump |
    |---|---|
-   | A correction, a reworded line, a new row in `feedback.md` | patch |
+   | A correction, a reworded line, a new row in `feedback.md`, a nightly tidy (it moves text, never changes a rule) | patch |
    | A new rule, section or reference file | minor |
    | Files moved or renamed, or a rule reversed | major |
 

@@ -35,6 +35,16 @@ python3 "$skill/clay_style.py" use V2 "$episode"
 
 To move an episode into or out of V3, create a sibling project and port its shots: there is no switch.
 
+## Set up a V1 or V2 project
+
+The creator copies the scripts from `_kit` and includes the classic `dress` and `ring` options plus the `Bill`, `Pen`, `PiercingGun` and `Wallet` props. Keep existing projects on their own files. Rename the test composition in `testcomp.py` to `Test<nn>`. Props made for one episode stay in its own `clay.tsx`; the AFFiNE doc "semioriginalreels: confession reels" lists which episode has which.
+
+A V3 project already has the fixed scripts. In a V1 or V2 project, fix these three first:
+
+- **The framing test skips shots.** `_kit`'s `testcomp.py` matches only `<ShotBody shot="x" />`, so it silently leaves every shot that carries snap `fx` (punch, shake, flash) out of the framing test (037: 6 of 29 shots): end its pattern with `<ShotBody shot="(\w+)"[^>]*/>` instead of `<ShotBody shot="(\w+)" />`, and check that it finds as many shots as `grep -c '<Sequence name="[0-9]* ' src/Edit.tsx` counts (the sound sequences do not count).
+- **A project with snap accents keeps the wrong `artifacts.py`.** `snap-kit/apply.py` (in `~/videos/shorts/semioriginalreels`) copies only `snap.ts` and `cut.py`, so the project still has `_kit`'s `artifacts.py`, which flags every planned punch-in and the flash as a pop or a one-frame flash (028 and 030). Copy `snap-kit/artifacts.py` into `scripts/` right after `apply.py`: it reads each shot's `fx` from `src/Edit.tsx` and treats those frames as planned cuts.
+- **Every `sfx` entry in `cuts.json` needs a `to`** (a chunk, or `"end"`) and a `toOffset` that covers the clip, a one-shot too: `cut.py` (`_kit` and snap kit alike) reads `e["to"]` for every `sfx` entry and stops with `KeyError: 'to'` without one.
+
 ## What switches between V1 and V2
 
 The shared shot keys in `scripts/cuts.json` are `clayMedium` and `clayClose`. The timing proof uses 39 and 49 frames at 30 fps. V1 shows the classic cast. V2 stages D chopping an onion, with held poses at 12 per second and faster accents. The dialogue and prop action are specific to that line. For new lines, retime the mouth plates, holds and gestures in the episode's `src/v2/Acting.ts` and adjust the close-up offset and staging in `src/v2/Deadpan.tsx`.
