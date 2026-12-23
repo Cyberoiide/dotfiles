@@ -4,8 +4,9 @@
 # (homelab, MYS-314) fills that backup from the library, with skillsMirror set.
 {{- $skills := or (hasKey . "skillsMirror") (not (stat (joinPath .chezmoi.homeDir ".config/magpie/library/skills"))) }}
 
-# Repo docs, never applied to ~
+# Repo docs and self-checks, never applied to ~
 README.md
+tests
 
 .config/zsh/secrets.zsh
 .config/scw

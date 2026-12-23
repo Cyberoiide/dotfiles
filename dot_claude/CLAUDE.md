@@ -13,4 +13,4 @@ A T3 thread works on one ticket, and its title starts with that ticket's ID. A t
 
 ## Subagents in magpie threads
 
-When the `runner`, `executor`, `senior` and `reviewer` subagents exist (magpie threads; `editor` and `runner` in video threads), hand work to them, never to `general-purpose`: it runs on your own, most expensive model. Never pass `model` to the Agent tool: it replaces the subagent's tier. Hand out any step bigger than a few tool calls. In magpie threads, `~/.claude/hooks/lead-subagent-guard.sh` refuses both.
+When the `runner`, `executor`, `senior` and `reviewer` subagents exist (magpie threads; `editor` and `runner` in video threads), hand work to them, never to `general-purpose`: it runs on your own, most expensive model. Never pass `model` to the Agent tool: it replaces the subagent's tier. Hand out any step bigger than a few tool calls. In magpie threads, `~/.claude/hooks/lead-subagent-guard.sh` refuses any other subagent type (`general-purpose`, `Plan`, `fork`, plugin agents) and any `model` field.
