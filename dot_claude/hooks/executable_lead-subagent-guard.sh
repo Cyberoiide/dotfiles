@@ -7,7 +7,7 @@
 exec jq -c '.tool_input as $i | ($i.subagent_type // "general-purpose") as $t
   | if ($i.model // "") != "" then
       "Leave out the model field: each subagent already has its tier, and a model you name replaces it. Dispatch again without it."
-    elif ($t | IN("runner", "executor", "senior", "reviewer", "editor") | not) then
-      "\($t) runs on your own, most expensive model. Use runner (mechanical), executor (well-specified step), senior (hard step) or reviewer; in a video thread, editor or runner."
+    elif ($t | IN("runner", "executor", "senior", "reviewer", "editor", "senior-gpt", "executor-gpt", "reviewer-gpt") | not) then
+      "\($t) runs on your own, most expensive model. Use runner (mechanical), executor (well-specified step), senior (hard step) or reviewer; in a Bedrock thread also their -gpt twins; in a video thread, editor or runner."
     else empty end
   | {hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: .}}'
