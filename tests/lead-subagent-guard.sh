@@ -17,6 +17,11 @@ check 1 deny '{"subagent_type":"executor","model":"sonnet"}'
 check 1 allow '{"subagent_type":"executor"}'
 check 1 allow '{"subagent_type":"runner","model":""}'
 check 1 allow '{"subagent_type":"editor"}'
+check 1 allow '{"subagent_type":"senior-gpt"}'
+check 1 allow '{"subagent_type":"executor-gpt"}'
+check 1 allow '{"subagent_type":"reviewer-gpt"}'
+check 1 deny '{"subagent_type":"runner-gpt"}'
+check 1 deny '{"subagent_type":"reviewer-gpt","model":"opus"}'
 check '' allow '{"subagent_type":"general-purpose","model":"opus"}'
 [ $fail = 0 ] && echo "lead-subagent-guard: ok"
 exit $fail
